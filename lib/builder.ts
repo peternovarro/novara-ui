@@ -2,7 +2,7 @@ import { FAMILIES, inFamily } from "./catalogue";
 import { FRAMES, sample, SAMPLES, type Section } from "./samples";
 
 /** A section with a key of its own, so two of the same kind can live on one page. */
-export type Placed = Section & { id: string };
+export type Placed = Section & { id: string; kept?: Record<string, string> };
 
 export const STORE = "novara-builder";
 /** Families the builder offers, with the ones that have ready-made content. */

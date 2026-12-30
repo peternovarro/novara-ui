@@ -59,9 +59,12 @@ export function ContactForm({ headline = "Get in touch", intro, topics, details 
     if (name === "message" && value.trim().length < 10) return "Give us a sentence or two";
     return "";
   };
-  const onBlur = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = event.currentTarget;
-    if (value || errors[name]) setErrors((now) => ({ ...now, [name]: check(name, value) }));
+  const onBlur = ({ currentTarget: { name, value } }: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (value && !errors[name] && check(name, value)) setErrors((now) => ({ ...now, [name]: check(name, value) }));
+  };
+  // Clear a fixed mistake while typing. Doing it on blur would move the send button out from under the press.
+  const onChange = ({ currentTarget: { name, value } }: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (errors[name] && !check(name, value)) setErrors((now) => ({ ...now, [name]: "" }));
   };
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -103,10 +106,10 @@ export function ContactForm({ headline = "Get in touch", intro, topics, details 
           </div>
         ) : (
           <form className="nv-contact-form" noValidate onSubmit={submit}>
-            <Input id={`${id}-name`} name="name" label="Name" autoComplete="name" error={errors.name || undefined} onBlur={onBlur} />
-            <Input id={`${id}-email`} name="email" type="email" inputMode="email" label="Email" autoComplete="email" error={errors.email || undefined} onBlur={onBlur} />
+            <Input id={`${id}-name`} name="name" label="Name" autoComplete="name" error={errors.name || undefined} onBlur={onBlur} onChange={onChange} />
+            <Input id={`${id}-email`} name="email" type="email" inputMode="email" label="Email" autoComplete="email" error={errors.email || undefined} onBlur={onBlur} onChange={onChange} />
             {topics?.length ? <Select id={`${id}-topic`} name="topic" label="What is it about?" options={topics.map((topic) => ({ label: topic, value: topic }))} /> : null}
-            <Textarea id={`${id}-message`} name="message" label="Message" rows={5} error={errors.message || undefined} onBlur={onBlur} />
+            <Textarea id={`${id}-message`} name="message" label="Message" rows={5} error={errors.message || undefined} onBlur={onBlur} onChange={onChange} />
             {state === "unconnected" ? <p className="nv-contact-failed" role="alert">This form is not connected yet, so nothing was sent.{details.length ? " Please use the details on this page instead." : ""}</p> : null}
             {state === "failed" ? <p className="nv-contact-failed" role="alert">It did not send, and nothing you typed is lost. Try again in a minute.</p> : null}
             <Button type="submit" size="lg" loading={state === "sending"}>{submitLabel}</Button>

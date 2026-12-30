@@ -22,7 +22,7 @@ function toggleTheme() {
 }
 
 /** The first few names, so a menu line says what is behind it. */
-const taste = (slug: string) => inFamily(slug).slice(0, 3).map((item, index) => (index ? item.title.toLowerCase() : item.title)).join(", ");
+const taste = (slug: string) => inFamily(slug).slice(0, 3).map((item, index) => (index && !/^[A-Z]{2}/.test(item.title) ? item.title[0]!.toLowerCase() + item.title.slice(1) : item.title)).join(", ");
 const links = (group: string) => FAMILIES.filter((family) => family.group === group).map((family) => ({ label: family.label, href: `/${family.slug}`, note: taste(family.slug) }));
 const split = <T,>(list: T[], size: number) => Array.from({ length: Math.ceil(list.length / size) }, (_, index) => ({ links: list.slice(index * size, (index + 1) * size) }));
 

@@ -13,7 +13,7 @@ export interface MarkerProps {
 }
 
 const css = `
-.nv-marker { position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }
+.nv-marker { position: relative; z-index: 0; white-space: nowrap; }
 .nv-marker svg { position: absolute; z-index: -1; left: -4%; top: 0; width: 108%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .nv-marker[data-kind="highlight"] svg { opacity: 0.42; }
 .nv-marker[data-kind="circle"] svg { left: -9%; top: -16%; width: 118%; height: 136%; }
@@ -48,7 +48,7 @@ export function Marker({ children, kind = "highlight", colour = "var(--novara-co
       const { width, height } = getComputedStyle(drawn);
       setSize([parseFloat(width), parseFloat(height)]);
     });
-    fit.observe(ref.current!);
+    fit.observe(drawn);
     return () => fit.disconnect();
   }, [kind]);
   const [state, setState] = React.useState<"plain" | "wait" | "go">("plain");

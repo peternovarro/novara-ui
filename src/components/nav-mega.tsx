@@ -48,14 +48,14 @@ const css = `
 .nv-mega-panel { position: absolute; z-index: 1; inset: 4rem 0 auto; height: 0; overflow: hidden; border-bottom: 0 solid var(--novara-color-borderStrong); background: var(--novara-color-bg); box-shadow: 0 40px 60px -40px rgb(0 0 0 / 0.55); visibility: hidden; transition: height 460ms var(--novara-ease), visibility 460ms; }
 .nv-mega-panel[data-open] { border-bottom-width: 1px; visibility: visible; }
 .nv-mega-inner { display: grid; gap: 2rem; box-sizing: border-box; padding: 1.75rem var(--novara-gutter, 1.25rem) 2rem; animation: nv-mega-in 420ms var(--novara-ease); }
-.nv-mega-columns { display: flex; flex-wrap: wrap; gap: 2rem clamp(2rem, 6cqw, 5rem); }
+.nv-mega-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-content: start; gap: 2rem clamp(1.5rem, 3cqw, 3rem); }
 .nv-mega-title { margin: 0 0 0.625rem; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); font-weight: 600; }
 .nv-mega-columns ul, .nv-mega-sheet ul { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; }
 .nv-mega-link { display: block; padding: 0.375rem 0; color: inherit; font-weight: 600; text-decoration: none; }
 .nv-mega-link small { display: block; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); font-weight: 500; line-height: 1.45; }
 .nv-mega-link:hover { color: var(--novara-color-accent); }
-.nv-mega-feature { position: relative; display: block; overflow: hidden; max-width: 22rem; border-radius: var(--novara-radius-lg); color: #fff; text-decoration: none; }
-.nv-mega-feature img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 900ms var(--novara-ease); }
+.nv-mega-feature { position: relative; display: block; overflow: hidden; min-height: 13rem; border-radius: var(--novara-radius-lg); color: #fff; text-decoration: none; }
+.nv-mega-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--novara-ease); }
 .nv-mega-feature:hover img { transform: scale(1.05); }
 .nv-mega-feature span { position: absolute; inset: auto 0 0; padding: 2.5rem 1rem 0.875rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.75)); font-weight: 700; }
 .nv-mega-sheet { position: absolute; z-index: 1; inset: 4rem 0 auto; max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0.5rem var(--novara-gutter, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-bottom: 1px solid var(--novara-color-borderStrong); background: var(--novara-color-bg); box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 420ms var(--novara-ease), visibility 420ms; }

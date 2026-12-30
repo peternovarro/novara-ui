@@ -13,12 +13,13 @@ export interface PaginationProps {
 
 const css = `
 .nv-pages { display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0; color: var(--novara-color-text); font: 600 var(--novara-text-sm)/1 var(--novara-font-body); font-variant-numeric: tabular-nums; list-style: none; }
-.nv-pages :is(a, button) { display: grid; place-items: center; box-sizing: border-box; min-width: 2.5rem; height: 2.5rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: var(--novara-radius-md); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.nv-pages li { min-width: 0; }
+.nv-pages :is(a, button) { display: grid; place-items: center; box-sizing: border-box; width: 2.5rem; max-width: 100%; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: var(--novara-radius-md); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
 .nv-pages :is(a, button):hover { border-color: var(--novara-color-borderStrong); }
 .nv-pages [aria-current] { background: var(--novara-color-text); color: var(--novara-color-bg); }
 .nv-pages :is(a, button):focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 2px; }
 .nv-pages :is(a, button)[aria-disabled] { opacity: 0.35; pointer-events: none; }
-.nv-pages-gap { width: 1.5rem; color: var(--novara-color-textMuted); text-align: center; }`;
+.nv-pages-gap { width: 1.5rem; max-width: 100%; color: var(--novara-color-textMuted); text-align: center; }`;
 
 /** Keeps the same number of slots on every page, so the buttons never move under the pointer. */
 export function Pagination({ page, pages, onPageChange, hrefFor, label = "Pages", className = "" }: PaginationProps) {

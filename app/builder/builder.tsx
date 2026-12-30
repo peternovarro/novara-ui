@@ -15,11 +15,13 @@ import { CopyButton } from "../copy";
 
 const arrow = (path: string) => <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d={path} /></svg>;
 
-/** A different kind of the same section, keeping whatever words both have in common. */
+/** A different kind of the same section. Words it has no place for are remembered, in case the next one does. */
 function restyle(entry: Placed, block: string): Placed {
   const next = place(block);
-  const shared = Object.fromEntries(Object.entries(entry.props).filter(([key, value]) => typeof value === "string" && typeof next.props[key] === "string"));
-  return { ...next, id: entry.id, props: { ...next.props, ...shared } };
+  const texts = Object.entries(entry.props).filter((pair): pair is [string, string] => typeof pair[1] === "string");
+  const kept = { ...entry.kept, ...Object.fromEntries(texts) };
+  const shared = Object.fromEntries(Object.entries(kept).filter(([key]) => typeof next.props[key] === "string"));
+  return { ...next, id: entry.id, kept, props: { ...next.props, ...shared } };
 }
 
 export function Builder() {

@@ -1,5 +1,3 @@
-import * as React from "react";
-
 export interface TideLoaderProps {
   /** Read out, and shown underneath unless hidden. */
   label?: string;

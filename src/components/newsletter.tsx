@@ -16,13 +16,13 @@ export interface NewsletterProps {
 
 const css = `
 .nv-news { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-news-grid { display: grid; gap: 1.5rem; align-items: end; }
+.nv-news-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: end; }
 .nv-news-title { max-width: 18ch; margin: 0; font: 300 clamp(1.875rem, 5cqw, 3.25rem)/1.1 var(--novara-font-display); text-wrap: balance; }
 .nv-news-text { max-width: 44ch; margin: 0.75rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 .nv-news-field { position: relative; display: flex; box-sizing: border-box; height: 3.5rem; overflow: hidden; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: var(--novara-color-surface); }
 .nv-news-field:focus-within { border-color: var(--novara-color-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--novara-color-accent) 35%, transparent); }
 .nv-news-field[data-bad] { border-color: var(--novara-color-danger); }
-.nv-news-field input { flex: 1; min-width: 0; padding: 0 0 0 1.375rem; border: 0; outline: none; background: none; color: inherit; font: 500 var(--novara-text-base)/1 var(--novara-font-body); }
+.nv-news-field input { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; padding: 0 0 0 1.375rem; border: 0; outline: none; background: none; color: inherit; font: 500 var(--novara-text-base)/1 var(--novara-font-body); }
 .nv-news-field input::placeholder { color: var(--novara-color-textMuted); opacity: 1; }
 .nv-news-send { position: absolute; top: 0.25rem; right: 0.25rem; bottom: 0.25rem; display: grid; place-items: center; width: 7.5rem; padding: 0; overflow: hidden; border: 0; border-radius: 1.5rem; background: var(--novara-color-text); color: var(--novara-color-bg); font: 700 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; transition: width 720ms var(--novara-ease), background-color 320ms; }
 .nv-news-field input { padding-right: 8.25rem; }

@@ -23,8 +23,8 @@ const css = `
 .nv-reel-text { padding: 6rem var(--novara-gutter, 1.25rem) 1.75rem; }
 .nv-reel-title { max-width: 15ch; margin: 0; font: 300 clamp(2.75rem, 8cqw, 6rem)/1 var(--novara-font-display); text-wrap: balance; }
 .nv-reel-sub { max-width: 46ch; margin: 1rem 0 1.5rem; font-size: var(--novara-text-lg); line-height: 1.55; }
-.nv-reel .nv-button { background: #fff; color: #10151d; }
-.nv-reel .nv-button:hover { background: #dbe5ee; }
+.nv-reel .nv-button[data-variant] { background: #fff; color: #10151d; }
+.nv-reel .nv-button[data-variant]:hover { background: #dbe5ee; }
 .nv-reel-index { display: flex; gap: 0.75rem; padding: 0 var(--novara-gutter, 1.25rem) 1.25rem; }
 .nv-reel-index button { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0.625rem 0 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.35)) no-repeat 0 0 / 100% 2px; color: inherit; font: 600 var(--novara-text-sm)/1.3 var(--novara-font-body); text-align: left; cursor: pointer; position: relative; }
 .nv-reel-index button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.72; }
@@ -34,6 +34,10 @@ const css = `
 .nv-reel[data-paused] :is(i, img) { animation-play-state: paused; }
 .nv-reel-index .nv-reel-pause { flex: none; display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
 .nv-reel-index button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@container (max-width: 34rem) {
+  .nv-reel-index button > span { visibility: hidden; }
+  .nv-reel-index button[aria-current] > span { overflow: visible; visibility: visible; }
+}
 @keyframes nv-reel-drift { from { transform: scale(1); } to { transform: scale(1.09); } }
 @keyframes nv-reel-fill { to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nv-reel-frame { transition: none; } .nv-reel-frame img { animation: none !important; } .nv-reel-index button[aria-current] i { animation: none; transform: none; } }`;

@@ -14,6 +14,7 @@ export interface NavIslandProps {
 const css = `
 .nv-island { position: sticky; z-index: 60; top: 0.75rem; container-type: inline-size; width: 100%; font-family: var(--novara-font-body); }
 .nv-island-pill { display: grid; grid-template-columns: 1fr auto auto; align-items: center; box-sizing: border-box; width: min(100% - 1.5rem, 26rem); margin: 0 auto; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: color-mix(in oklab, var(--novara-color-surface) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--novara-color-text); box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6); transition: width 520ms var(--novara-ease); }
+.nv-island[data-open] .nv-island-pill { background: var(--novara-color-surface); }
 .nv-island-brand { padding: 0 0.875rem; color: inherit; font: 400 1.25rem/1 var(--novara-font-display); text-decoration: none; white-space: nowrap; }
 .nv-island-cta { display: grid; place-items: center; min-height: 2.5rem; padding: 0 1.125rem; border-radius: 1.25rem; background: var(--novara-color-text); color: var(--novara-color-bg); font-size: var(--novara-text-sm); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 180ms; }
 .nv-island-cta:hover { background: var(--novara-color-accent); }

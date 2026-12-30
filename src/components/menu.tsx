@@ -29,9 +29,9 @@ const css = `
 .nv-menu-trigger { display: inline-flex; align-items: center; gap: 0.5rem; box-sizing: border-box; min-width: 2.75rem; min-height: 2.75rem; justify-content: center; padding: 0 0.875rem; border: 1px solid var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); background: var(--novara-color-surface); color: var(--novara-color-text); font: 600 var(--novara-text-base)/1 var(--novara-font-body); cursor: pointer; }
 .nv-menu-trigger:is(:hover, [aria-expanded="true"]) { border-color: var(--novara-color-text); }
 .nv-menu-trigger:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 2px; }
-.nv-menu-list { position: absolute; z-index: 80; top: calc(100% + 0.375rem); left: 0; min-width: 13rem; margin: 0; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: calc(var(--novara-radius-lg) + 4px); outline: none; background: var(--novara-color-surface); color: var(--novara-color-text); box-shadow: 0 26px 50px -24px rgb(0 0 0 / 0.7); transform-origin: 0 0; animation: nv-menu-in 260ms var(--novara-ease); }
-.nv-menu-list[data-align="end"] { right: 0; left: auto; transform-origin: 100% 0; }
-.nv-menu-list[data-up] { top: auto; bottom: calc(100% + 0.375rem); transform-origin: 0 100%; }
+.nv-menu-list { position: fixed; z-index: 80; inset: var(--top, 0) auto auto var(--left, 0); box-sizing: border-box; min-width: 13rem; max-width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: calc(var(--novara-radius-lg) + 4px); outline: none; background: var(--novara-color-surface); color: var(--novara-color-text); box-shadow: 0 26px 50px -24px rgb(0 0 0 / 0.7); transform-origin: 0 0; animation: nv-menu-in 260ms var(--novara-ease); }
+.nv-menu-list[data-align="end"] { transform-origin: 100% 0; }
+.nv-menu-list[data-up] { transform-origin: 0 100%; }
 .nv-menu-list[data-up][data-align="end"] { transform-origin: 100% 100%; }
 .nv-menu-item { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; box-sizing: border-box; width: 100%; min-height: 2.5rem; padding: 0 0.75rem; border: 0; border-radius: var(--novara-radius-sm); outline: none; background: none; color: inherit; font: 600 var(--novara-text-sm)/1.2 var(--novara-font-body); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .nv-menu-item:focus { background: color-mix(in oklab, currentColor 12%, transparent); }
@@ -53,16 +53,36 @@ export function Menu({ trigger, label, items, align = "start", className = "" }:
   const id = React.useId();
   const options = () => [...(list.current?.querySelectorAll<HTMLElement>(".nv-menu-item:not([aria-disabled])") ?? [])];
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!open) return;
-    const box = list.current!.getBoundingClientRect();
-    const trigger = button.current!.getBoundingClientRect();
-    setUp(trigger.bottom + box.height + 12 > window.innerHeight && trigger.top > box.height + 12);
+    const panel = list.current!;
+    const anchor = button.current!;
+    // In the top layer nothing can cut it off, whatever it is inside. Without popover support it is simply fixed.
+    if (panel.showPopover) {
+      panel.popover = "manual";
+      panel.showPopover();
+    }
+    const put = () => {
+      const box = anchor.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = panel;
+      const above = box.bottom + height + 14 > window.innerHeight && box.top > window.innerHeight - box.bottom;
+      const keep = (at: number, size: number, room: number) => `${Math.max(8, Math.min(at, room - size - 8))}px`;
+      panel.style.setProperty("--top", keep(above ? box.top - height - 6 : box.bottom + 6, height, window.innerHeight));
+      panel.style.setProperty("--left", keep(align === "end" ? box.right - width : box.left, width, document.documentElement.clientWidth));
+      setUp(above);
+    };
+    put();
     options().at(open === "last" ? -1 : 0)?.focus({ preventScroll: true });
     const away = (event: PointerEvent) => !root.current?.contains(event.target as Node) && setOpen(false);
     window.addEventListener("pointerdown", away);
-    return () => window.removeEventListener("pointerdown", away);
-  }, [open]);
+    window.addEventListener("resize", put);
+    window.addEventListener("scroll", put, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("pointerdown", away);
+      window.removeEventListener("resize", put);
+      window.removeEventListener("scroll", put, { capture: true });
+    };
+  }, [open, align]);
 
   const close = () => {
     setOpen(false);

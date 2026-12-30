@@ -28,7 +28,7 @@ export function jsx(name: string, props: Record<string, unknown>, indent = 0): s
   const pad = " ".repeat(indent);
   const attributes = Object.entries(rest).filter(([, value]) => value !== undefined).map(([key, value]) => {
     if (value === true) return key;
-    if (typeof value === "string" && !/["\n\\{}]/.test(value)) return `${key}="${value}"`;
+    if (typeof value === "string" && !/["\n\\{}&]/.test(value)) return `${key}="${value}"`;
     return `${key}={${literal(value, indent + 2)}}`;
   });
   const tag = pascal(name);
@@ -36,7 +36,8 @@ export function jsx(name: string, props: Record<string, unknown>, indent = 0): s
   const long = inline.includes("\n") || inline.length + indent > 90;
   const start = long ? `<${tag}\n${attributes.map((attribute) => `${pad}  ${attribute}`).join("\n")}\n${pad}` : inline;
   if (children === undefined) return `${pad}${start}${long ? "" : " "}/>`;
-  return `${pad}${start}>\n${pad}  ${String(children)}\n${pad}</${tag}>`;
+  const text = String(children);
+  return `${pad}${start}>\n${pad}  ${/[{}<>&\n]/.test(text) ? `{${JSON.stringify(text)}}` : text}\n${pad}</${tag}>`;
 }
 
 /** Everything a page needs installed, including the wrapper around its sections. */

@@ -1,5 +1,3 @@
-import * as React from "react";
-
 export interface SkeletonProps {
   /** Lines of text to stand in for. The last is shorter. */
   lines?: number;

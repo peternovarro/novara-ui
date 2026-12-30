@@ -126,7 +126,7 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .stories-demo { height: 100%; }
 .gallery .stage[data-demo="stories"] { padding: 1rem; }
 .stage[data-section][data-bleed] { place-items: center stretch; }
-.stage[data-section] { background: var(--novara-color-bg); }
+.stage:is([data-section], [data-demo="section"]) { background: var(--novara-color-bg); }
 .stage[data-section] > * { width: 100%; }
 .stage:is([data-demo="hero"], [data-demo="hero-split"], [data-demo="hero-reel"]) { min-height: 34rem; }
 .stage[data-demo="hero"] { align-items: stretch; }
