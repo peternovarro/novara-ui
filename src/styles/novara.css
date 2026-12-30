@@ -1,0 +1,26 @@
+:root {
+  --novara-color-bg: hsl(220 18% 6%);
+  --novara-color-bgAlt: hsl(220 14% 10%);
+  --novara-color-surface: hsl(220 16% 12%);
+  --novara-color-text: hsl(210 20% 92%);
+  --novara-color-textMuted: hsl(210 12% 66%);
+  --novara-color-accent: hsl(210 34% 60%);
+  --novara-color-border: hsl(220 12% 18%);
+  --novara-text-xs: 0.75rem;
+  --novara-text-sm: 0.875rem;
+  --novara-text-base: 1rem;
+  --novara-text-lg: 1.125rem;
+  --novara-space-xs: 0.5rem;
+  --novara-space-sm: 0.75rem;
+  --novara-space-md: 1rem;
+  --novara-space-lg: 1.5rem;
+  --novara-radius-sm: 0.5rem;
+  --novara-radius-md: 0.5rem;
+  --novara-radius-lg: 0.5rem;
+  --novara-radius-full: 9999px;
+  --novara-font-body: "Jura", system-ui, sans-serif;
+  --novara-font-display: "Josefin Sans", system-ui, sans-serif;
+  --novara-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --novara-duration-fast: 180ms;
+  --novara-duration-base: 180ms;
+}

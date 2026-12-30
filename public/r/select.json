@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "A labelled native select with an optional placeholder and no silent default.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/select.tsx",
+      "type": "registry:ui",
+      "target": "@ui/select.tsx",
+      "content": "import * as React from \"react\";\nimport { Field, controlSurface } from \"./field\";\n\nexport interface SelectOption {\n  label: string;\n  value: string;\n  disabled?: boolean;\n}\n\nexport interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, \"id\" | \"required\" | \"children\"> {\n  id: string;\n  label: string;\n  options: readonly SelectOption[];\n  description?: string;\n  error?: string;\n  required?: boolean;\n  placeholder?: string;\n}\n\nexport const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(\n  { id, label, options, description, error, required, placeholder, style, ...rest },\n  ref,\n) {\n  return (\n    <Field id={id} label={label} description={description} error={error} required={required}>\n      {(aria) => (\n        <select {...rest} {...aria} ref={ref} data-novara-component=\"select\" required={required} style={{ ...controlSurface, ...style }}>\n          {placeholder ? (\n            <option value=\"\" disabled>\n              {placeholder}\n            </option>\n          ) : null}\n          {options.map((option) => (\n            <option key={option.value} disabled={option.disabled} value={option.value}>\n              {option.label}\n            </option>\n          ))}\n        </select>\n      )}\n    </Field>\n  );\n});\n"
+    },
+    {
+      "path": "src/components/field.tsx",
+      "type": "registry:ui",
+      "target": "@ui/field.tsx",
+      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport function Field({\n  id,\n  label,\n  description,\n  error,\n  required,\n  children,\n}: {\n  id: string;\n  label: string;\n  description?: string;\n  error?: string;\n  required?: boolean;\n  children: (aria: {\n    id: string;\n    \"aria-describedby\"?: string;\n    \"aria-invalid\"?: true;\n    \"aria-required\"?: true;\n  }) => React.ReactNode;\n}) {\n  const descriptionId = description ? `${id}-description` : undefined;\n  const errorId = error ? `${id}-error` : undefined;\n  const describedBy = [descriptionId, errorId].filter(Boolean).join(\" \") || undefined;\n\n  return (\n    <div data-novara-component=\"field\" style={{ display: \"flex\", flexDirection: \"column\", gap: cssVar.spaceXs }}>\n      <label htmlFor={id} style={{ color: cssVar.text, fontFamily: cssVar.fontBody, fontSize: cssVar.textSm }}>\n        {label}\n        {required ? <span aria-hidden=\"true\"> *</span> : null}\n      </label>\n      {description ? (\n        <p id={descriptionId} style={{ color: cssVar.textMuted, fontSize: cssVar.textXs, margin: 0 }}>\n          {description}\n        </p>\n      ) : null}\n      {children({\n        id,\n        \"aria-describedby\": describedBy,\n        \"aria-invalid\": error ? true : undefined,\n        \"aria-required\": required ? true : undefined,\n      })}\n      {error ? (\n        <p id={errorId} role=\"alert\" style={{ color: cssVar.accent, fontSize: cssVar.textXs, margin: 0 }}>\n          {error}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n\nexport const controlSurface: React.CSSProperties = {\n  background: cssVar.surface,\n  borderColor: cssVar.border,\n  borderRadius: cssVar.radiusSm,\n  borderStyle: \"solid\",\n  borderWidth: 1,\n  color: cssVar.text,\n  fontFamily: cssVar.fontBody,\n  fontSize: cssVar.textBase,\n  padding: `${cssVar.spaceXs} ${cssVar.spaceSm}`,\n  width: \"100%\",\n};\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

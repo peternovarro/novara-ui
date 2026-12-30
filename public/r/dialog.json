@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "A modal dialog that traps focus, closes on Escape, and restores focus on close.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/dialog.tsx",
+      "type": "registry:ui",
+      "target": "@ui/dialog.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nconst FOCUSABLE_SELECTOR = [\n  \"a[href]\",\n  \"button:not([disabled])\",\n  \"input:not([disabled])\",\n  \"select:not([disabled])\",\n  \"textarea:not([disabled])\",\n  '[tabindex]:not([tabindex=\"-1\"])',\n].join(\", \");\n\nexport interface DialogProps {\n  open: boolean;\n  onClose: () => void;\n  title: string;\n  children?: React.ReactNode;\n  footer?: React.ReactNode;\n  initialFocusRef?: React.RefObject<HTMLElement | null>;\n}\n\nexport function Dialog({ open, onClose, title, children, footer, initialFocusRef }: DialogProps) {\n  const panelRef = React.useRef<HTMLDivElement>(null);\n  const restoreRef = React.useRef<HTMLElement | null>(null);\n  const titleId = React.useId();\n\n  React.useEffect(() => {\n    if (!open) return;\n    restoreRef.current = document.activeElement as HTMLElement | null;\n    (initialFocusRef?.current ?? panelRef.current)?.focus();\n    return () => restoreRef.current?.focus();\n  }, [open, initialFocusRef]);\n\n  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {\n    if (event.key === \"Escape\") {\n      event.stopPropagation();\n      onClose();\n      return;\n    }\n    if (event.key !== \"Tab\") return;\n    const focusable = panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);\n    if (!focusable || focusable.length === 0) return;\n    const first = focusable[0]!;\n    const last = focusable[focusable.length - 1]!;\n    if (event.shiftKey && document.activeElement === first) {\n      event.preventDefault();\n      last.focus();\n    } else if (!event.shiftKey && document.activeElement === last) {\n      event.preventDefault();\n      first.focus();\n    }\n  };\n\n  if (!open) return null;\n\n  return (\n    <div\n      data-novara-component=\"dialog-overlay\"\n      onClick={onClose}\n      style={{\n        alignItems: \"center\",\n        background: cssVar.bg,\n        display: \"flex\",\n        inset: 0,\n        justifyContent: \"center\",\n        opacity: 0.98,\n        padding: cssVar.spaceMd,\n        position: \"fixed\",\n      }}\n    >\n      <div\n        ref={panelRef}\n        aria-labelledby={titleId}\n        aria-modal=\"true\"\n        data-novara-component=\"dialog\"\n        onClick={(event) => event.stopPropagation()}\n        onKeyDown={onKeyDown}\n        role=\"dialog\"\n        style={{\n          background: cssVar.surface,\n          borderColor: cssVar.border,\n          borderRadius: cssVar.radiusLg,\n          borderStyle: \"solid\",\n          borderWidth: 1,\n          color: cssVar.text,\n          fontFamily: cssVar.fontBody,\n          maxWidth: \"32rem\",\n          padding: cssVar.spaceLg,\n          width: \"100%\",\n        }}\n        tabIndex={-1}\n      >\n        <h2 id={titleId} style={{ fontFamily: cssVar.fontDisplay, fontSize: cssVar.textLg, margin: 0 }}>\n          {title}\n        </h2>\n        <div style={{ paddingTop: cssVar.spaceSm }}>{children}</div>\n        {footer ? (\n          <div style={{ display: \"flex\", gap: cssVar.spaceXs, justifyContent: \"flex-end\", paddingTop: cssVar.spaceMd }}>{footer}</div>\n        ) : null}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

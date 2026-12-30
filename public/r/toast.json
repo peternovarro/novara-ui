@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Status and error notifications with a stable announcement region.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/toast.tsx",
+      "type": "registry:ui",
+      "target": "@ui/toast.tsx",
+      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport type ToastTone = \"info\" | \"success\" | \"error\";\n\nexport interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {\n  tone?: ToastTone;\n  children?: React.ReactNode;\n}\n\nexport function Toast({ tone = \"info\", style, children, ...rest }: ToastProps) {\n  const assertive = tone === \"error\";\n  return (\n    <div\n      {...rest}\n      aria-live={assertive ? \"assertive\" : \"polite\"}\n      data-novara-component=\"toast\"\n      data-tone={tone}\n      role={assertive ? \"alert\" : \"status\"}\n      style={{\n        background: cssVar.surface,\n        borderColor: tone === \"info\" ? cssVar.border : cssVar.accent,\n        borderRadius: cssVar.radiusMd,\n        borderStyle: \"solid\",\n        borderWidth: 1,\n        color: cssVar.text,\n        fontFamily: cssVar.fontBody,\n        fontSize: cssVar.textSm,\n        padding: `${cssVar.spaceSm} ${cssVar.spaceMd}`,\n        ...style,\n      }}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function ToastRegion({ children, label = \"Notifications\" }: { children?: React.ReactNode; label?: string }) {\n  return (\n    <div aria-label={label} data-novara-component=\"toast-region\" role=\"region\" style={{ display: \"flex\", flexDirection: \"column\", gap: cssVar.spaceXs }}>\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

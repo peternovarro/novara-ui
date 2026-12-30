@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:block",
+  "title": "Hero",
+  "description": "A marketing hero with eyebrow, headline, supporting copy and two actions.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/hero.tsx",
+      "type": "registry:component",
+      "target": "@ui/hero.tsx",
+      "content": "import { cssVar } from \"./tokens\";\n\nexport function Hero({\n  eyebrow,\n  headline,\n  sub,\n  primary,\n  secondary,\n}: {\n  eyebrow?: string;\n  headline: string;\n  sub?: string;\n  primary?: { href: string; label: string };\n  secondary?: { href: string; label: string };\n}) {\n  return (\n    <section data-novara-component=\"hero\" style={{ color: cssVar.text, fontFamily: cssVar.fontBody, padding: \"4rem 0\" }}>\n      {eyebrow ? (\n        <p style={{ color: cssVar.accent, fontSize: cssVar.textXs, letterSpacing: \"0.2em\", textTransform: \"uppercase\" }}>{eyebrow}</p>\n      ) : null}\n      <h1 style={{ fontFamily: cssVar.fontDisplay, fontSize: \"clamp(2.5rem, 7vw, 4.5rem)\", fontWeight: 300, lineHeight: 1.05, margin: \"0 0 1rem\" }}>\n        {headline}\n      </h1>\n      {sub ? <p style={{ color: cssVar.textMuted, maxWidth: \"40ch\", lineHeight: 1.6 }}>{sub}</p> : null}\n      <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\", marginTop: \"1.5rem\" }}>\n        {primary ? (\n          <a href={primary.href} style={{ background: cssVar.text, color: cssVar.bg, padding: \"0.875rem 1.5rem\", borderRadius: cssVar.radiusMd, textDecoration: \"none\" }}>\n            {primary.label}\n          </a>\n        ) : null}\n        {secondary ? (\n          <a href={secondary.href} style={{ border: `1px solid ${cssVar.border}`, color: cssVar.text, padding: \"0.875rem 1.5rem\", borderRadius: cssVar.radiusMd, textDecoration: \"none\" }}>\n            {secondary.label}\n          </a>\n        ) : null}\n      </div>\n    </section>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

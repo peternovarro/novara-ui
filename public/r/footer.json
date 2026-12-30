@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer",
+  "type": "registry:block",
+  "title": "Footer",
+  "description": "A minimal site footer with brand and tagline.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/footer.tsx",
+      "type": "registry:component",
+      "target": "@ui/footer.tsx",
+      "content": "import { cssVar } from \"./tokens\";\n\nexport function Footer({ brand, tagline }: { brand: string; tagline?: string }) {\n  return (\n    <footer\n      data-novara-component=\"footer\"\n      style={{\n        borderTop: `1px solid ${cssVar.border}`,\n        color: cssVar.text,\n        fontFamily: cssVar.fontBody,\n        padding: \"2rem 0\",\n      }}\n    >\n      <strong>{brand}</strong>\n      {tagline ? <p style={{ color: cssVar.textMuted }}>{tagline}</p> : null}\n    </footer>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

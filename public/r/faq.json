@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "type": "registry:block",
+  "title": "FAQ",
+  "description": "An accordion of questions that keeps one answer open at a time.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/faq.tsx",
+      "type": "registry:component",
+      "target": "@ui/faq.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport function Faq({ items }: { items: { question: string; answer: string }[] }) {\n  const [open, setOpen] = useState(0);\n  return (\n    <div data-novara-component=\"faq\" style={{ borderTop: `1px solid ${cssVar.border}` }}>\n      {items.map((item, index) => {\n        const expanded = open === index;\n        return (\n          <div key={item.question} style={{ borderBottom: `1px solid ${cssVar.border}` }}>\n            <button\n              type=\"button\"\n              aria-expanded={expanded}\n              onClick={() => setOpen(expanded ? -1 : index)}\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                background: \"transparent\",\n                color: cssVar.text,\n                border: 0,\n                padding: \"1rem 0\",\n                fontFamily: cssVar.fontBody,\n                fontSize: cssVar.textBase,\n                cursor: \"pointer\",\n              }}\n            >\n              {item.question}\n            </button>\n            {expanded ? <p style={{ color: cssVar.textMuted, marginTop: 0 }}>{item.answer}</p> : null}\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

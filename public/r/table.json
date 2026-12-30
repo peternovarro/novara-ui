@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "A data table that requires a caption and can hide it visually.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/table.tsx",
+      "type": "registry:ui",
+      "target": "@ui/table.tsx",
+      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport interface TableColumn<Row> {\n  key: string;\n  header: string;\n  numeric?: boolean;\n  render: (row: Row) => React.ReactNode;\n}\n\nexport interface TableProps<Row> extends React.HTMLAttributes<HTMLTableElement> {\n  caption: string;\n  columns: readonly TableColumn<Row>[];\n  rows: readonly Row[];\n  rowKey: (row: Row, index: number) => string;\n  captionVisible?: boolean;\n  emptyMessage?: string;\n}\n\nconst visuallyHidden: React.CSSProperties = {\n  border: 0,\n  clip: \"rect(0 0 0 0)\",\n  height: 1,\n  overflow: \"hidden\",\n  padding: 0,\n  position: \"absolute\",\n  whiteSpace: \"nowrap\",\n  width: 1,\n};\n\nexport function Table<Row>({\n  caption,\n  columns,\n  rows,\n  rowKey,\n  captionVisible = true,\n  emptyMessage = \"No results.\",\n  style,\n  ...rest\n}: TableProps<Row>) {\n  const cell: React.CSSProperties = {\n    borderBottomColor: cssVar.border,\n    borderBottomStyle: \"solid\",\n    borderBottomWidth: 1,\n    padding: `${cssVar.spaceXs} ${cssVar.spaceSm}`,\n  };\n\n  return (\n    <table\n      {...rest}\n      data-novara-component=\"table\"\n      style={{\n        borderCollapse: \"collapse\",\n        color: cssVar.text,\n        fontFamily: cssVar.fontBody,\n        fontSize: cssVar.textSm,\n        width: \"100%\",\n        ...style,\n      }}\n    >\n      <caption style={captionVisible ? { color: cssVar.textMuted, paddingBottom: cssVar.spaceSm, textAlign: \"left\" } : visuallyHidden}>\n        {caption}\n      </caption>\n      <thead>\n        <tr>\n          {columns.map((column) => (\n            <th key={column.key} scope=\"col\" style={{ ...cell, textAlign: column.numeric ? \"right\" : \"left\" }}>\n              {column.header}\n            </th>\n          ))}\n        </tr>\n      </thead>\n      <tbody>\n        {rows.length === 0 ? (\n          <tr>\n            <td colSpan={columns.length} style={{ ...cell, color: cssVar.textMuted }}>\n              {emptyMessage}\n            </td>\n          </tr>\n        ) : (\n          rows.map((row, index) => (\n            <tr key={rowKey(row, index)}>\n              {columns.map((column) => (\n                <td key={column.key} style={{ ...cell, textAlign: column.numeric ? \"right\" : \"left\" }}>\n                  {column.render(row)}\n                </td>\n              ))}\n            </tr>\n          ))\n        )}\n      </tbody>\n    </table>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}

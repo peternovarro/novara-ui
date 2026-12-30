@@ -1,0 +1,6 @@
+@import "../src/styles/novara.css";
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); }
+a { color: inherit; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }

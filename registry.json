@@ -1,0 +1,152 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "novara-ui",
+  "homepage": "https://github.com/peternovarro/novara-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Novara theme",
+      "description": "Official Novara colour, type, spacing and motion tokens.",
+      "files": [
+        { "path": "src/styles/novara.css", "type": "registry:file", "target": "~/novara.css" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary, secondary and ghost actions. A loading button stays in the tab order.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/button.tsx", "type": "registry:ui", "target": "@ui/button.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A compact status label with an optional screen-reader name.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/badge.tsx", "type": "registry:ui", "target": "@ui/badge.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A bordered surface for grouped content.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/card.tsx", "type": "registry:ui", "target": "@ui/card.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A labelled text field with description and error wiring.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/input.tsx", "type": "registry:ui", "target": "@ui/input.tsx" },
+        { "path": "src/components/field.tsx", "type": "registry:ui", "target": "@ui/field.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A labelled multi-line field with the same accessibility contract as Input.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/textarea.tsx", "type": "registry:ui", "target": "@ui/textarea.tsx" },
+        { "path": "src/components/field.tsx", "type": "registry:ui", "target": "@ui/field.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A labelled native select with an optional placeholder and no silent default.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/select.tsx", "type": "registry:ui", "target": "@ui/select.tsx" },
+        { "path": "src/components/field.tsx", "type": "registry:ui", "target": "@ui/field.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal dialog that traps focus, closes on Escape, and restores focus on close.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/dialog.tsx", "type": "registry:ui", "target": "@ui/dialog.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A data table that requires a caption and can hide it visually.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/table.tsx", "type": "registry:ui", "target": "@ui/table.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Status and error notifications with a stable announcement region.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/toast.tsx", "type": "registry:ui", "target": "@ui/toast.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "A marketing hero with eyebrow, headline, supporting copy and two actions.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/hero.tsx", "type": "registry:component", "target": "@ui/hero.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "An accordion of questions that keeps one answer open at a time.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/faq.tsx", "type": "registry:component", "target": "@ui/faq.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "A minimal site footer with brand and tagline.",
+      "registryDependencies": ["peternovarro/novara-ui/theme"],
+      "files": [
+        { "path": "src/components/footer.tsx", "type": "registry:component", "target": "@ui/footer.tsx" },
+        { "path": "src/components/tokens.ts", "type": "registry:lib", "target": "@ui/tokens.ts" }
+      ]
+    }
+  ]
+}

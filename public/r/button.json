@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Primary, secondary and ghost actions. A loading button stays in the tab order.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/button.tsx",
+      "type": "registry:ui",
+      "target": "@ui/button.tsx",
+      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\";\nexport type ButtonSize = \"sm\" | \"md\";\n\nexport interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  loading?: boolean;\n}\n\nconst surfaces: Record<ButtonVariant, React.CSSProperties> = {\n  primary: { background: cssVar.accent, color: cssVar.bg, borderColor: cssVar.accent },\n  secondary: { background: cssVar.surface, color: cssVar.text, borderColor: cssVar.border },\n  ghost: { background: \"transparent\", color: cssVar.text, borderColor: \"transparent\" },\n};\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = \"primary\", size = \"md\", loading = false, disabled, style, children, ...rest },\n  ref,\n) {\n  const inactive = disabled || loading;\n  return (\n    <button\n      {...rest}\n      ref={ref}\n      aria-busy={loading || undefined}\n      aria-disabled={inactive || undefined}\n      data-novara-component=\"button\"\n      data-variant={variant}\n      disabled={disabled}\n      onClick={loading ? undefined : rest.onClick}\n      style={{\n        alignItems: \"center\",\n        borderRadius: cssVar.radiusMd,\n        borderStyle: \"solid\",\n        borderWidth: 1,\n        cursor: inactive ? \"not-allowed\" : \"pointer\",\n        display: \"inline-flex\",\n        fontFamily: cssVar.fontBody,\n        fontSize: size === \"sm\" ? cssVar.textSm : cssVar.textBase,\n        gap: cssVar.spaceXs,\n        justifyContent: \"center\",\n        opacity: inactive ? 0.6 : 1,\n        padding: size === \"sm\" ? `${cssVar.spaceXs} ${cssVar.spaceSm}` : `${cssVar.spaceSm} ${cssVar.spaceMd}`,\n        transition: `opacity ${cssVar.durationFast} ${cssVar.ease}`,\n        ...surfaces[variant],\n        ...style,\n      }}\n      type={rest.type ?? \"button\"}\n    >\n      {children}\n    </button>\n  );\n});\n"
+    },
+    {
+      "path": "src/components/tokens.ts",
+      "type": "registry:lib",
+      "target": "@ui/tokens.ts",
+      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+    }
+  ]
+}
