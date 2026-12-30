@@ -35,6 +35,17 @@ Every component reads `--novara-*` CSS variables. Swap the values in `novara.css
 
 ## Catalogue
 
+The public catalogue is [https://ui.novarastudios.co.uk](https://ui.novarastudios.co.uk).
+
+Hosted registry:
+
+```bash
+npx shadcn@latest registry add @novara=https://ui.novarastudios.co.uk/r/{name}.json
+npx shadcn@latest add @novara/button
+```
+
+Local catalogue:
+
 ```bash
 npm install
 npm run dev

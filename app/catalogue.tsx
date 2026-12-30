@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { GITHUB_URL } from "../lib/site";
 import { Badge } from "../src/components/badge";
 import { Button } from "../src/components/button";
 import { Card } from "../src/components/card";
@@ -35,7 +36,12 @@ export function Catalogue() {
 
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: "3rem 1.5rem 5rem" }}>
-      <p style={{ letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--novara-color-accent)", fontSize: 12 }}>Novara UI</p>
+      <header style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "baseline", flexWrap: "wrap" }}>
+        <p style={{ letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--novara-color-accent)", fontSize: 12, margin: 0 }}>Novara UI</p>
+        <a href={GITHUB_URL} style={{ color: "var(--novara-color-textMuted)", fontSize: 14 }}>
+          GitHub
+        </a>
+      </header>
       <h1 style={{ fontFamily: "var(--novara-font-display)", fontWeight: 300, fontSize: "clamp(2.5rem, 6vw, 4.5rem)", margin: "0.5rem 0 1rem" }}>
         Components you can own.
       </h1>
@@ -103,13 +109,30 @@ export function Catalogue() {
           </ToastRegion>
         </Card>
 
-        <Hero eyebrow="Block" headline="A quieter hero." sub="Use this when the page should open with type, not a photograph." primary={{ href: "#install", label: "Install" }} secondary={{ href: "https://github.com/peternovarro/novara-ui", label: "GitHub" }} />
-        <Faq items={[{ question: "Do I install an npm package?", answer: "No. The CLI copies the source into your project." }, { question: "Can I restyle it?", answer: "Yes. Change the --novara-* variables in novara.css." }]} />
+        <Hero
+          eyebrow="Block"
+          headline="A quieter hero."
+          sub="Use this when the page should open with type, not a photograph."
+          primary={{ href: "#install", label: "Install" }}
+          secondary={{ href: GITHUB_URL, label: "GitHub" }}
+        />
+        <Faq
+          items={[
+            { question: "Do I install an npm package?", answer: "No. The CLI copies the source into your project." },
+            { question: "Can I restyle it?", answer: "Yes. Change the --novara-* variables in novara.css." },
+          ]}
+        />
         <Footer brand="Novara UI" tagline="Open source from Novara Studios." />
       </section>
 
       <section id="install" style={{ marginTop: "3rem" }}>
         <h2 style={{ fontFamily: "var(--novara-font-display)", fontWeight: 300 }}>Install any item</h2>
+        <p style={{ color: "var(--novara-color-textMuted)" }}>
+          Install from GitHub, or add the hosted registry and use <code>@novara/button</code>.
+        </p>
+        <pre style={{ background: "var(--novara-color-surface)", padding: "1rem", overflow: "auto", border: "1px solid var(--novara-color-border)" }}>
+          <code>{`npx shadcn@latest registry add @novara=https://ui.novarastudios.co.uk/r/{name}.json`}</code>
+        </pre>
         <ul>
           {items.map((item) => (
             <li key={item}>
