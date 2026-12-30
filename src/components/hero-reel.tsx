@@ -20,12 +20,12 @@ const css = `
 .nv-reel-frame img { width: 100%; height: 100%; object-fit: cover; }
 .nv-reel-frame:is([data-on], [data-leaving]) img { animation: nv-reel-drift calc(var(--time) + 1400ms) linear both; }
 .nv-reel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(6 9 14 / 0.25), transparent 30%, rgb(6 9 14 / 0.82)); }
-.nv-reel-text { padding: 6rem clamp(1.25rem, 5cqw, 4rem) 1.75rem; }
+.nv-reel-text { padding: 6rem var(--novara-gutter, 1.25rem) 1.75rem; }
 .nv-reel-title { max-width: 15ch; margin: 0; font: 300 clamp(2.75rem, 8cqw, 6rem)/1 var(--novara-font-display); text-wrap: balance; }
 .nv-reel-sub { max-width: 46ch; margin: 1rem 0 1.5rem; font-size: var(--novara-text-lg); line-height: 1.55; }
 .nv-reel .nv-button { background: #fff; color: #10151d; }
 .nv-reel .nv-button:hover { background: #dbe5ee; }
-.nv-reel-index { display: flex; gap: 0.75rem; padding: 0 clamp(1.25rem, 5cqw, 4rem) 1.25rem; }
+.nv-reel-index { display: flex; gap: 0.75rem; padding: 0 var(--novara-gutter, 1.25rem) 1.25rem; }
 .nv-reel-index button { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0.625rem 0 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.35)) no-repeat 0 0 / 100% 2px; color: inherit; font: 600 var(--novara-text-sm)/1.3 var(--novara-font-body); text-align: left; cursor: pointer; position: relative; }
 .nv-reel-index button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.72; }
 .nv-reel-index button:is(:hover, [aria-current]) span { opacity: 1; }

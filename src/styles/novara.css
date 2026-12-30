@@ -1,4 +1,4 @@
-:root {
+:root, [data-novara-theme="dark"] {
   color-scheme: dark;
   --novara-color-bg: hsl(220 18% 6%);
   --novara-color-bgAlt: hsl(220 14% 10%);
@@ -10,6 +10,9 @@
   --novara-color-borderStrong: hsl(215 12% 42%);
   --novara-color-danger: hsl(8 72% 66%);
   --novara-color-success: hsl(158 38% 58%);
+}
+
+:root {
   --novara-text-xs: 0.75rem;
   --novara-text-sm: 0.875rem;
   --novara-text-base: 1rem;
@@ -24,12 +27,14 @@
   --novara-radius-full: 9999px;
   --novara-font-body: "Jura", system-ui, sans-serif;
   --novara-font-display: "Josefin Sans", system-ui, sans-serif;
+  /* The space beside a page. Every section lines up on it. cqw is the width of the section itself. */
+  --novara-gutter: max(clamp(1.25rem, 5cqw, 4rem), calc((100cqw - 76rem) / 2));
   --novara-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --novara-duration-fast: 180ms;
   --novara-duration-base: 180ms;
 }
 
-/* Put data-novara-theme="light" on <html>, or on any section that should be light. */
+/* Put data-novara-theme="light" on <html>, or on any section that should be light. "dark" switches a section back. */
 [data-novara-theme="light"] {
   color-scheme: light;
   --novara-color-bg: hsl(210 22% 96%);

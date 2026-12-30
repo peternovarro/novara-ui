@@ -5,6 +5,7 @@ import * as React from "react";
 export interface MegaLink {
   label: string;
   href: string;
+  /** A few words under the link. */
   note?: string;
 }
 
@@ -13,6 +14,7 @@ export interface MegaItem {
   /** Makes it a plain link. Leave it out and give columns for a panel. */
   href?: string;
   columns?: readonly { title?: string; links: readonly MegaLink[] }[];
+  /** A picture link at the end of the panel. */
   feature?: { src: string; alt: string; title: string; href: string };
 }
 
@@ -23,13 +25,14 @@ export interface NavMegaProps {
   children?: React.ReactNode;
   /** Your router's link component. */
   linkAs?: React.ElementType;
+  /** Where the brand links to. */
   homeHref?: string;
   className?: string;
 }
 
 const css = `
 .nv-mega { position: sticky; z-index: 60; top: 0; container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-mega-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.5rem; box-sizing: border-box; height: 4rem; padding: 0 var(--gutter, 1.25rem); border-bottom: 1px solid var(--novara-color-border); background: var(--novara-color-bg); }
+.nv-mega-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.5rem; box-sizing: border-box; height: 4rem; padding: 0 var(--novara-gutter, 1.25rem); border-bottom: 1px solid var(--novara-color-border); background: var(--novara-color-bg); }
 .nv-mega-brand { display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem; color: inherit; font: 400 1.25rem/1 var(--novara-font-display); text-decoration: none; white-space: nowrap; }
 .nv-mega-items { display: none; margin: 0; padding: 0; list-style: none; }
 .nv-mega-item { display: flex; align-items: center; gap: 0.375rem; min-height: 2.5rem; padding: 0 0.75rem; border: 0; border-radius: var(--novara-radius-md); background: none; color: inherit; font: 600 var(--novara-text-sm)/1 var(--novara-font-body); text-decoration: none; cursor: pointer; }
@@ -44,7 +47,7 @@ const css = `
 .nv-mega-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
 .nv-mega-panel { position: absolute; z-index: 1; inset: 4rem 0 auto; height: 0; overflow: hidden; border-bottom: 0 solid var(--novara-color-borderStrong); background: var(--novara-color-bg); box-shadow: 0 40px 60px -40px rgb(0 0 0 / 0.55); visibility: hidden; transition: height 460ms var(--novara-ease), visibility 460ms; }
 .nv-mega-panel[data-open] { border-bottom-width: 1px; visibility: visible; }
-.nv-mega-inner { display: grid; gap: 2rem; box-sizing: border-box; padding: 1.75rem var(--gutter, 1.25rem) 2rem; animation: nv-mega-in 420ms var(--novara-ease); }
+.nv-mega-inner { display: grid; gap: 2rem; box-sizing: border-box; padding: 1.75rem var(--novara-gutter, 1.25rem) 2rem; animation: nv-mega-in 420ms var(--novara-ease); }
 .nv-mega-columns { display: flex; flex-wrap: wrap; gap: 2rem clamp(2rem, 6cqw, 5rem); }
 .nv-mega-title { margin: 0 0 0.625rem; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); font-weight: 600; }
 .nv-mega-columns ul, .nv-mega-sheet ul { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; }
@@ -55,7 +58,7 @@ const css = `
 .nv-mega-feature img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 900ms var(--novara-ease); }
 .nv-mega-feature:hover img { transform: scale(1.05); }
 .nv-mega-feature span { position: absolute; inset: auto 0 0; padding: 2.5rem 1rem 0.875rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.75)); font-weight: 700; }
-.nv-mega-sheet { position: absolute; z-index: 1; inset: 4rem 0 auto; max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0.5rem var(--gutter, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-bottom: 1px solid var(--novara-color-borderStrong); background: var(--novara-color-bg); box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 420ms var(--novara-ease), visibility 420ms; }
+.nv-mega-sheet { position: absolute; z-index: 1; inset: 4rem 0 auto; max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0.5rem var(--novara-gutter, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-bottom: 1px solid var(--novara-color-borderStrong); background: var(--novara-color-bg); box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 420ms var(--novara-ease), visibility 420ms; }
 .nv-mega-sheet[data-open] { clip-path: inset(0 0 -5rem 0); visibility: visible; }
 .nv-mega-sheet details, .nv-mega-sheet > .nv-mega-link { border-bottom: 1px solid var(--novara-color-border); }
 .nv-mega-sheet summary, .nv-mega-sheet > .nv-mega-link { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; padding: 0; font: 400 1.375rem/1.2 var(--novara-font-display); list-style: none; cursor: pointer; }

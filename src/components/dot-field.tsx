@@ -18,7 +18,7 @@ const css = `
 .nv-dots canvas { display: block; width: 100%; height: 100%; }`;
 
 /** A halftone that breathes like a swell at sea and parts around the pointer. Dots take the text colour. */
-export function DotField({ gap = 17, size = 6, speed = 1, push = 26, className = "" }: DotFieldProps) {
+export function DotField({ gap = 17, size = 10, speed = 1, push = 26, className = "" }: DotFieldProps) {
   const host = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const element = host.current!;
@@ -41,7 +41,7 @@ export function DotField({ gap = 17, size = 6, speed = 1, push = 26, className =
       for (let y = gap / 2; y < height + gap; y += gap) {
         for (let x = gap / 2; x < width + gap; x += gap) {
           const swell = Math.sin(x * 0.011 + y * 0.006 - t * 1.1) + Math.sin(y * 0.017 - x * 0.005 + t * 0.7) + Math.sin((x + y) * 0.008 + t * 0.45);
-          let r = (size / 2) * (0.16 + 0.84 * Math.max(0, (swell + 1.6) / 4.6) ** 1.6);
+          let r = (size / 2) * (0.2 + 0.8 * Math.min(1, Math.max(0, (swell + 1.7) / 4)) ** 1.5);
           let px = x;
           let py = y;
           const dx = x - hand.x;

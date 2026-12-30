@@ -15,7 +15,7 @@ export interface ContactFormProps {
   details?: readonly { label: string; value: string; href?: string }[];
   /** Sends the message. Throw to show the error. */
   onSend?: (message: Record<string, string>) => void | Promise<void>;
-  /** Posts the fields as JSON to this address when onSend is not given. */
+  /** Posts the fields as JSON to this address when onSend is not given. One of the two is needed. */
   action?: string;
   submitLabel?: string;
   /** Shown once it has gone. Say when you will reply. */
@@ -47,7 +47,7 @@ const css = `
 export function ContactForm({ headline = "Get in touch", intro, topics, details = [], onSend, action, submitLabel = "Send message", thanks = "We will reply within one working day." }: ContactFormProps) {
   const id = React.useId();
   const [errors, setErrors] = React.useState<Record<string, string>>({});
-  const [state, setState] = React.useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [state, setState] = React.useState<"idle" | "sending" | "sent" | "failed" | "unconnected">("idle");
   const done = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     if (state === "sent") done.current?.focus();
@@ -71,11 +71,13 @@ export function ContactForm({ headline = "Get in touch", intro, topics, details 
     setErrors(found);
     const first = Object.keys(found).find((name) => found[name]);
     if (first) return (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+    // Never say it was sent when there is nowhere for it to go.
+    if (!onSend && !action) return setState("unconnected");
     setState("sending");
     try {
       if (onSend) await onSend(message);
-      else if (action) {
-        const reply = await fetch(action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) });
+      else {
+        const reply = await fetch(action!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) });
         if (!reply.ok) throw new Error(String(reply.status));
       }
       setState("sent");
@@ -105,6 +107,7 @@ export function ContactForm({ headline = "Get in touch", intro, topics, details 
             <Input id={`${id}-email`} name="email" type="email" inputMode="email" label="Email" autoComplete="email" error={errors.email || undefined} onBlur={onBlur} />
             {topics?.length ? <Select id={`${id}-topic`} name="topic" label="What is it about?" options={topics.map((topic) => ({ label: topic, value: topic }))} /> : null}
             <Textarea id={`${id}-message`} name="message" label="Message" rows={5} error={errors.message || undefined} onBlur={onBlur} />
+            {state === "unconnected" ? <p className="nv-contact-failed" role="alert">This form is not connected yet, so nothing was sent.{details.length ? " Please use the details on this page instead." : ""}</p> : null}
             {state === "failed" ? <p className="nv-contact-failed" role="alert">It did not send, and nothing you typed is lost. Try again in a minute.</p> : null}
             <Button type="submit" size="lg" loading={state === "sending"}>{submitLabel}</Button>
           </form>

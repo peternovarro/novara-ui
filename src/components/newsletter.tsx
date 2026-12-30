@@ -10,7 +10,7 @@ export interface NewsletterProps {
   thanks?: string;
   /** Saves the address. Throw to show the error. */
   onSubscribe?: (email: string) => void | Promise<void>;
-  /** Posts { email } as JSON to this address when onSubscribe is not given. */
+  /** Posts { email } as JSON to this address when onSubscribe is not given. One of the two is needed. */
   action?: string;
 }
 
@@ -28,7 +28,7 @@ const css = `
 .nv-news-field input { padding-right: 8.25rem; }
 .nv-news-send:hover { background: var(--novara-color-accent); }
 .nv-news-send:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 2px; }
-.nv-news-send > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.625rem; white-space: nowrap; transition: opacity 220ms, transform 420ms var(--novara-ease); }
+.nv-news-send > span { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 0.625rem; white-space: nowrap; transition: opacity 220ms, transform 420ms var(--novara-ease); }
 .nv-news-send > span:last-child { opacity: 0; transform: translateY(12px); }
 .nv-news-field[data-state="sent"] .nv-news-send { width: calc(100% - 0.5rem); background: var(--novara-color-success); cursor: default; }
 .nv-news-field[data-state="sent"] .nv-news-send > span:first-child { opacity: 0; transform: translateY(-12px); }
@@ -52,12 +52,14 @@ export function Newsletter({ headline, text, submitLabel = "Sign up", thanks = "
       setError("Check the address, such as name@example.com");
       return input.focus();
     }
+    // Never say it worked when there is nowhere for the address to go.
+    if (!onSubscribe && !action) return setError("Sign-up is not connected yet, so nothing was saved.");
     setError("");
     setState("sending");
     try {
       if (onSubscribe) await onSubscribe(email);
-      else if (action) {
-        const reply = await fetch(action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      else {
+        const reply = await fetch(action!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
         if (!reply.ok) throw new Error(String(reply.status));
       }
       setState("sent");

@@ -4,7 +4,7 @@
   "type": "registry:block",
   "title": "Pricing",
   "categories": [
-    "blocks"
+    "pricing"
   ],
   "description": "Plans with a yearly switch and prices that roll.",
   "registryDependencies": [

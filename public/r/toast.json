@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Toast",
   "categories": [
-    "interface"
+    "toasts"
   ],
   "description": "Short messages with an undo action. Hovering stops the clock.",
   "registryDependencies": [

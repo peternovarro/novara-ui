@@ -32,6 +32,8 @@ const css = `
 .nv-island :is(a, button):focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 1px; border-radius: 1.25rem; }
 @container (min-width: 44rem) {
   .nv-island-pill { grid-template-columns: auto 1fr auto; width: fit-content; }
+  /* Over a hero it floats instead of taking up a row. */
+  .nv-island:has(+ :is(.nv-hero, .nv-hsplit, .nv-reel, .nv-aperture, .nv-ctap)) .nv-island-pill { margin-bottom: -4rem; }
   .nv-island-toggle { display: none; }
   .nv-island-drop { display: block; grid-column: 2; grid-row: 1; visibility: visible; }
   .nv-island-links { flex-direction: row; overflow: visible; padding: 0 0.75rem; }

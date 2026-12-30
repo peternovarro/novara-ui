@@ -3,6 +3,7 @@ import * as React from "react";
 export interface TideLoaderProps {
   /** Read out, and shown underneath unless hidden. */
   label?: string;
+  /** Hide the words and keep them for screen readers. */
   labelHidden?: boolean;
   /** Width in pixels. */
   size?: number;

@@ -36,10 +36,11 @@ export function SlideConfirm({ children, onConfirm, doneLabel = "Done", classNam
   const root = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
-    const measure = () => setRoom(root.current!.clientWidth - 58);
+    const element = root.current!;
+    const measure = () => setRoom(element.clientWidth - 58);
     measure();
     const resize = new ResizeObserver(measure);
-    resize.observe(root.current!);
+    resize.observe(element);
     return () => resize.disconnect();
   }, []);
 

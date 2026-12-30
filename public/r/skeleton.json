@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "categories": [
+    "loading"
+  ],
+  "description": "Grey shapes where content will be, crossed by a single glint.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/skeleton.tsx",
+      "type": "registry:ui",
+      "target": "@ui/skeleton.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface SkeletonProps {\n  /** Lines of text to stand in for. The last is shorter. */\n  lines?: number;\n  /** Add a picture above the lines, as width / height. */\n  picture?: string;\n  /** Add a round avatar beside the lines. */\n  avatar?: boolean;\n  /** Read out while it is showing. */\n  label?: string;\n  className?: string;\n}\n\nconst css = `\n.nv-bones { display: grid; gap: 1rem; width: 100%; --bone: color-mix(in oklab, var(--novara-color-text) 13%, transparent); }\n.nv-bones-row { display: grid; grid-template-columns: auto 1fr; gap: 0.875rem; align-items: center; }\n.nv-bones-lines { display: grid; gap: 0.625rem; }\n.nv-bones i { display: block; height: 0.8rem; border-radius: 4px; background: linear-gradient(100deg, transparent 35%, color-mix(in oklab, var(--novara-color-text) 14%, transparent) 50%, transparent 65%) var(--bone); background-size: 100vw 100%; background-attachment: fixed; background-repeat: no-repeat; animation: nv-bones 1.7s linear infinite; }\n.nv-bones i[data-picture] { height: auto; border-radius: var(--novara-radius-lg); }\n.nv-bones i[data-avatar] { width: 2.75rem; height: 2.75rem; border-radius: 50%; }\n@keyframes nv-bones { from { background-position: -100vw 0; } to { background-position: 100vw 0; } }\n@supports (-webkit-touch-callout: none) { .nv-bones i { background-attachment: scroll; background-size: 200% 100%; } }\n@media (prefers-reduced-motion: reduce) { .nv-bones i { animation: none; } }`;\n\n/** Grey shapes where content will be. One glint crosses all of them together, as if they were a single surface. */\nexport function Skeleton({ lines = 3, picture, avatar = false, label = \"Loading\", className = \"\" }: SkeletonProps) {\n  const text = <div className=\"nv-bones-lines\">{Array.from({ length: lines }, (_, index) => <i key={index} style={{ width: index === lines - 1 && lines > 1 ? \"62%\" : `${100 - ((index * 7) % 13)}%` }} />)}</div>;\n  return (\n    <div className={`nv-bones ${className}`} role=\"status\" aria-label={label}>\n      <style href=\"nv-skeleton\" precedence=\"novara\">{css}</style>\n      {picture ? <i data-picture style={{ aspectRatio: picture }} /> : null}\n      {avatar ? <div className=\"nv-bones-row\"><i data-avatar />{text}</div> : text}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

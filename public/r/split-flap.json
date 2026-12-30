@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Split flap",
   "categories": [
-    "signature"
+    "text"
   ],
   "description": "A departure-board display. Each tile turns through the alphabet until it lands.",
   "registryDependencies": [

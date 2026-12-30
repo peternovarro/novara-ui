@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quote-wall",
+  "type": "registry:ui",
+  "title": "Quote wall",
+  "categories": [
+    "testimonials"
+  ],
+  "description": "Short quotes drifting past in columns, stopping when touched.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/quote-wall.tsx",
+      "type": "registry:ui",
+      "target": "@ui/quote-wall.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface QuoteWallProps {\n  quotes: readonly { quote: string; name: string; role?: string }[];\n  /** Height of the window the columns drift through. */\n  height?: string;\n  /** Seconds for the first column to loop. The others run a little slower. */\n  duration?: number;\n  label?: string;\n}\n\nconst css = `\n.nv-qwall { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-qwall-window { display: grid; gap: 0 0.75rem; height: var(--tall); overflow: hidden; mask-image: linear-gradient(transparent, black 12%, black 88%, transparent); }\n.nv-qwall-column { display: none; }\n.nv-qwall-column:first-child { display: block; }\n.nv-qwall-run { display: grid; gap: 0.75rem; margin: 0; padding: 0 0 0.75rem; list-style: none; animation: nv-qwall var(--loop) linear infinite; }\n.nv-qwall-column:nth-child(even) .nv-qwall-run { animation-direction: reverse; }\n.nv-qwall-window:is(:hover, :focus-within) .nv-qwall-run { animation-play-state: paused; }\n.nv-qwall-run figure { margin: 0; padding: 1.125rem 1.25rem; border: 1px solid var(--novara-color-border); border-radius: calc(var(--novara-radius-lg) + 4px); background: var(--novara-color-surface); }\n.nv-qwall-run blockquote { margin: 0; line-height: 1.55; }\n.nv-qwall-run figcaption { margin-top: 0.75rem; font-size: var(--novara-text-sm); font-weight: 700; }\n.nv-qwall-run figcaption span { color: var(--novara-color-textMuted); font-weight: 500; }\n@keyframes nv-qwall { to { transform: translateY(-100%); } }\n@container (min-width: 38rem) { .nv-qwall-window { grid-template-columns: 1fr 1fr; } .nv-qwall-column:nth-child(2) { display: block; } }\n@container (min-width: 60rem) { .nv-qwall-window { grid-template-columns: repeat(3, 1fr); } .nv-qwall-column:nth-child(3) { display: block; } }\n@media (prefers-reduced-motion: reduce) { .nv-qwall-window { overflow-y: auto; mask-image: none; } .nv-qwall-run { animation: none; } .nv-qwall-run[aria-hidden] { display: none; } }`;\n\n/** Short quotes drifting past in columns. Pointing at it, or touching it, stops everything. */\nexport function QuoteWall({ quotes, height = \"26rem\", duration = 38, label = \"What people say\" }: QuoteWallProps) {\n  // Each column starts at a different quote, so neighbours never match.\n  const columns = [0, 1, 2].map((column) => quotes.map((_, index) => quotes[(index + Math.floor((column * quotes.length) / 3)) % quotes.length]!));\n  const list = (items: typeof quotes) => items.map((entry) => (\n    <li key={entry.name}><figure><blockquote>{entry.quote}</blockquote><figcaption>{entry.name}{entry.role ? <span>, {entry.role}</span> : null}</figcaption></figure></li>\n  ));\n  return (\n    <section className=\"nv-qwall\" aria-label={label} style={{ \"--tall\": height } as React.CSSProperties}>\n      <style href=\"nv-quote-wall\" precedence=\"novara\">{css}</style>\n      <div className=\"nv-qwall-window\">\n        {columns.map((items, column) => (\n          <div key={column} className=\"nv-qwall-column\" aria-hidden={column > 0 || undefined} style={{ \"--loop\": `${duration * (1 + column * 0.22)}s` } as React.CSSProperties}>\n            <ul className=\"nv-qwall-run\">{list(items)}</ul>\n            <ul className=\"nv-qwall-run\" aria-hidden=\"true\">{list(items)}</ul>\n          </div>\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

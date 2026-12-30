@@ -45,10 +45,11 @@ export function Carousel({ label, items, children, slideWidth = "min(17rem, 78%)
 
   React.useEffect(() => {
     const element = track.current!;
+    const box = root.current!;
     const read = () => {
       const room = element.scrollWidth - element.clientWidth;
-      root.current!.style.setProperty("--at", String(room > 0 ? element.scrollLeft / room : 0));
-      root.current!.style.setProperty("--size", String(Math.min(1, element.clientWidth / element.scrollWidth)));
+      box.style.setProperty("--at", String(room > 0 ? element.scrollLeft / room : 0));
+      box.style.setProperty("--size", String(Math.min(1, element.clientWidth / element.scrollWidth)));
       setEnds({ start: element.scrollLeft < 4, end: element.scrollLeft > room - 4 });
     };
     read();

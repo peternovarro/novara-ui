@@ -12,7 +12,7 @@ export interface NavOverlayProps {
 }
 
 const css = `
-.nv-overlay-bar { display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; width: 100%; padding: 1rem 1.25rem; color: var(--novara-color-text); font-family: var(--novara-font-body); }
+.nv-overlay-bar { display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; width: 100%; padding: 1rem var(--novara-gutter, 1.25rem); color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-overlay-brand { color: inherit; font: 400 1.5rem/1 var(--novara-font-display); text-decoration: none; }
 .nv-overlay-button { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid currentColor; border-radius: 1.5rem; background: none; color: inherit; font: 700 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; }
 .nv-overlay-button i { position: relative; width: 1rem; height: 0.5rem; }
@@ -24,14 +24,14 @@ const css = `
 .nv-overlay-menu .nv-overlay-button i::after { width: 100%; transform: translateY(-3px) rotate(-45deg); }
 .nv-overlay-menu { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; background: var(--novara-color-text); color: var(--novara-color-bg); font-family: var(--novara-font-body); animation: nv-overlay-open 720ms cubic-bezier(0.7, 0, 0.15, 1); outline: none; }
 .nv-overlay-menu .nv-overlay-bar { color: inherit; }
-.nv-overlay-links { display: grid; align-content: center; flex: 1; margin: 0; padding: 2rem 1.25rem; list-style: none; }
+.nv-overlay-links { display: grid; align-content: center; flex: 1; margin: 0; padding: 2rem var(--novara-gutter, 1.25rem); list-style: none; }
 .nv-overlay-links li { overflow: hidden; border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
 .nv-overlay-links li:last-child { border-bottom: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
 .nv-overlay-links a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: 0.16em 0 0.08em; color: inherit; font: 300 clamp(2.5rem, 10vmin, 5.5rem)/1.12 var(--novara-font-display); text-decoration: none; transition: padding 420ms var(--novara-ease), opacity 220ms; animation: nv-overlay-rise 820ms calc(180ms + var(--n) * 60ms) var(--novara-ease) backwards; }
 .nv-overlay-links:hover a:not(:hover) { opacity: 0.42; }
 .nv-overlay-links a:hover { padding-left: 0.35em; }
 .nv-overlay-links small { font: 600 var(--novara-text-sm)/1.4 var(--novara-font-body); }
-.nv-overlay-details { display: flex; flex-wrap: wrap; gap: 0.375rem 2rem; padding: 0 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); font-size: var(--novara-text-sm); font-weight: 600; animation: nv-overlay-fade 500ms 480ms backwards; }
+.nv-overlay-details { display: flex; flex-wrap: wrap; gap: 0.375rem 2rem; padding: 0 var(--novara-gutter, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px)); font-size: var(--novara-text-sm); font-weight: 600; animation: nv-overlay-fade 500ms 480ms backwards; }
 .nv-overlay-details a { color: inherit; }
 :is(.nv-overlay-bar, .nv-overlay-menu) :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @keyframes nv-overlay-open { from { clip-path: circle(0 at calc(100% - 4rem) 2.4rem); } to { clip-path: circle(150vmax at calc(100% - 4rem) 2.4rem); } }

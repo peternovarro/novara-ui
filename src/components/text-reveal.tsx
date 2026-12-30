@@ -10,6 +10,7 @@ export interface TextRevealProps {
   /** Milliseconds between one piece and the next. */
   stagger?: number;
   className?: string;
+  /** Inline styles, such as a size. */
   style?: React.CSSProperties;
 }
 

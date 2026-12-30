@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typewriter",
+  "type": "registry:ui",
+  "title": "Typewriter",
+  "categories": [
+    "text"
+  ],
+  "description": "Types at an uneven, human pace and keeps what two lines share.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/typewriter.tsx",
+      "type": "registry:ui",
+      "target": "@ui/typewriter.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface TypewriterProps {\n  /** Typed one after another. The last one stays. */\n  lines: readonly string[];\n  /** Milliseconds per key, on average. */\n  speed?: number;\n  /** Milliseconds a finished line waits before it is rubbed out. */\n  hold?: number;\n  /** Start again after the last line. */\n  loop?: boolean;\n  className?: string;\n}\n\nconst css = `\n.nv-type { display: inline-grid; white-space: pre-wrap; }\n.nv-type > span { grid-area: 1 / 1; }\n.nv-type-ghost { visibility: hidden; }\n.nv-type-caret { display: inline-block; width: 0.09em; height: 0.95em; margin-left: 0.06em; vertical-align: -0.12em; background: var(--novara-color-accent); animation: nv-type-blink 1.05s steps(1) infinite; }\n.nv-type-caret[data-busy] { animation: none; }\n@keyframes nv-type-blink { 50% { opacity: 0; } }`;\n\n/** Types at an uneven, human pace and keeps what two lines share instead of rubbing out everything. */\nexport function Typewriter({ lines, speed = 62, hold = 1700, loop = false, className = \"\" }: TypewriterProps) {\n  const [text, setText] = React.useState(lines[0] ?? \"\");\n  const [busy, setBusy] = React.useState(false);\n  const root = React.useRef<HTMLSpanElement>(null);\n  const joined = lines.join(\"\\n\");\n\n  React.useEffect(() => {\n    const list = joined.split(\"\\n\");\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return setText(list[list.length - 1]!);\n    let timer = 0;\n    let line = 0;\n    let shown = \"\";\n    setText(\"\");\n    const step = () => {\n      const target = list[line]!;\n      let wait = speed * (0.55 + Math.random() * 0.9);\n      if (target.startsWith(shown)) {\n        if (shown === target) {\n          setBusy(false);\n          if (line === list.length - 1 && !loop) return;\n          line = (line + 1) % list.length;\n          timer = window.setTimeout(step, hold);\n          return;\n        }\n        shown = target.slice(0, shown.length + 1);\n        // People pause after punctuation.\n        if (/[,.!?]$/.test(shown)) wait += 260;\n      } else {\n        shown = shown.slice(0, -1);\n        wait = speed * 0.45;\n      }\n      setBusy(true);\n      setText(shown);\n      timer = window.setTimeout(step, wait);\n    };\n    const watch = new IntersectionObserver(([entry]) => {\n      window.clearTimeout(timer);\n      if (entry?.isIntersecting) timer = window.setTimeout(step, 350);\n    });\n    watch.observe(root.current!);\n    return () => {\n      watch.disconnect();\n      window.clearTimeout(timer);\n    };\n  }, [joined, speed, hold, loop]);\n\n  const longest = lines.reduce((long, line) => (line.length > long.length ? line : long), \"\");\n  return (\n    <span ref={root} className={`nv-type ${className}`}>\n      <style href=\"nv-typewriter\" precedence=\"novara\">{css}</style>\n      <span style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>{lines[lines.length - 1]}</span>\n      {/* Holds the space of the longest line, so nothing below it jumps. */}\n      <span className=\"nv-type-ghost\" aria-hidden=\"true\">{longest} </span>\n      <span aria-hidden=\"true\">{text}<i className=\"nv-type-caret\" data-busy={busy || undefined} /></span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -32,7 +32,9 @@ const css = `
 .nv-bento-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1100ms var(--novara-ease); }
 .nv-bento-cell:hover .nv-bento-art > img { transform: scale(1.05); }
 .nv-bento-text { padding: 1.125rem 1.25rem 1.25rem; }
+.nv-bento-cell:not(:has(.nv-bento-art)) .nv-bento-text { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 2.5rem; }
 .nv-bento-text h3 { margin: 0; font: 400 1.375rem/1.25 var(--novara-font-display); }
+.nv-bento-cell:not(:has(.nv-bento-art)) h3 { font-size: 1.875rem; font-weight: 300; }
 .nv-bento-text p { max-width: 48ch; margin: 0.375rem 0 0; color: var(--novara-color-textMuted); font-size: 0.9375rem; line-height: 1.55; }
 .nv-bento-text a { color: inherit; text-decoration: none; }
 .nv-bento-text a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }

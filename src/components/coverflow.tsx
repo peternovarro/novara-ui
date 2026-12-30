@@ -14,7 +14,7 @@ export interface CoverflowProps {
 
 const css = `
 .nv-cover { width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-cover-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 1.5rem calc(50% - var(--cover) / 2); list-style: none; perspective: 900px; }
+.nv-cover-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 1.5rem calc(50% - var(--cover) / 2); list-style: none; -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); }
 .nv-cover-track::-webkit-scrollbar { display: none; }
 .nv-cover-track:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: -2px; }
 .nv-cover-item { flex: none; width: var(--cover); scroll-snap-align: center; }
@@ -49,7 +49,7 @@ export function Coverflow({ items, label, start = Math.floor(items.length / 2), 
         const near = Math.max(-1, Math.min(1, offset));
         const face = item.firstElementChild as HTMLElement;
         item.style.zIndex = String(100 - Math.round(Math.abs(offset) * 10));
-        if (!still) face.style.transform = `translateX(${-offset * 34 + near * 12}%) translateZ(${-Math.abs(near) * 150}px) rotateY(${-near * 52}deg)`;
+        if (!still) face.style.transform = `translateX(${-offset * 34 + near * 12}%) perspective(620px) translateZ(${-Math.abs(near) * 150}px) rotateY(${-near * 52}deg)`;
       });
       setAt(nearest);
     };

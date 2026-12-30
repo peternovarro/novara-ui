@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Loupe",
   "categories": [
-    "signature"
+    "galleries"
   ],
   "description": "A magnifying lens for photographs, maps and product detail.",
   "registryDependencies": [

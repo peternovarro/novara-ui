@@ -4,7 +4,7 @@ import { SITE_URL } from "../lib/site";
 import { Chrome } from "./chrome";
 import "./globals.css";
 
-const josefin = Josefin_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-josefin" });
+const josefin = Josefin_Sans({ subsets: ["latin"], variable: "--font-josefin" });
 const jura = Jura({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-jura" });
 const description = "Open-source React components from Novara Studios, with live previews, source and one-line installs.";
 

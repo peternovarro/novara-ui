@@ -22,7 +22,7 @@ const css = `
 .nv-aperture-title span:last-child { transform: translateY(calc(var(--p) * 60cqh)); }
 .nv-aperture-picture { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--p)) * 35cqh) calc((1 - var(--p)) * 24cqw) round calc((1 - var(--p)) * 1.25rem)); }
 .nv-aperture-picture img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--p) * 0.25)); }
-.nv-aperture-inside { position: absolute; inset: auto 0 0; padding: 5rem clamp(1.25rem, 5cqw, 4rem) 2rem; background: linear-gradient(transparent, rgb(6 9 14 / 0.8)); color: #fff; font: 500 var(--novara-text-lg)/1.6 var(--novara-font-body); opacity: calc((var(--p) - 0.8) * 5); }
+.nv-aperture-inside { position: absolute; inset: auto 0 0; padding: 5rem var(--novara-gutter, 1.25rem) 2rem; background: linear-gradient(transparent, rgb(6 9 14 / 0.8)); color: #fff; font: 500 var(--novara-text-lg)/1.6 var(--novara-font-body); opacity: calc((var(--p) - 0.8) * 5); }
 @media (prefers-reduced-motion: reduce) { .nv-aperture { height: var(--frame); } }`;
 
 /** A window between two lines of type. Scrolling opens it until the picture fills the frame. */

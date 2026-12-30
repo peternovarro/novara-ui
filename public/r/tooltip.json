@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Tooltip",
   "categories": [
-    "interface"
+    "overlays"
   ],
   "description": "A small hint on hover or keyboard focus.",
   "registryDependencies": [

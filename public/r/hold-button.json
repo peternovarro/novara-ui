@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Hold button",
   "categories": [
-    "signature"
+    "buttons"
   ],
   "description": "Press and hold to confirm. Let go early and nothing happens.",
   "registryDependencies": [

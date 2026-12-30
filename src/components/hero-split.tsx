@@ -17,7 +17,7 @@ export interface HeroSplitProps {
 const css = `
 .nv-hsplit { container-type: inline-size; width: 100%; background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-hsplit-grid { display: grid; }
-.nv-hsplit-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2.5rem 1.25rem; }
+.nv-hsplit-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2.5rem var(--novara-gutter, 1.25rem); }
 .nv-hsplit-title { margin: 0; font: 300 clamp(2.5rem, 7.2cqw, 5.25rem)/1.04 var(--novara-font-display); text-wrap: balance; }
 .nv-hsplit-title span { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
 .nv-hsplit-title i { display: inline-block; font-style: normal; animation: nv-hsplit-rise 900ms calc(var(--n) * 55ms) var(--novara-ease) backwards; }
@@ -31,7 +31,7 @@ const css = `
 @keyframes nv-hsplit-settle { from { transform: scale(1.18); } }
 @container (min-width: 48rem) {
   .nv-hsplit-grid { grid-template-columns: 1.08fr 1fr; min-height: min(44rem, 62cqw); }
-  .nv-hsplit-text { padding: 3rem clamp(2rem, 6cqw, 6rem); }
+  .nv-hsplit-text { padding: 5.5rem clamp(2rem, 4cqw, 4rem) 5.5rem var(--novara-gutter, 1.25rem); }
   [data-flip] .nv-hsplit-picture { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) { .nv-hsplit * { animation: none !important; } }`;

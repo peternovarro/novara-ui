@@ -37,7 +37,10 @@ export function TearTicket({ title, details, stub = { title: "Admit one" }, onTe
   const [torn, setTorn] = React.useState(false);
   const [held, setHeld] = React.useState(false);
   const from = React.useRef(0);
+  const gone = React.useRef(false);
   const tear = () => {
+    if (gone.current) return;
+    gone.current = true;
     setHeld(false);
     setTorn(true);
     onTear?.();

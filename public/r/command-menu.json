@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Command menu",
   "categories": [
-    "interface"
+    "overlays"
   ],
   "description": "Search and run anything from the keyboard with Ctrl K or Cmd K.",
   "registryDependencies": [

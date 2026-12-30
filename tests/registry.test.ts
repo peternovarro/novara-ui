@@ -1,16 +1,30 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEMOS } from "../app/demos";
-import { ITEMS } from "../lib/catalogue";
+import { hasDemo } from "../app/demos";
+import { FAMILIES, inFamily, ITEMS } from "../lib/catalogue";
 import { DOCS } from "../lib/docs";
+import { propTables } from "../lib/props";
+import { sample } from "../lib/samples";
 import registry from "../registry.json";
 
 describe("registry", () => {
-  it.each(ITEMS.map((item) => item.name))("%s has files, a live demo and docs", (name) => {
+  it.each(ITEMS.map((item) => item.name))("%s has files, a live demo, an example and props", (name) => {
     const item = ITEMS.find((entry) => entry.name === name)!;
     expect(item.files.every((file) => existsSync(file))).toBe(true);
-    expect(DEMOS[name]).toBeTypeOf("function");
-    expect(DOCS[name]?.usage).toBeTruthy();
+    expect(hasDemo(name)).toBe(true);
+    expect(DOCS[name]).toBeTruthy();
+    expect(DOCS[name]!.usage ?? sample(name)).toBeTruthy();
+    if (name === "theme" || DOCS[name]!.props) return;
+    const tables = propTables(item.files[0]!);
+    expect(tables.length).toBeGreaterThan(0);
+    // A prop nobody explained is a prop nobody can use.
+    expect(tables.flatMap((table) => table.props.filter((prop) => !prop.about || prop.about === "Required.").map((prop) => `${table.name}.${prop.name}`))).toEqual([]);
+  });
+
+  it("puts every component in a family, and leaves no family empty", () => {
+    const known = [...FAMILIES.map((family) => family.slug), "foundation"];
+    expect(ITEMS.filter((item) => !known.includes(item.family))).toEqual([]);
+    expect(FAMILIES.filter((family) => inFamily(family.slug).length < 2)).toEqual([]);
   });
 
   it("installs every file a component imports", () => {

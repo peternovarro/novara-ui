@@ -4,232 +4,156 @@
   "homepage": "https://ui.novarastudios.co.uk",
   "items": [
     {
-      "name": "theme",
-      "type": "registry:theme",
-      "title": "Theme",
-      "categories": [
-        "foundation"
-      ],
-      "description": "Novara colour, type and motion values for dark and light.",
-      "files": [
-        {
-          "path": "src/styles/novara.css",
-          "type": "registry:file",
-          "target": "~/novara.css"
-        },
-        {
-          "path": "src/components/tokens.ts",
-          "type": "registry:lib",
-          "target": "@ui/tokens.ts"
-        }
-      ]
-    },
-    {
-      "name": "split-flap",
+      "name": "nav-mega",
       "type": "registry:ui",
-      "title": "Split flap",
+      "title": "Mega menu",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "A departure-board display. Each tile turns through the alphabet until it lands.",
+      "description": "One panel that reshapes itself as you move along the bar. A folding sheet on phones.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/split-flap.tsx",
+          "path": "src/components/nav-mega.tsx",
           "type": "registry:ui",
-          "target": "@ui/split-flap.tsx"
+          "target": "@ui/nav-mega.tsx"
         }
       ]
     },
     {
-      "name": "hold-button",
+      "name": "nav-island",
       "type": "registry:ui",
-      "title": "Hold button",
+      "title": "Island nav",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "Press and hold to confirm. Let go early and nothing happens.",
+      "description": "A floating bar that tightens as you scroll and unfolds into a menu on phones.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/hold-button.tsx",
+          "path": "src/components/nav-island.tsx",
           "type": "registry:ui",
-          "target": "@ui/hold-button.tsx"
+          "target": "@ui/nav-island.tsx"
         }
       ]
     },
     {
-      "name": "loupe",
+      "name": "nav-overlay",
       "type": "registry:ui",
-      "title": "Loupe",
+      "title": "Overlay menu",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "A magnifying lens for photographs, maps and product detail.",
+      "description": "A quiet bar whose menu opens out of its button and fills the screen.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/loupe.tsx",
+          "path": "src/components/nav-overlay.tsx",
           "type": "registry:ui",
-          "target": "@ui/loupe.tsx"
+          "target": "@ui/nav-overlay.tsx"
         }
       ]
     },
     {
-      "name": "lantern",
+      "name": "dock",
       "type": "registry:ui",
-      "title": "Lantern",
+      "title": "Dock",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "A dark room with a warm light that follows the pointer.",
+      "description": "Icons that swell under the pointer, or under a sliding thumb.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/lantern.tsx",
+          "path": "src/components/dock.tsx",
           "type": "registry:ui",
-          "target": "@ui/lantern.tsx"
+          "target": "@ui/dock.tsx"
         }
       ]
     },
     {
-      "name": "redact",
+      "name": "breadcrumbs",
       "type": "registry:ui",
-      "title": "Redact",
+      "title": "Breadcrumbs",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "Blacked-out words that clear on cue.",
+      "description": "The way back up, scrolling sideways when it runs out of room.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/redact.tsx",
+          "path": "src/components/breadcrumbs.tsx",
           "type": "registry:ui",
-          "target": "@ui/redact.tsx"
+          "target": "@ui/breadcrumbs.tsx"
         }
       ]
     },
     {
-      "name": "develop",
+      "name": "pagination",
       "type": "registry:ui",
-      "title": "Develop",
+      "title": "Pagination",
       "categories": [
-        "signature"
+        "navigation"
       ],
-      "description": "A photo that develops from an orange negative, like a print in a tray.",
+      "description": "Page numbers that never move under the pointer.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/develop.tsx",
+          "path": "src/components/pagination.tsx",
           "type": "registry:ui",
-          "target": "@ui/develop.tsx"
+          "target": "@ui/pagination.tsx"
         }
       ]
     },
     {
-      "name": "mist",
+      "name": "announcement",
       "type": "registry:ui",
-      "title": "Mist",
+      "title": "Announcement bar",
       "categories": [
-        "signature"
+        "banners"
       ],
-      "description": "Drifting mist over any image. It parts around the pointer.",
+      "description": "A strip above the header where several messages take turns.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/mist.tsx",
+          "path": "src/components/announcement.tsx",
           "type": "registry:ui",
-          "target": "@ui/mist.tsx"
+          "target": "@ui/announcement.tsx"
         }
       ]
     },
     {
-      "name": "stories",
+      "name": "consent",
       "type": "registry:ui",
-      "title": "Stories",
+      "title": "Cookie consent",
       "categories": [
-        "signature"
+        "banners"
       ],
-      "description": "Full-frame photos with progress bars, taps, arrow keys and a pause button.",
+      "description": "Accept and reject given equal weight, with nothing switched on in advance.",
       "registryDependencies": [
-        "peternovarro/novara-ui/theme"
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/switch"
       ],
       "files": [
         {
-          "path": "src/components/stories.tsx",
+          "path": "src/components/consent.tsx",
           "type": "registry:ui",
-          "target": "@ui/stories.tsx"
-        }
-      ]
-    },
-    {
-      "name": "contour-field",
-      "type": "registry:ui",
-      "title": "Contour field",
-      "categories": [
-        "motion"
-      ],
-      "description": "A living survey map for backgrounds. The ground rises under the pointer.",
-      "registryDependencies": [
-        "peternovarro/novara-ui/theme"
-      ],
-      "files": [
-        {
-          "path": "src/components/contour-field.tsx",
-          "type": "registry:ui",
-          "target": "@ui/contour-field.tsx"
-        }
-      ]
-    },
-    {
-      "name": "odometer",
-      "type": "registry:ui",
-      "title": "Odometer",
-      "categories": [
-        "motion"
-      ],
-      "description": "Numbers that roll to their next value, with currency and locale formatting.",
-      "registryDependencies": [
-        "peternovarro/novara-ui/theme"
-      ],
-      "files": [
-        {
-          "path": "src/components/odometer.tsx",
-          "type": "registry:ui",
-          "target": "@ui/odometer.tsx"
-        }
-      ]
-    },
-    {
-      "name": "compare",
-      "type": "registry:ui",
-      "title": "Compare",
-      "categories": [
-        "motion"
-      ],
-      "description": "Before and after, split by a divider you can drag.",
-      "registryDependencies": [
-        "peternovarro/novara-ui/theme"
-      ],
-      "files": [
-        {
-          "path": "src/components/compare.tsx",
-          "type": "registry:ui",
-          "target": "@ui/compare.tsx"
+          "target": "@ui/consent.tsx"
         }
       ]
     },
@@ -238,7 +162,7 @@
       "type": "registry:ui",
       "title": "Marquee",
       "categories": [
-        "motion"
+        "banners"
       ],
       "description": "A seamless loop of logos or words that stops when hovered.",
       "registryDependencies": [
@@ -253,116 +177,623 @@
       ]
     },
     {
-      "name": "command-menu",
-      "type": "registry:ui",
-      "title": "Command menu",
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
       "categories": [
-        "interface"
+        "heroes"
       ],
-      "description": "Search and run anything from the keyboard with Ctrl K or Cmd K.",
+      "description": "An opening section set over moving contour lines.",
       "registryDependencies": [
-        "peternovarro/novara-ui/theme"
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/contour-field"
       ],
       "files": [
         {
-          "path": "src/components/command-menu.tsx",
+          "path": "src/components/hero.tsx",
           "type": "registry:ui",
-          "target": "@ui/command-menu.tsx"
+          "target": "@ui/hero.tsx"
         }
       ]
     },
     {
-      "name": "tabs",
+      "name": "hero-split",
       "type": "registry:ui",
-      "title": "Tabs",
+      "title": "Split hero",
       "categories": [
-        "interface"
+        "heroes"
       ],
-      "description": "Tabs with a sliding marker and full arrow-key support.",
+      "description": "Words on one side, a photograph opening on the other.",
       "registryDependencies": [
-        "peternovarro/novara-ui/theme"
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
       ],
       "files": [
         {
-          "path": "src/components/tabs.tsx",
+          "path": "src/components/hero-split.tsx",
           "type": "registry:ui",
-          "target": "@ui/tabs.tsx"
+          "target": "@ui/hero-split.tsx"
         }
       ]
     },
     {
-      "name": "dialog",
+      "name": "hero-reel",
       "type": "registry:ui",
-      "title": "Dialog",
+      "title": "Reel hero",
       "categories": [
-        "interface"
+        "heroes"
       ],
-      "description": "A modal that traps focus, closes on Escape and returns you to where you were.",
+      "description": "Full-width photographs with a labelled index to jump between them.",
       "registryDependencies": [
-        "peternovarro/novara-ui/theme"
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
       ],
       "files": [
         {
-          "path": "src/components/dialog.tsx",
+          "path": "src/components/hero-reel.tsx",
           "type": "registry:ui",
-          "target": "@ui/dialog.tsx"
+          "target": "@ui/hero-reel.tsx"
         }
       ]
     },
     {
-      "name": "toast",
+      "name": "hero-aperture",
       "type": "registry:ui",
-      "title": "Toast",
+      "title": "Aperture hero",
       "categories": [
-        "interface"
+        "heroes"
       ],
-      "description": "Short messages with an undo action. Hovering stops the clock.",
+      "description": "A window between two lines of type that scrolling opens to full frame.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/toast.tsx",
+          "path": "src/components/hero-aperture.tsx",
           "type": "registry:ui",
-          "target": "@ui/toast.tsx"
+          "target": "@ui/hero-aperture.tsx"
         }
       ]
     },
     {
-      "name": "tooltip",
+      "name": "bento",
       "type": "registry:ui",
-      "title": "Tooltip",
+      "title": "Bento grid",
       "categories": [
-        "interface"
+        "features"
       ],
-      "description": "A small hint on hover or keyboard focus.",
+      "description": "Features in tiles of different widths, holding photos or live demos.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/tooltip.tsx",
+          "path": "src/components/bento.tsx",
           "type": "registry:ui",
-          "target": "@ui/tooltip.tsx"
+          "target": "@ui/bento.tsx"
         }
       ]
     },
     {
-      "name": "switch",
+      "name": "feature-scroll",
       "type": "registry:ui",
-      "title": "Switch",
+      "title": "Scrolling story",
       "categories": [
-        "interface"
+        "features"
       ],
-      "description": "An on and off control with a thumb that stretches as you press.",
+      "description": "The picture stays put and changes as the words scroll past.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/switch.tsx",
+          "path": "src/components/feature-scroll.tsx",
           "type": "registry:ui",
-          "target": "@ui/switch.tsx"
+          "target": "@ui/feature-scroll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "categories": [
+        "features"
+      ],
+      "description": "Dates down a line that fills as you read.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Native swiping, mouse dragging, arrow buttons and a position bar.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coverflow",
+      "type": "registry:ui",
+      "title": "Coverflow",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Covers that turn to face you as they reach the middle.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/coverflow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/coverflow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "categories": [
+        "carousels"
+      ],
+      "description": "A pile of cards. Flick the top one away in any direction.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/card-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "type": "registry:ui",
+      "title": "Stories",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Full-frame photos with progress bars, taps, arrow keys and a pause button.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/stories.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A photo grid that opens full screen. Swipe to browse, swipe down to close.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/lightbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-accordion",
+      "type": "registry:ui",
+      "title": "Image accordion",
+      "categories": [
+        "galleries"
+      ],
+      "description": "Photographs squeezed into panels that open when you point at them.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/image-accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:ui",
+      "title": "Compare",
+      "categories": [
+        "galleries"
+      ],
+      "description": "Before and after, split by a divider you can drag.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/compare.tsx",
+          "type": "registry:ui",
+          "target": "@ui/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loupe",
+      "type": "registry:ui",
+      "title": "Loupe",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A magnifying lens for photographs, maps and product detail.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/loupe.tsx",
+          "type": "registry:ui",
+          "target": "@ui/loupe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-spotlight",
+      "type": "registry:ui",
+      "title": "Quote spotlight",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "One quote at a time, set large, arriving word by word.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/quote-spotlight.tsx",
+          "type": "registry:ui",
+          "target": "@ui/quote-spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-wall",
+      "type": "registry:ui",
+      "title": "Quote wall",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "Short quotes drifting past in columns, stopping when touched.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/quote-wall.tsx",
+          "type": "registry:ui",
+          "target": "@ui/quote-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-wall",
+      "type": "registry:ui",
+      "title": "Logo wall",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "More clients than space. One name turns over at a time.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/logo-wall.tsx",
+          "type": "registry:ui",
+          "target": "@ui/logo-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-band",
+      "type": "registry:ui",
+      "title": "Stat band",
+      "categories": [
+        "about"
+      ],
+      "description": "Figures that roll up from nothing the first time they are seen.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/stat-band.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-band.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:ui",
+      "title": "Team grid",
+      "categories": [
+        "about"
+      ],
+      "description": "The people behind it. Tap a name to read about them.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/team-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/team-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "categories": [
+        "pricing"
+      ],
+      "description": "Plans with a yearly switch and prices that roll.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/odometer",
+        "peternovarro/novara-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/pricing.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pricing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-list",
+      "type": "registry:ui",
+      "title": "Price list",
+      "categories": [
+        "pricing"
+      ],
+      "description": "A menu or treatment list with dotted lines, tags and filters.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/price-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/price-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "booking",
+      "type": "registry:ui",
+      "title": "Booking",
+      "categories": [
+        "contact"
+      ],
+      "description": "Pick a day, pick a time, confirm. Past times are ruled out.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/booking.tsx",
+          "type": "registry:ui",
+          "target": "@ui/booking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:ui",
+      "title": "Contact form",
+      "categories": [
+        "contact"
+      ],
+      "description": "Checks each field as you leave it and never loses what was typed.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/input",
+        "peternovarro/novara-ui/select",
+        "peternovarro/novara-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/contact-form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/contact-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "opening-hours",
+      "type": "registry:ui",
+      "title": "Opening hours",
+      "categories": [
+        "contact"
+      ],
+      "description": "Says whether you are open right now, in your own time zone.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/opening-hours.tsx",
+          "type": "registry:ui",
+          "target": "@ui/opening-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:ui",
+      "title": "Newsletter",
+      "categories": [
+        "contact"
+      ],
+      "description": "One field, whose button grows into the thank-you.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/newsletter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Questions that open smoothly, one at a time.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/faq.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-search",
+      "type": "registry:ui",
+      "title": "Searchable FAQ",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Typing narrows the list, opens what is left and marks the match.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/faq-search.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-beam",
+      "type": "registry:ui",
+      "title": "Lighthouse call to action",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "A lamp sweeps across the words and lights them as it passes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-beam.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-beam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-photo",
+      "type": "registry:ui",
+      "title": "Photo call to action",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "A last word over a photograph that drifts slower than the page.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-photo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-photo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "Brand, link columns and a legal line.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-giant",
+      "type": "registry:ui",
+      "title": "Giant footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "Ends the page on the name, fitted edge to edge at any width.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer-giant.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer-giant.tsx"
         }
       ]
     },
@@ -371,7 +802,7 @@
       "type": "registry:ui",
       "title": "Button",
       "categories": [
-        "interface"
+        "buttons"
       ],
       "description": "Four variants, three sizes and a loading state that keeps its width.",
       "registryDependencies": [
@@ -386,21 +817,78 @@
       ]
     },
     {
-      "name": "badge",
+      "name": "hold-button",
       "type": "registry:ui",
-      "title": "Badge",
+      "title": "Hold button",
       "categories": [
-        "interface"
+        "buttons"
       ],
-      "description": "A compact status label, with an optional live dot.",
+      "description": "Press and hold to confirm. Let go early and nothing happens.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/badge.tsx",
+          "path": "src/components/hold-button.tsx",
           "type": "registry:ui",
-          "target": "@ui/badge.tsx"
+          "target": "@ui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-confirm",
+      "type": "registry:ui",
+      "title": "Slide to confirm",
+      "categories": [
+        "buttons"
+      ],
+      "description": "A deliberate slide for payments and orders, hard to do by accident.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/slide-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slide-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-button",
+      "type": "registry:ui",
+      "title": "Ink button",
+      "categories": [
+        "buttons"
+      ],
+      "description": "Colour spreads from wherever the pointer or fingertip lands.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ink-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ink-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "categories": [
+        "buttons"
+      ],
+      "description": "Copies text, then says so without changing size.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
         }
       ]
     },
@@ -409,7 +897,7 @@
       "type": "registry:ui",
       "title": "Card",
       "categories": [
-        "interface"
+        "cards"
       ],
       "description": "A bordered surface that can lift on hover.",
       "registryDependencies": [
@@ -424,21 +912,59 @@
       ]
     },
     {
-      "name": "table",
+      "name": "tilt-card",
       "type": "registry:ui",
-      "title": "Table",
+      "title": "Tilt card",
       "categories": [
-        "interface"
+        "cards"
       ],
-      "description": "A captioned table with sortable columns and an empty state.",
+      "description": "Leans towards the pointer or finger and catches the light.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/table.tsx",
+          "path": "src/components/tilt-card.tsx",
           "type": "registry:ui",
-          "target": "@ui/table.tsx"
+          "target": "@ui/tilt-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-card",
+      "type": "registry:ui",
+      "title": "Flip card",
+      "categories": [
+        "cards"
+      ],
+      "description": "Two sides that turn on a press, so it works with a thumb.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/flip-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/flip-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tear-ticket",
+      "type": "registry:ui",
+      "title": "Tear-off ticket",
+      "categories": [
+        "cards"
+      ],
+      "description": "A ticket whose stub really tears along the perforation.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tear-ticket.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tear-ticket.tsx"
         }
       ]
     },
@@ -515,81 +1041,765 @@
       ]
     },
     {
-      "name": "hero",
-      "type": "registry:block",
-      "title": "Hero",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
       "categories": [
-        "blocks"
+        "forms"
       ],
-      "description": "An opening section set over moving contour lines.",
-      "registryDependencies": [
-        "peternovarro/novara-ui/theme",
-        "peternovarro/novara-ui/contour-field"
-      ],
-      "files": [
-        {
-          "path": "src/components/hero.tsx",
-          "type": "registry:ui",
-          "target": "@ui/hero.tsx"
-        }
-      ]
-    },
-    {
-      "name": "pricing",
-      "type": "registry:block",
-      "title": "Pricing",
-      "categories": [
-        "blocks"
-      ],
-      "description": "Plans with a yearly switch and prices that roll.",
-      "registryDependencies": [
-        "peternovarro/novara-ui/theme",
-        "peternovarro/novara-ui/odometer",
-        "peternovarro/novara-ui/switch"
-      ],
-      "files": [
-        {
-          "path": "src/components/pricing.tsx",
-          "type": "registry:ui",
-          "target": "@ui/pricing.tsx"
-        }
-      ]
-    },
-    {
-      "name": "faq",
-      "type": "registry:block",
-      "title": "FAQ",
-      "categories": [
-        "blocks"
-      ],
-      "description": "Questions that open smoothly, one at a time.",
+      "description": "An on and off control with a thumb that stretches as you press.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/faq.tsx",
+          "path": "src/components/switch.tsx",
           "type": "registry:ui",
-          "target": "@ui/faq.tsx"
+          "target": "@ui/switch.tsx"
         }
       ]
     },
     {
-      "name": "footer",
-      "type": "registry:block",
-      "title": "Footer",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
       "categories": [
-        "blocks"
+        "forms"
       ],
-      "description": "Brand, link columns and a legal line.",
+      "description": "A native checkbox with a tick that draws itself.",
       "registryDependencies": [
         "peternovarro/novara-ui/theme"
       ],
       "files": [
         {
-          "path": "src/components/footer.tsx",
+          "path": "src/components/checkbox.tsx",
           "type": "registry:ui",
-          "target": "@ui/footer.tsx"
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:ui",
+      "title": "Radio cards",
+      "categories": [
+        "forms"
+      ],
+      "description": "One choice from a few, each with a line of explanation.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/radio-cards.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "One-time code",
+      "categories": [
+        "forms"
+      ],
+      "description": "Six boxes that accept pasting and codes filled from a text message.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range slider",
+      "categories": [
+        "forms"
+      ],
+      "description": "A lowest and highest on one track, with bars showing where results are.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/range-slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/range-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "categories": [
+        "forms"
+      ],
+      "description": "Plus and minus for small counts. Hold to run through quickly.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "categories": [
+        "forms"
+      ],
+      "description": "Stars that work as real radio buttons, plus a read-only score.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "categories": [
+        "forms"
+      ],
+      "description": "Drop files or tap for the camera roll, with previews and size checks.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Short messages with an undo action. Hovering stops the clock.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Toast stack",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Toasts that pile up, fan out on hover and swipe away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-island",
+      "type": "registry:ui",
+      "title": "Toast island",
+      "categories": [
+        "toasts"
+      ],
+      "description": "One pill that reshapes itself: saving, saved, or not.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-island.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A modal that traps focus, closes on Escape and returns you to where you were.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A drawer a thumb can pull down. It opens at the side on wide screens.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A drop-down of actions with arrow keys and letter jumps.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "categories": [
+        "overlays"
+      ],
+      "description": "Search and run anything from the keyboard with Ctrl K or Cmd K.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A small hint on hover or keyboard focus.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "categories": [
+        "data"
+      ],
+      "description": "Tabs with a sliding marker and full arrow-key support.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "categories": [
+        "data"
+      ],
+      "description": "A captioned table with sortable columns and an empty state.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "categories": [
+        "data"
+      ],
+      "description": "A compact status label, with an optional live dot.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "categories": [
+        "loading"
+      ],
+      "description": "A bar or a ring that turns green when it gets there.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "categories": [
+        "loading"
+      ],
+      "description": "Grey shapes where content will be, crossed by a single glint.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tide-loader",
+      "type": "registry:ui",
+      "title": "Tide loader",
+      "categories": [
+        "loading"
+      ],
+      "description": "For waits of a few seconds: a small boat riding it out.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tide-loader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tide-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Split flap",
+      "categories": [
+        "text"
+      ],
+      "description": "A departure-board display. Each tile turns through the alphabet until it lands.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/split-flap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/split-flap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "odometer",
+      "type": "registry:ui",
+      "title": "Odometer",
+      "categories": [
+        "text"
+      ],
+      "description": "Numbers that roll to their next value, with currency and locale formatting.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/odometer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/odometer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text reveal",
+      "categories": [
+        "text"
+      ],
+      "description": "Words climb out of their own line the first time they are seen.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/text-reveal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "weight-wave",
+      "type": "registry:ui",
+      "title": "Weight wave",
+      "categories": [
+        "text"
+      ],
+      "description": "Letters thicken as the pointer passes, using a variable font.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/weight-wave.tsx",
+          "type": "registry:ui",
+          "target": "@ui/weight-wave.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "categories": [
+        "text"
+      ],
+      "description": "A hand-drawn highlight, underline, circle or strike that draws itself.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/marker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-highlight",
+      "type": "registry:ui",
+      "title": "Scroll highlight",
+      "categories": [
+        "text"
+      ],
+      "description": "A paragraph that lights up word by word at the pace you scroll.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/scroll-highlight.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-highlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:ui",
+      "title": "Typewriter",
+      "categories": [
+        "text"
+      ],
+      "description": "Types at an uneven, human pace and keeps what two lines share.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/typewriter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/typewriter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scramble",
+      "type": "registry:ui",
+      "title": "Scramble",
+      "categories": [
+        "text"
+      ],
+      "description": "Letters shuffle, then settle from left to right.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/scramble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scramble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "redact",
+      "type": "registry:ui",
+      "title": "Redact",
+      "categories": [
+        "text"
+      ],
+      "description": "Blacked-out words that clear on cue.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/redact.tsx",
+          "type": "registry:ui",
+          "target": "@ui/redact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contour-field",
+      "type": "registry:ui",
+      "title": "Contour field",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "A living survey map for backgrounds. The ground rises under the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/contour-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/contour-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "caustics",
+      "type": "registry:ui",
+      "title": "Caustics",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Sunlight on the floor of shallow water. A tap sends out ripples.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/caustics.tsx",
+          "type": "registry:ui",
+          "target": "@ui/caustics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:ui",
+      "title": "Dot field",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "A halftone that breathes like a swell and parts around the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/dot-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dot-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mist",
+      "type": "registry:ui",
+      "title": "Mist",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Drifting mist over any image. It parts around the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/mist.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rain-glass",
+      "type": "registry:ui",
+      "title": "Rain on glass",
+      "categories": [
+        "photos"
+      ],
+      "description": "Rain on a cold window over any photo. Wipe the mist with a finger.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/rain-glass.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rain-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "develop",
+      "type": "registry:ui",
+      "title": "Develop",
+      "categories": [
+        "photos"
+      ],
+      "description": "A photo that develops from an orange negative, like a print in a tray.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/develop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/develop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lantern",
+      "type": "registry:ui",
+      "title": "Lantern",
+      "categories": [
+        "photos"
+      ],
+      "description": "A dark room with a warm light that follows the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/lantern.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lantern.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "categories": [
+        "foundation"
+      ],
+      "description": "Novara colour, type and motion values for dark and light.",
+      "files": [
+        {
+          "path": "src/styles/novara.css",
+          "type": "registry:file",
+          "target": "~/novara.css"
+        },
+        {
+          "path": "src/components/tokens.ts",
+          "type": "registry:lib",
+          "target": "@ui/tokens.ts"
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "type": "registry:ui",
+      "title": "Section",
+      "categories": [
+        "foundation"
+      ],
+      "description": "Spacing, width and a heading, the same for every part of a page.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/section.tsx",
+          "type": "registry:ui",
+          "target": "@ui/section.tsx"
         }
       ]
     }

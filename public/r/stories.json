@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Stories",
   "categories": [
-    "signature"
+    "carousels"
   ],
   "description": "Full-frame photos with progress bars, taps, arrow keys and a pause button.",
   "registryDependencies": [

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 export interface IslandMessage {
   text: string;
+  /** Which mark it shows, and whether it waits. */
   state?: "busy" | "done" | "failed" | "note";
   /** One button, such as undo. */
   action?: { label: string; onClick: () => void };
@@ -13,7 +14,9 @@ export interface IslandMessage {
 }
 
 export interface Island {
+  /** Shows a message, replacing whatever was there. */
   show: (message: IslandMessage) => void;
+  /** Puts it away early. */
   hide: () => void;
   /** Follows a promise from start to finish. */
   track: <T>(work: Promise<T>, words: { busy: string; done: string; failed: string }) => Promise<T>;

@@ -14,6 +14,8 @@ export interface BookingProps {
   isFree?: (date: string, time: string) => boolean;
   /** Runs on confirm. Return a promise and the button waits for it. */
   onBook?: (choice: { date: string; time: string }) => void | Promise<void>;
+  /** Posts { date, time } as JSON to this address when onBook is not given. One of the two is needed. */
+  action?: string;
   headline?: string;
   submitLabel?: string;
   locale?: string;
@@ -42,12 +44,12 @@ const css = `
 const key = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 /** Pick a day, pick a time, confirm. Days scroll sideways, times are grouped by part of the day, and past times are ruled out. */
-export function Booking({ times, days = 14, closed = [], isFree, onBook, headline = "Pick a time", submitLabel = "Book it", locale = "en-GB" }: BookingProps) {
+export function Booking({ times, days = 14, closed = [], isFree, onBook, action, headline = "Pick a time", submitLabel = "Book it", locale = "en-GB" }: BookingProps) {
   // Dates come after mount, because today for the server may not be today for the visitor.
   const [now, setNow] = React.useState<Date | null>(null);
   const [date, setDate] = React.useState<string | null>(null);
   const [time, setTime] = React.useState<string | null>(null);
-  const [state, setState] = React.useState<"choosing" | "sending" | "booked" | "failed">("choosing");
+  const [state, setState] = React.useState<"choosing" | "sending" | "booked" | "failed" | "unconnected">("choosing");
   React.useEffect(() => setNow(new Date()), []);
 
   const list = now ? Array.from({ length: days }, (_, index) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + index)) : [];
@@ -61,9 +63,15 @@ export function Booking({ times, days = 14, closed = [], isFree, onBook, headlin
 
   const book = async () => {
     if (!day || !time) return;
+    // Never say it is booked when there is nowhere for the booking to go.
+    if (!onBook && !action) return setState("unconnected");
     setState("sending");
     try {
-      await onBook?.({ date: day, time });
+      if (onBook) await onBook({ date: day, time });
+      else {
+        const reply = await fetch(action!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: day, time }) });
+        if (!reply.ok) throw new Error(String(reply.status));
+      }
       setState("booked");
     } catch {
       setState("failed");
@@ -95,7 +103,7 @@ export function Booking({ times, days = 14, closed = [], isFree, onBook, headlin
       })}
       <div className="nv-booking-foot">
         <p role="status">
-          {state === "booked" ? `Booked for ${long} at ${time}.` : state === "failed" ? <span className="nv-booking-error">That did not go through. Try again.</span> : time ? `${long} at ${time}` : "Choose a time to carry on."}
+          {state === "booked" ? `Booked for ${long} at ${time}.` : state === "failed" ? <span className="nv-booking-error">That did not go through. Try again.</span> : state === "unconnected" ? <span className="nv-booking-error">Booking is not connected yet, so nothing was reserved.</span> : time ? `${long} at ${time}` : "Choose a time to carry on."}
         </p>
         {state === "booked" ? null : <Button loading={state === "sending"} disabled={!time} onClick={book}>{submitLabel}</Button>}
       </div>

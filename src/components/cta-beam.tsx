@@ -15,7 +15,7 @@ const css = `
 .nv-beam { position: relative; isolation: isolate; container-type: inline-size; box-sizing: border-box; width: 100%; overflow: hidden; background: hsl(218 44% 9%); color: #f3f1ea; font-family: var(--novara-font-body); animation: nv-beam-sweep 9s ease-in-out infinite alternate; }
 .nv-beam::before { content: ""; position: absolute; z-index: -1; inset: -40% -20%; background: conic-gradient(from calc(var(--nv-beam-turn) + var(--aim, 0deg)) at var(--lamp-x, 88%) var(--lamp-y, 72%), transparent 0 4deg, rgb(255 226 160 / 0.5) 13deg, rgb(255 236 190 / 0.72) 15deg, rgb(255 226 160 / 0.5) 17deg, transparent 26deg); mask-image: radial-gradient(circle at 88% 72%, black, rgb(0 0 0 / 0.55) 34%, transparent 78%); }
 .nv-beam-tower { position: absolute; z-index: -1; right: calc(12% - 0.4cqw - 3.1rem); bottom: 0; width: 7rem; height: auto; }
-.nv-beam-inner { padding: clamp(3.5rem, 11cqw, 8rem) clamp(1.25rem, 6cqw, 5rem); }
+.nv-beam-inner { padding: clamp(3.5rem, 11cqw, 8rem) var(--novara-gutter, 1.25rem); }
 .nv-beam-title { max-width: 13ch; margin: 0; font: 300 clamp(2.5rem, 8cqw, 5.5rem)/1.03 var(--novara-font-display); text-wrap: balance; }
 .nv-beam-text { max-width: 38ch; margin: 1.125rem 0 0; font-size: var(--novara-text-lg); line-height: 1.6; }
 .nv-beam-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
