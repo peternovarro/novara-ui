@@ -3,7 +3,10 @@
   "name": "card",
   "type": "registry:ui",
   "title": "Card",
-  "description": "A bordered surface for grouped content.",
+  "categories": [
+    "interface"
+  ],
+  "description": "A bordered surface that can lift on hover.",
   "registryDependencies": [
     "peternovarro/novara-ui/theme"
   ],
@@ -12,13 +15,7 @@
       "path": "src/components/card.tsx",
       "type": "registry:ui",
       "target": "@ui/card.tsx",
-      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport interface CardProps extends React.HTMLAttributes<HTMLElement> {\n  as?: \"div\" | \"article\" | \"li\";\n  padded?: boolean;\n}\n\nexport const Card = React.forwardRef<HTMLElement, CardProps>(function Card(\n  { as: Element = \"div\", padded = true, style, children, ...rest },\n  ref,\n) {\n  return React.createElement(\n    Element,\n    {\n      ...rest,\n      ref,\n      \"data-novara-component\": \"card\",\n      style: {\n        background: cssVar.surface,\n        borderColor: cssVar.border,\n        borderRadius: cssVar.radiusLg,\n        borderStyle: \"solid\",\n        borderWidth: 1,\n        color: cssVar.text,\n        fontFamily: cssVar.fontBody,\n        padding: padded ? cssVar.spaceLg : undefined,\n        ...style,\n      },\n    },\n    children,\n  );\n});\n"
-    },
-    {
-      "path": "src/components/tokens.ts",
-      "type": "registry:lib",
-      "target": "@ui/tokens.ts",
-      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+      "content": "import * as React from \"react\";\n\nexport interface CardProps extends React.HTMLAttributes<HTMLElement> {\n  as?: \"div\" | \"article\" | \"li\";\n  padded?: boolean;\n  /** Lifts on hover and when something inside has focus. Use it when the card holds one main link. */\n  interactive?: boolean;\n}\n\nconst css = `\n.nv-card {\n  box-sizing: border-box; border: 1px solid var(--novara-color-border); border-radius: var(--novara-radius-lg);\n  background: var(--novara-color-surface); color: var(--novara-color-text); font-family: var(--novara-font-body);\n}\n.nv-card[data-padded] { padding: var(--novara-space-lg); }\n.nv-card[data-interactive] { transition: transform 320ms var(--novara-ease), border-color 180ms, box-shadow 320ms var(--novara-ease); }\n.nv-card[data-interactive]:is(:hover, :focus-within) {\n  transform: translateY(-4px); border-color: var(--novara-color-accent);\n  box-shadow: 0 18px 32px -20px rgb(0 0 0 / 0.55);\n}\n@media (prefers-reduced-motion: reduce) {\n  .nv-card[data-interactive] { transition: none; }\n  .nv-card[data-interactive]:is(:hover, :focus-within) { transform: none; }\n}`;\n\nexport const Card = React.forwardRef<HTMLElement, CardProps>(function Card(\n  { as: Element = \"div\", padded = true, interactive = false, className = \"\", children, ...rest },\n  ref,\n) {\n  return (\n    <>\n      <style href=\"nv-card\" precedence=\"novara\">{css}</style>\n      {React.createElement(\n        Element,\n        {\n          ...rest,\n          ref,\n          className: `nv-card ${className}`,\n          \"data-padded\": padded || undefined,\n          \"data-interactive\": interactive || undefined,\n        } as React.HTMLAttributes<HTMLElement>,\n        children,\n      )}\n    </>\n  );\n});\n"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "categories": [
+    "interface"
+  ],
+  "description": "An on and off control with a thumb that stretches as you press.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/switch.tsx",
+      "type": "registry:ui",
+      "target": "@ui/switch.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface SwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"value\"> {\n  label: string;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n}\n\nconst css = `\n.nv-switch { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.25rem; padding: 0; border: 0; background: none; color: var(--novara-color-text); font: 600 var(--novara-text-base)/1.3 var(--novara-font-body); text-align: left; cursor: pointer; }\n.nv-switch:disabled { opacity: 0.45; pointer-events: none; }\n.nv-switch-track { position: relative; flex: none; box-sizing: border-box; width: 2.875rem; height: 1.625rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1rem; background: var(--novara-color-bgAlt); transition: background-color 220ms, border-color 220ms; }\n.nv-switch-thumb { position: absolute; top: 3px; left: 3px; width: 1.125rem; height: 1.125rem; border-radius: 1rem; background: var(--novara-color-textMuted); transition: transform 380ms var(--novara-ease), width 200ms, background-color 220ms; }\n.nv-switch:active .nv-switch-thumb { width: 1.45rem; }\n.nv-switch[aria-checked=\"true\"] .nv-switch-track { border-color: var(--novara-color-accent); background: var(--novara-color-accent); }\n.nv-switch[aria-checked=\"true\"] .nv-switch-thumb { transform: translateX(1.25rem); background: var(--novara-color-bg); }\n.nv-switch[aria-checked=\"true\"]:active .nv-switch-thumb { transform: translateX(0.925rem); }\n.nv-switch:focus-visible { outline: none; }\n.nv-switch:focus-visible .nv-switch-track { outline: 2px solid var(--novara-color-accent); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .nv-switch-track, .nv-switch-thumb { transition: none; } }`;\n\nexport function Switch({ label, checked, defaultChecked = false, onCheckedChange, className = \"\", ...rest }: SwitchProps) {\n  const [inner, setInner] = React.useState(defaultChecked);\n  const on = checked ?? inner;\n  return (\n    <>\n      <style href=\"nv-switch\" precedence=\"novara\">{css}</style>\n      <button {...rest} type=\"button\" role=\"switch\" aria-checked={on} className={`nv-switch ${className}`} onClick={() => { setInner(!on); onCheckedChange?.(!on); }}>\n        <span className=\"nv-switch-track\" aria-hidden=\"true\"><span className=\"nv-switch-thumb\" /></span>\n        {label}\n      </button>\n    </>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "redact",
+  "type": "registry:ui",
+  "title": "Redact",
+  "categories": [
+    "signature"
+  ],
+  "description": "Blacked-out words that clear on cue.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/redact.tsx",
+      "type": "registry:ui",
+      "target": "@ui/redact.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface RedactProps {\n  children: React.ReactNode;\n  /** Set this to control the bar yourself. Leave it out and the text clears when it scrolls into view. */\n  revealed?: boolean;\n  /** Milliseconds before the bar lifts. Stagger several in one paragraph. */\n  delay?: number;\n}\n\nconst css = `\n.nv-redact {\n  padding: 0.08em 0.12em; margin: 0 -0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone;\n  background: linear-gradient(var(--novara-color-text), var(--novara-color-text)) no-repeat 100% 50% / 0% 100%;\n  transition: background-size 620ms var(--novara-ease), color 300ms;\n}\n.nv-redact[data-covered] { color: transparent; background-size: 100% 100%; background-position: 0 50%; user-select: none; }\n@media (prefers-reduced-motion: reduce) { .nv-redact { transition: none; } }`;\n\n/** A visual effect only. The words stay in the page for screen readers and search, so never use it to hide a secret. */\nexport function Redact({ children, revealed, delay = 0 }: RedactProps) {\n  const ref = React.useRef<HTMLSpanElement>(null);\n  const [covered, setCovered] = React.useState(false);\n\n  React.useEffect(() => {\n    if (revealed !== undefined) return;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    setCovered(true);\n    let timer = 0;\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry?.isIntersecting) return;\n        observer.disconnect();\n        timer = window.setTimeout(() => setCovered(false), 500 + delay);\n      },\n      { threshold: 1 },\n    );\n    observer.observe(ref.current!);\n    return () => {\n      observer.disconnect();\n      window.clearTimeout(timer);\n    };\n  }, [revealed, delay]);\n\n  const hidden = revealed === undefined ? covered : !revealed;\n  return (\n    <>\n      <style href=\"nv-redact\" precedence=\"novara\">{css}</style>\n      <span ref={ref} className=\"nv-redact\" data-covered={hidden || undefined} style={revealed === undefined ? undefined : { transitionDelay: `${delay}ms` }}>\n        {children}\n      </span>\n    </>\n  );\n}\n"
+    }
+  ]
+}

@@ -3,7 +3,10 @@
   "name": "badge",
   "type": "registry:ui",
   "title": "Badge",
-  "description": "A compact status label with an optional screen-reader name.",
+  "categories": [
+    "interface"
+  ],
+  "description": "A compact status label, with an optional live dot.",
   "registryDependencies": [
     "peternovarro/novara-ui/theme"
   ],
@@ -12,13 +15,7 @@
       "path": "src/components/badge.tsx",
       "type": "registry:ui",
       "target": "@ui/badge.tsx",
-      "content": "import * as React from \"react\";\nimport { cssVar } from \"./tokens\";\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  tone?: \"neutral\" | \"accent\";\n  srLabel?: string;\n}\n\nexport function Badge({ tone = \"neutral\", srLabel, style, children, ...rest }: BadgeProps) {\n  return (\n    <span\n      {...rest}\n      data-novara-component=\"badge\"\n      data-tone={tone}\n      style={{\n        alignItems: \"center\",\n        background: tone === \"accent\" ? cssVar.accent : \"transparent\",\n        borderColor: tone === \"accent\" ? cssVar.accent : cssVar.border,\n        borderRadius: cssVar.radiusFull,\n        borderStyle: \"solid\",\n        borderWidth: 1,\n        color: tone === \"accent\" ? cssVar.bg : cssVar.textMuted,\n        display: \"inline-flex\",\n        fontFamily: cssVar.fontBody,\n        fontSize: cssVar.textXs,\n        padding: `0 ${cssVar.spaceXs}`,\n        ...style,\n      }}\n    >\n      {srLabel ? <span aria-hidden=\"true\">{children}</span> : children}\n      {srLabel ? (\n        <span\n          style={{\n            border: 0,\n            clip: \"rect(0 0 0 0)\",\n            height: 1,\n            overflow: \"hidden\",\n            padding: 0,\n            position: \"absolute\",\n            whiteSpace: \"nowrap\",\n            width: 1,\n          }}\n        >\n          {srLabel}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n"
-    },
-    {
-      "path": "src/components/tokens.ts",
-      "type": "registry:lib",
-      "target": "@ui/tokens.ts",
-      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+      "content": "import * as React from \"react\";\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  tone?: \"neutral\" | \"accent\" | \"success\" | \"danger\";\n  /** Adds a status dot. \"pulse\" is for something happening right now. */\n  dot?: boolean | \"pulse\";\n  /** Replaces the visible text for screen readers. */\n  srLabel?: string;\n}\n\nconst css = `\n.nv-badge {\n  --tone: var(--novara-color-textMuted);\n  display: inline-flex; align-items: center; gap: 0.45em; box-sizing: border-box; padding: 0.3em 0.75em;\n  border: 1px solid color-mix(in oklab, var(--tone) 45%, transparent); border-radius: var(--novara-radius-full);\n  background: color-mix(in oklab, var(--tone) 12%, transparent); color: var(--tone);\n  font: 600 var(--novara-text-xs)/1.2 var(--novara-font-body); white-space: nowrap;\n}\n.nv-badge[data-tone=\"accent\"] { --tone: var(--novara-color-accent); }\n.nv-badge[data-tone=\"success\"] { --tone: var(--novara-color-success); }\n.nv-badge[data-tone=\"danger\"] { --tone: var(--novara-color-danger); }\n.nv-badge-dot { position: relative; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; }\n.nv-badge-dot[data-pulse]::after {\n  content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: inherit;\n  animation: nv-badge-pulse 1.8s var(--novara-ease) infinite;\n}\n.nv-badge-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@keyframes nv-badge-pulse { to { transform: scale(3); opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .nv-badge-dot[data-pulse]::after { animation: none; } }`;\n\nexport function Badge({ tone = \"neutral\", dot, srLabel, className = \"\", children, ...rest }: BadgeProps) {\n  return (\n    <>\n      <style href=\"nv-badge\" precedence=\"novara\">{css}</style>\n      <span {...rest} className={`nv-badge ${className}`} data-tone={tone}>\n        {dot ? <span className=\"nv-badge-dot\" data-pulse={dot === \"pulse\" || undefined} aria-hidden=\"true\" /> : null}\n        {srLabel ? <span aria-hidden=\"true\">{children}</span> : children}\n        {srLabel ? <span className=\"nv-badge-sr\">{srLabel}</span> : null}\n      </span>\n    </>\n  );\n}\n"
     }
   ]
 }

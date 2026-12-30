@@ -27,11 +27,19 @@ npx shadcn@latest list peternovarro/novara-ui
 
 ## What's included
 
-Primitives: Button, Badge, Card, Input, Textarea, Select, Dialog, Table, Toast.
+| Group | Components |
+| --- | --- |
+| Signature | Split flap, Hold button, Loupe, Lantern, Redact, Develop, Mist, Stories |
+| Motion | Contour field, Odometer, Compare, Marquee |
+| Interface | Command menu, Tabs, Dialog, Toast, Tooltip, Switch, Button, Badge, Card, Table |
+| Forms | Input, Select, Textarea |
+| Blocks | Hero, Pricing, FAQ, Footer |
 
-Blocks: Hero, FAQ, Footer.
+You need React 19. Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library.
 
-Every component reads `--novara-*` CSS variables. Swap the values in `novara.css` to restyle the set.
+They work from the keyboard and calm down when the visitor asks for reduced motion.
+
+Every component reads `--novara-*` CSS variables. Swap the values in `novara.css` to restyle the set. Dark is the default. Put `data-novara-theme="light"` on `<html>` or any section for light.
 
 ## Catalogue
 
@@ -64,4 +72,4 @@ npm run build
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The demo pictures in `public/demo` were drawn in code for this project and are covered too. The Novara name and logo are not.

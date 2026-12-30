@@ -3,22 +3,19 @@
   "name": "footer",
   "type": "registry:block",
   "title": "Footer",
-  "description": "A minimal site footer with brand and tagline.",
+  "categories": [
+    "blocks"
+  ],
+  "description": "Brand, link columns and a legal line.",
   "registryDependencies": [
     "peternovarro/novara-ui/theme"
   ],
   "files": [
     {
       "path": "src/components/footer.tsx",
-      "type": "registry:component",
+      "type": "registry:ui",
       "target": "@ui/footer.tsx",
-      "content": "import { cssVar } from \"./tokens\";\n\nexport function Footer({ brand, tagline }: { brand: string; tagline?: string }) {\n  return (\n    <footer\n      data-novara-component=\"footer\"\n      style={{\n        borderTop: `1px solid ${cssVar.border}`,\n        color: cssVar.text,\n        fontFamily: cssVar.fontBody,\n        padding: \"2rem 0\",\n      }}\n    >\n      <strong>{brand}</strong>\n      {tagline ? <p style={{ color: cssVar.textMuted }}>{tagline}</p> : null}\n    </footer>\n  );\n}\n"
-    },
-    {
-      "path": "src/components/tokens.ts",
-      "type": "registry:lib",
-      "target": "@ui/tokens.ts",
-      "content": "export const cssVar = {\n  bg: \"var(--novara-color-bg)\",\n  surface: \"var(--novara-color-surface)\",\n  text: \"var(--novara-color-text)\",\n  textMuted: \"var(--novara-color-textMuted)\",\n  accent: \"var(--novara-color-accent)\",\n  border: \"var(--novara-color-border)\",\n  textXs: \"var(--novara-text-xs)\",\n  textSm: \"var(--novara-text-sm)\",\n  textBase: \"var(--novara-text-base)\",\n  textLg: \"var(--novara-text-lg)\",\n  spaceXs: \"var(--novara-space-xs)\",\n  spaceSm: \"var(--novara-space-sm)\",\n  spaceMd: \"var(--novara-space-md)\",\n  spaceLg: \"var(--novara-space-lg)\",\n  radiusSm: \"var(--novara-radius-sm)\",\n  radiusMd: \"var(--novara-radius-md)\",\n  radiusLg: \"var(--novara-radius-lg)\",\n  radiusFull: \"var(--novara-radius-full)\",\n  fontBody: \"var(--novara-font-body)\",\n  fontDisplay: \"var(--novara-font-display)\",\n  ease: \"var(--novara-ease)\",\n  durationFast: \"var(--novara-duration-fast)\",\n} as const;\n"
+      "content": "import * as React from \"react\";\n\nexport interface FooterProps {\n  brand: string;\n  tagline?: string;\n  columns?: readonly { title: string; links: readonly { label: string; href: string }[] }[];\n  /** The last line, such as a copyright or company number. */\n  legal?: React.ReactNode;\n}\n\nconst css = `\n.nv-footer { container-type: inline-size; box-sizing: border-box; width: 100%; border-top: 1px solid var(--novara-color-border); color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-footer-grid { display: grid; gap: 2rem; padding: 2.5rem 0; }\n.nv-footer-brand { margin: 0; font: 400 1.625rem/1.1 var(--novara-font-display); }\n.nv-footer-tagline { max-width: 30ch; margin: 0.625rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }\n.nv-footer-columns { display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; }\n.nv-footer-title { margin: 0 0 0.75rem; font-size: var(--novara-text-sm); font-weight: 700; }\n.nv-footer ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }\n.nv-footer a { color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 320ms var(--novara-ease), color 180ms; }\n.nv-footer a:is(:hover, :focus-visible) { color: var(--novara-color-text); background-size: 100% 1px; }\n.nv-footer-legal { padding: 1.25rem 0; border-top: 1px solid var(--novara-color-border); color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); }\n@container (min-width: 40rem) { .nv-footer-grid { grid-template-columns: 1fr auto; } }`;\n\nexport function Footer({ brand, tagline, columns = [], legal }: FooterProps) {\n  return (\n    <footer className=\"nv-footer\">\n      <style href=\"nv-footer\" precedence=\"novara\">{css}</style>\n      <div className=\"nv-footer-grid\">\n        <div>\n          <p className=\"nv-footer-brand\">{brand}</p>\n          {tagline ? <p className=\"nv-footer-tagline\">{tagline}</p> : null}\n        </div>\n        <div className=\"nv-footer-columns\">\n          {columns.map((column) => (\n            <nav key={column.title} aria-label={column.title}>\n              <p className=\"nv-footer-title\">{column.title}</p>\n              <ul>{column.links.map((link) => <li key={link.label}><a href={link.href}>{link.label}</a></li>)}</ul>\n            </nav>\n          ))}\n        </div>\n      </div>\n      {legal ? <div className=\"nv-footer-legal\">{legal}</div> : null}\n    </footer>\n  );\n}\n"
     }
   ]
 }
