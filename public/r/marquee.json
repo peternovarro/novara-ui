@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "categories": [
+    "motion"
+  ],
+  "description": "A seamless loop of logos or words that stops when hovered.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/marquee.tsx",
+      "type": "registry:ui",
+      "target": "@ui/marquee.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Seconds for one full loop. */\n  duration?: number;\n  reverse?: boolean;\n  /** Space between items, as a CSS length. */\n  gap?: string;\n}\n\nconst css = `\n.nv-marquee { display: flex; overflow: hidden; width: 100%; mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent); }\n.nv-marquee-track { display: flex; flex: none; align-items: center; justify-content: space-around; min-width: 100%; box-sizing: border-box; gap: var(--gap); padding-right: var(--gap); animation: nv-marquee var(--loop) linear infinite; }\n.nv-marquee[data-reverse] .nv-marquee-track { animation-direction: reverse; }\n.nv-marquee:is(:hover, :focus-within) .nv-marquee-track { animation-play-state: paused; }\n@keyframes nv-marquee { to { transform: translateX(-100%); } }\n@media (prefers-reduced-motion: reduce) {\n  .nv-marquee { overflow-x: auto; mask-image: none; }\n  .nv-marquee-track { animation: none; }\n  .nv-marquee-track[aria-hidden] { display: none; }\n}`;\n\n/** Loops its children with no visible join. Stops while hovered or focused. */\nexport function Marquee({ duration = 24, reverse = false, gap = \"2.5rem\", className = \"\", style, children, ...rest }: MarqueeProps) {\n  return (\n    <div {...rest} className={`nv-marquee ${className}`} data-reverse={reverse || undefined} style={{ ...style, \"--loop\": `${duration}s`, \"--gap\": gap } as React.CSSProperties}>\n      <style href=\"nv-marquee\" precedence=\"novara\">{css}</style>\n      <div className=\"nv-marquee-track\">{children}</div>\n      <div className=\"nv-marquee-track\" aria-hidden=\"true\" inert>{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

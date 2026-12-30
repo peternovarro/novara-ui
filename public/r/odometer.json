@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "odometer",
+  "type": "registry:ui",
+  "title": "Odometer",
+  "categories": [
+    "motion"
+  ],
+  "description": "Numbers that roll to their next value, with currency and locale formatting.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/odometer.tsx",
+      "type": "registry:ui",
+      "target": "@ui/odometer.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface OdometerProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\"> {\n  value: number;\n  /** Any Intl.NumberFormat options, such as { style: \"currency\", currency: \"GBP\" }. */\n  format?: Intl.NumberFormatOptions;\n  locale?: string;\n  /** Milliseconds for the wheels to settle. */\n  duration?: number;\n}\n\nconst css = `\n.nv-odometer { display: inline-flex; line-height: 1.15; font-variant-numeric: tabular-nums; }\n.nv-odometer-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.nv-odometer-window { display: inline-block; height: 1.15em; overflow: hidden; }\n.nv-odometer-wheel { display: block; transition: transform var(--turn) var(--novara-ease); }\n.nv-odometer-wheel span { display: block; height: 1.15em; text-align: center; }\n@media (prefers-reduced-motion: reduce) { .nv-odometer-wheel { transition: none; } }`;\n\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nexport function Odometer({ value, format, locale = \"en-GB\", duration = 900, className = \"\", style, ...rest }: OdometerProps) {\n  const text = new Intl.NumberFormat(locale, format).format(value);\n  const characters = text.split(\"\");\n  return (\n    <span {...rest} className={`nv-odometer ${className}`} style={{ ...style, \"--turn\": `${duration}ms` } as React.CSSProperties}>\n      <style href=\"nv-odometer\" precedence=\"novara\">{css}</style>\n      <span className=\"nv-odometer-sr\">{text}</span>\n      {characters.map((character, index) => {\n        // Keyed from the right, so units stay units when the number gains a digit.\n        const key = characters.length - index;\n        if (!/\\d/.test(character)) return <span key={`${key}${character}`} aria-hidden=\"true\">{character}</span>;\n        return (\n          <span key={key} className=\"nv-odometer-window\" aria-hidden=\"true\">\n            <span className=\"nv-odometer-wheel\" style={{ transform: `translateY(${Number(character) * -10}%)` }}>\n              {DIGITS.map((digit) => <span key={digit}>{digit}</span>)}\n            </span>\n          </span>\n        );\n      })}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

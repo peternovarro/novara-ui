@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Field, controlSurface } from "./field";
+import { Field } from "./field";
 
 export interface SelectOption {
   label: string;
@@ -7,33 +7,28 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "id" | "required" | "children"> {
+export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "id" | "children"> {
   id: string;
   label: string;
   options: readonly SelectOption[];
   description?: string;
   error?: string;
-  required?: boolean;
+  /** Shown until something is chosen. */
   placeholder?: string;
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { id, label, options, description, error, required, placeholder, style, ...rest },
+  { id, label, options, description, error, required, placeholder, className = "", ...rest },
   ref,
 ) {
+  const start = rest.value === undefined && rest.defaultValue === undefined && placeholder ? { defaultValue: "" } : {};
   return (
     <Field id={id} label={label} description={description} error={error} required={required}>
       {(aria) => (
-        <select {...rest} {...aria} ref={ref} data-novara-component="select" required={required} style={{ ...controlSurface, ...style }}>
-          {placeholder ? (
-            <option value="" disabled>
-              {placeholder}
-            </option>
-          ) : null}
+        <select {...start} {...rest} {...aria} ref={ref} required={required} className={`nv-control ${className}`}>
+          {placeholder ? <option value="" disabled>{placeholder}</option> : null}
           {options.map((option) => (
-            <option key={option.value} disabled={option.disabled} value={option.value}>
-              {option.label}
-            </option>
+            <option key={option.value} disabled={option.disabled} value={option.value}>{option.label}</option>
           ))}
         </select>
       )}

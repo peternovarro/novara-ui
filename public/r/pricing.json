@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "type": "registry:block",
+  "title": "Pricing",
+  "categories": [
+    "blocks"
+  ],
+  "description": "Plans with a yearly switch and prices that roll.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme",
+    "peternovarro/novara-ui/odometer",
+    "peternovarro/novara-ui/switch"
+  ],
+  "files": [
+    {
+      "path": "src/components/pricing.tsx",
+      "type": "registry:ui",
+      "target": "@ui/pricing.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Odometer } from \"./odometer\";\nimport { Switch } from \"./switch\";\n\nexport interface PricingPlan {\n  name: string;\n  description: string;\n  /** Price per month when paying monthly. */\n  monthly: number;\n  /** Price per month when paying yearly. */\n  yearly: number;\n  features: readonly string[];\n  cta: { label: string; href: string };\n  featured?: boolean;\n}\n\nexport interface PricingProps {\n  plans: readonly PricingPlan[];\n  currency?: string;\n  locale?: string;\n  yearlyLabel?: string;\n}\n\nconst css = `\n.nv-pricing { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-pricing-grid { display: grid; gap: 1rem; margin-top: 1.25rem; }\n.nv-pricing-plan { display: flex; flex-direction: column; box-sizing: border-box; padding: 1.5rem; border: 1px solid var(--novara-color-border); border-radius: var(--novara-radius-lg); background: var(--novara-color-surface); }\n.nv-pricing-plan[data-featured] { border-color: transparent; background: var(--novara-color-text); color: var(--novara-color-bg); }\n.nv-pricing-name { margin: 0; font: 400 1.5rem/1.2 var(--novara-font-display); }\n.nv-pricing-text { margin: 0.375rem 0 0; font-size: var(--novara-text-sm); line-height: 1.55; opacity: 0.78; }\n.nv-pricing-price { display: flex; align-items: baseline; gap: 0.5rem; margin: 1.25rem 0; font-size: var(--novara-text-sm); }\n.nv-pricing-amount { font: 300 2.75rem/1 var(--novara-font-display); }\n.nv-pricing-features { display: grid; gap: 0.625rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: var(--novara-text-sm); line-height: 1.45; }\n.nv-pricing-features li { display: flex; gap: 0.625rem; }\n.nv-pricing-features svg { flex: none; margin-top: 0.2em; }\n.nv-pricing-cta { display: grid; place-items: center; min-height: 2.75rem; margin-top: auto; border: 1px solid currentColor; border-radius: var(--novara-radius-md); color: inherit; font-weight: 700; text-decoration: none; transition: background-color 180ms, color 180ms; }\n.nv-pricing-cta:hover { background: var(--novara-color-text); color: var(--novara-color-bg); }\n[data-featured] .nv-pricing-cta { background: var(--novara-color-bg); color: var(--novara-color-text); }\n[data-featured] .nv-pricing-cta:hover { background: var(--novara-color-surface); }\n.nv-pricing-cta:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 3px; }\n@container (min-width: 44rem) { .nv-pricing-grid { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }`;\n\nexport function Pricing({ plans, currency = \"GBP\", locale = \"en-GB\", yearlyLabel = \"Pay yearly\" }: PricingProps) {\n  const [yearly, setYearly] = React.useState(false);\n  return (\n    <section className=\"nv-pricing\" aria-label=\"Pricing\">\n      <style href=\"nv-pricing\" precedence=\"novara\">{css}</style>\n      <Switch label={yearlyLabel} checked={yearly} onCheckedChange={setYearly} />\n      <div className=\"nv-pricing-grid\">\n        {plans.map((plan) => (\n          <article key={plan.name} className=\"nv-pricing-plan\" data-featured={plan.featured || undefined}>\n            <h3 className=\"nv-pricing-name\">{plan.name}</h3>\n            <p className=\"nv-pricing-text\">{plan.description}</p>\n            <p className=\"nv-pricing-price\">\n              <Odometer className=\"nv-pricing-amount\" value={yearly ? plan.yearly : plan.monthly} locale={locale} format={{ style: \"currency\", currency, maximumFractionDigits: 0 }} />\n              per month\n            </p>\n            <ul className=\"nv-pricing-features\">\n              {plan.features.map((feature) => (\n                <li key={feature}>\n                  <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" aria-hidden=\"true\"><path d=\"M1.5 7.5l3.5 3.5 7.5-8\" /></svg>\n                  {feature}\n                </li>\n              ))}\n            </ul>\n            <a className=\"nv-pricing-cta\" href={plan.cta.href}>{plan.cta.label}</a>\n          </article>\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}
