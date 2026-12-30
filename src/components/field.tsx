@@ -18,7 +18,10 @@ const css = `
 .nv-control[aria-invalid="true"] { border-color: var(--novara-color-danger); }
 .nv-control:disabled { opacity: 0.5; }
 textarea.nv-control { resize: vertical; }
-select.nv-control { cursor: pointer; }
+select.nv-control {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.5rem; background-repeat: no-repeat; background-size: 0.38rem 0.38rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right 1.05rem center, right 0.7rem center;
+}
 @media (prefers-reduced-motion: reduce) { .nv-control { transition: none; } }`;
 
 export interface FieldProps {

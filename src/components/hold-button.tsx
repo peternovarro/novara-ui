@@ -19,7 +19,7 @@ const css = `
   --tone: var(--novara-color-accent);
   position: relative; display: inline-grid; box-sizing: border-box; min-height: 3.25rem; padding: 0; overflow: hidden;
   border: 1px solid var(--tone); border-radius: var(--novara-radius-md); background: var(--novara-color-surface); color: var(--novara-color-text);
-  font: 600 var(--novara-text-base)/1 var(--novara-font-body); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+  font: 600 var(--novara-text-base)/1 var(--novara-font-body); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none;
   transition: transform 320ms var(--novara-ease);
 }
 .nv-hold[data-tone="danger"] { --tone: var(--novara-color-danger); }

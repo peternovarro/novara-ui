@@ -13,7 +13,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
     }
     window.setTimeout(() => setState("idle"), 1800);
   };
-  return <button type="button" className="copy" aria-live="polite" onClick={copy}>{{ idle: label, copied: "Copied", failed: "Press Ctrl C" }[state]}</button>;
+  return <button type="button" className="copy" aria-live="polite" onClick={copy}>{{ idle: label, copied: "Copied", failed: "Copy failed" }[state]}</button>;
 }
 
 export function Install({ command }: { command: string }) {

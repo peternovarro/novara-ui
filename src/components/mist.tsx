@@ -16,8 +16,13 @@ const css = `
 .nv-mist canvas { display: block; width: 100%; height: 100%; }`;
 
 const VERTEX = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+// Phones give mediump only ten bits, which is too few for the noise below, so ask for highp.
 const FRAGMENT = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 size; uniform float time; uniform vec2 hand; uniform float parted; uniform float density; uniform vec3 colour;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -38,7 +43,7 @@ void main(){
   gl_FragColor = vec4(colour * d, d);
 }`;
 
-/** Drifting mist that parts around the pointer. Put it last inside a positioned element. */
+/** Drifting mist that parts around the pointer or a finger. Put it last inside a positioned element. */
 export function Mist({ density = 0.9, speed = 1, colour = [235, 238, 242], className = "" }: MistProps) {
   const host = React.useRef<HTMLDivElement>(null);
   const [red, green, blue] = colour;
@@ -102,17 +107,36 @@ export function Mist({ density = 0.9, speed = 1, colour = [235, 238, 242], class
       if (entry?.isIntersecting && !still) frame = requestAnimationFrame(loop);
     });
     watch.observe(element);
-    const move = (event: PointerEvent) => {
+    let close = 0;
+    const part = (clientX: number, clientY: number) => {
+      window.clearTimeout(close);
       const rect = element.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = 1 - (event.clientY - rect.top) / rect.height;
+      const x = (clientX - rect.left) / rect.width;
+      const y = 1 - (clientY - rect.top) / rect.height;
       hand.toParted = x > 0 && x < 1 && y > 0 && y < 1 ? 1 : 0;
+      if (hand.toParted && hand.parted < 0.02) Object.assign(hand, { x, y });
       if (hand.toParted) Object.assign(hand, { toX: x, toY: y });
     };
-    window.addEventListener("pointermove", move, { passive: true });
+    const move = (event: PointerEvent) => event.pointerType !== "touch" && part(event.clientX, event.clientY);
+    // Pointer events stop when a finger starts to scroll the page. Touch events keep coming.
+    const touch = (event: TouchEvent) => part(event.touches[0]!.clientX, event.touches[0]!.clientY);
+    const release = () => {
+      close = window.setTimeout(() => (hand.toParted = 0), 900);
+    };
+    const quiet = { passive: true };
+    window.addEventListener("pointermove", move, quiet);
+    window.addEventListener("touchstart", touch, quiet);
+    window.addEventListener("touchmove", touch, quiet);
+    window.addEventListener("touchend", release, quiet);
+    window.addEventListener("touchcancel", release, quiet);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(close);
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("touchstart", touch);
+      window.removeEventListener("touchmove", touch);
+      window.removeEventListener("touchend", release);
+      window.removeEventListener("touchcancel", release);
       resize.disconnect();
       watch.disconnect();
       canvas.remove();

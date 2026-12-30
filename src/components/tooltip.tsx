@@ -24,6 +24,7 @@ const css = `
 export function Tooltip({ content, children, side = "top", delay = 250 }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const timer = React.useRef(0);
+  const host = React.useRef<HTMLSpanElement>(null);
   const id = React.useId();
   const show = (wait: number) => {
     window.clearTimeout(timer.current);
@@ -34,9 +35,27 @@ export function Tooltip({ content, children, side = "top", delay = 250 }: Toolti
     setOpen(false);
   };
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
+  React.useEffect(() => {
+    if (!open) return;
+    const away = (event: PointerEvent) => !host.current?.contains(event.target as Node) && setOpen(false);
+    window.addEventListener("pointerdown", away);
+    return () => window.removeEventListener("pointerdown", away);
+  }, [open]);
 
   return (
-    <span className="nv-tooltip" data-side={side} data-open={open || undefined} onPointerEnter={(event) => event.pointerType === "mouse" && show(delay)} onPointerLeave={hide} onFocus={() => show(0)} onBlur={hide} onKeyDown={(event) => event.key === "Escape" && hide()}>
+    <span
+      ref={host}
+      className="nv-tooltip"
+      data-side={side}
+      data-open={open || undefined}
+      onPointerEnter={(event) => event.pointerType === "mouse" && show(delay)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && hide()}
+      // Touch has no hover, so a tap opens it and a tap elsewhere closes it.
+      onPointerUp={(event) => event.pointerType === "touch" && show(0)}
+      onFocus={() => show(0)}
+      onBlur={hide}
+      onKeyDown={(event) => event.key === "Escape" && hide()}
+    >
       <style href="nv-tooltip" precedence="novara">{css}</style>
       {React.cloneElement(children, { "aria-describedby": id })}
       <span className="nv-tooltip-bubble" role="tooltip" id={id}><span>{content}</span></span>

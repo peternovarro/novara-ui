@@ -36,7 +36,7 @@ const css = `
 .nv-toast button:focus-visible { outline: 2px solid var(--novara-color-accent); }
 .nv-toast-timer { position: absolute; inset: auto 0 0; height: 2px; background: var(--tone); transform-origin: left; animation: nv-toast-timer linear forwards; }
 .nv-toast-region { display: flex; flex-direction: column; gap: 0.5rem; }
-.nv-toaster { position: fixed; z-index: 110; right: 1rem; bottom: 1rem; width: min(24rem, calc(100vw - 2rem)); }
+.nv-toaster { position: fixed; z-index: 110; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: min(24rem, calc(100vw - 2rem)); }
 .nv-toaster .nv-toast { box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6); animation: nv-toast-in 420ms var(--novara-ease); }
 .nv-toaster:is(:hover, :focus-within) .nv-toast-timer { animation-play-state: paused; }
 @keyframes nv-toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }

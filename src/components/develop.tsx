@@ -23,8 +23,13 @@ const css = `
 .nv-develop canvas[data-done] { opacity: 0; }`;
 
 const VERTEX = "attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
+// Phones give mediump only ten bits, which is too few for the crop below, so ask for highp.
 const FRAGMENT = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform sampler2D image; uniform vec2 frame; uniform vec2 natural; uniform vec2 focus;
 uniform float progress; uniform float seed; uniform float colour;
 varying vec2 v;
@@ -46,7 +51,7 @@ void main(){
   gl_FragColor = vec4(result + (hash(gl_FragCoord.xy) - 0.5) * mix(0.16, 0.0, t), 1.0);
 }`;
 
-/** Plays once on mount. Change its key to play it again. Without WebGL, or with reduced motion, the photo simply shows. */
+/** Plays once, when it scrolls into view. Change its key to play it again. Without WebGL, or with reduced motion, the photo simply shows. */
 export function Develop({ src, alt, duration = 2600, colour = false, focus = [0.5, 0.5], className = "" }: DevelopProps) {
   const host = React.useRef<HTMLDivElement>(null);
   const [focusX, focusY] = focus;
@@ -55,7 +60,7 @@ export function Develop({ src, alt, duration = 2600, colour = false, focus = [0.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: true });
     if (!gl) return;
 
     const program = gl.createProgram()!;
@@ -76,6 +81,7 @@ export function Develop({ src, alt, duration = 2600, colour = false, focus = [0.
 
     let frame = 0;
     let cancelled = false;
+    let watch: IntersectionObserver | undefined;
     const image = new Image();
     image.crossOrigin = "anonymous";
     image.onload = () => {
@@ -96,7 +102,7 @@ export function Develop({ src, alt, duration = 2600, colour = false, focus = [0.
       gl.uniform1f(at("colour"), colour ? 1 : 0);
       const progress = at("progress");
       const seed = at("seed");
-      const start = performance.now() + 250;
+      let start = Infinity;
       const draw = (now: number) => {
         const t = Math.min(1, Math.max(0, (now - start) / duration));
         gl.uniform1f(progress, t);
@@ -105,12 +111,22 @@ export function Develop({ src, alt, duration = 2600, colour = false, focus = [0.
         if (t < 1) frame = requestAnimationFrame(draw);
         else canvas.dataset.done = "";
       };
-      frame = requestAnimationFrame(draw);
+      gl.uniform1f(progress, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // Hold the negative until someone can see it.
+      watch = new IntersectionObserver(([entry]) => {
+        if (!entry?.isIntersecting) return;
+        watch?.disconnect();
+        start = performance.now() + 250;
+        frame = requestAnimationFrame(draw);
+      }, { threshold: 0.35 });
+      watch.observe(canvas);
     };
     image.src = src;
 
     return () => {
       cancelled = true;
+      watch?.disconnect();
       cancelAnimationFrame(frame);
       canvas.remove();
       gl.getExtension("WEBGL_lose_context")?.loseContext();

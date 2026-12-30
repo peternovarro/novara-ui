@@ -13,7 +13,7 @@ export interface LanternProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const css = `
 @property --nv-lantern-flicker { syntax: "<number>"; inherits: true; initial-value: 1; }
-.nv-lantern { position: relative; overflow: hidden; touch-action: pan-y; animation: nv-lantern-flicker 3.4s ease-in-out infinite; }
+.nv-lantern { position: relative; overflow: hidden; -webkit-touch-callout: none; animation: nv-lantern-flicker 3.4s ease-in-out infinite; }
 .nv-lantern::before, .nv-lantern::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .nv-lantern::before {
   background: rgb(3 5 9 / var(--dark));
@@ -26,7 +26,7 @@ const css = `
 @keyframes nv-lantern-flicker { 0%, 100% { --nv-lantern-flicker: 1; } 22% { --nv-lantern-flicker: 0.95; } 31% { --nv-lantern-flicker: 1.03; } 58% { --nv-lantern-flicker: 0.97; } 74% { --nv-lantern-flicker: 1.04; } }
 @media (prefers-reduced-motion: reduce) { .nv-lantern { animation: none; } }`;
 
-/** Dims whatever is inside and lets the pointer carry a warm light across it. */
+/** Dims whatever is inside and lets the pointer, or a finger, carry a warm light across it. */
 export function Lantern({ radius = 220, darkness = 0.82, rest = [0.5, 0.5], className = "", style, children, ...props }: LanternProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [restX, restY] = rest;
@@ -50,17 +50,34 @@ export function Lantern({ radius = 220, darkness = 0.82, rest = [0.5, 0.5], clas
       light.toY = y;
       if (!frame) frame = requestAnimationFrame(draw);
     };
-    const move = (event: PointerEvent) => {
+    const point = (at: { clientX: number; clientY: number }) => {
       const rect = element.getBoundingClientRect();
-      aim((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+      aim((at.clientX - rect.left) / rect.width, (at.clientY - rect.top) / rect.height);
     };
-    const leave = () => aim(restX, restY);
+    const move = (event: PointerEvent) => event.pointerType !== "touch" && point(event);
+    const leave = (event: PointerEvent) => event.pointerType !== "touch" && aim(restX, restY);
+    // On a touch screen, dragging the light itself moves it anywhere. A drag that starts in the dark still scrolls the page.
+    let carrying = false;
+    const pickUp = (event: TouchEvent) => {
+      const finger = event.touches[0]!;
+      const rect = element.getBoundingClientRect();
+      carrying = Math.hypot(finger.clientX - rect.left - light.x * rect.width, finger.clientY - rect.top - light.y * rect.height) < 72;
+      point(finger);
+    };
+    const carry = (event: TouchEvent) => {
+      if (carrying && event.cancelable) event.preventDefault();
+      point(event.touches[0]!);
+    };
     element.addEventListener("pointermove", move);
     element.addEventListener("pointerleave", leave);
+    element.addEventListener("touchstart", pickUp, { passive: true });
+    element.addEventListener("touchmove", carry, { passive: false });
     return () => {
       cancelAnimationFrame(frame);
       element.removeEventListener("pointermove", move);
       element.removeEventListener("pointerleave", leave);
+      element.removeEventListener("touchstart", pickUp);
+      element.removeEventListener("touchmove", carry);
     };
   }, [restX, restY]);
 

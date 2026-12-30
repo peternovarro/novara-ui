@@ -69,7 +69,7 @@ export function Dialog({ open, onClose, title, children, footer, initialFocusRef
 
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div className="nv-dialog-overlay" onPointerDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="nv-dialog-overlay" onClick={(event) => event.target === event.currentTarget && onClose()}>
       <style href="nv-dialog" precedence="novara">{css}</style>
       <div ref={panel} className="nv-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onKeyDown={onKeyDown}>
         <h2 className="nv-dialog-title" id={titleId}>{title}</h2>

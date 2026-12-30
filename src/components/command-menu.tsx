@@ -93,7 +93,7 @@ function Menu({ commands, placeholder, close }: { commands: readonly Command[]; 
   };
 
   return (
-    <div className="nv-command-overlay" onPointerDown={(event) => event.target === event.currentTarget && close()}>
+    <div className="nv-command-overlay" onClick={(event) => event.target === event.currentTarget && close()}>
       <style href="nv-command-menu" precedence="novara">{css}</style>
       <div className="nv-command" role="dialog" aria-modal="true" aria-label="Command menu">
         <input ref={input} value={query} placeholder={placeholder} aria-label={placeholder} role="combobox" aria-expanded="true" aria-controls={`${id}-list`} aria-activedescendant={ordered[active] ? `${id}-${active}` : undefined} autoComplete="off" onKeyDown={onKeyDown} onChange={(event) => { setQuery(event.target.value); setActive(0); }} />

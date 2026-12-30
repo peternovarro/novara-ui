@@ -61,7 +61,7 @@ export const DOCS: Record<string, Doc> = {
       p("size", "number", "Lens diameter in pixels.", "170"),
       p("rest", "[x, y] | null", "Where the lens waits, from 0 to 1. null hides it.", "[0.5, 0.5]"),
     ],
-    notes: ["Focus it and use the arrow keys to move the lens.", "The lens is only as sharp as the file, so use an image about as wide as display width times zoom."],
+    notes: ["Focus it and use the arrow keys to move the lens.", "On a touch screen, drag the lens itself in any direction, or tap where you want it. The rest of the image still scrolls the page.", "The lens is only as sharp as the file, so use an image about as wide as display width times zoom."],
   },
   lantern: {
     usage: `<Lantern radius={220} rest={[0.3, 0.6]}>
@@ -72,7 +72,7 @@ export const DOCS: Record<string, Doc> = {
       p("darkness", "number", "0 is a bright room, 1 is pitch black.", "0.82"),
       p("rest", "[x, y]", "Where the light waits, from 0 to 1.", "[0.5, 0.5]"),
     ],
-    notes: ["Links and buttons inside still work.", "The flicker stops with reduced motion.", "Do not put essential text in the dark parts."],
+    notes: ["Links and buttons inside still work.", "On a touch screen, drag the light to carry it, or tap to send it somewhere.", "The flicker stops with reduced motion.", "Do not put essential text in the dark parts."],
   },
   redact: {
     usage: `<p>
@@ -99,7 +99,7 @@ export const DOCS: Record<string, Doc> = {
       p("colour", "boolean", "Finish in colour rather than black and white.", "false"),
       p("focus", "[x, y]", "Point kept in frame when cropped, from 0 to 1.", "[0.5, 0.5]"),
     ],
-    notes: ["Plays once. Change its key to play it again.", "Without WebGL, or with reduced motion, the finished photo shows straight away."],
+    notes: ["Plays once, when it scrolls into view. Change its key to play it again.", "Without WebGL, or with reduced motion, the finished photo shows straight away."],
   },
   mist: {
     usage: `<div style={{ position: "relative" }}>
@@ -162,7 +162,7 @@ export const DOCS: Record<string, Doc> = {
       p("start", "number", "Starting position, from 0 to 100.", "50"),
       p("label", "string", "Name of the slider for screen readers.", '"Reveal before or after"'),
     ],
-    notes: ["The divider is a native range input, so arrow keys, Home and End all work."],
+    notes: ["Drag from anywhere on the picture.", "A native range input sits behind it, so arrow keys, Home and End all work."],
   },
   marquee: {
     usage: `<Marquee duration={24} gap="3rem">
@@ -253,7 +253,7 @@ toast({ message: "Invoice deleted", action: { label: "Undo", onClick: restore } 
       p("side", '"top" | "bottom"', "Which side it opens on.", '"top"'),
       p("delay", "number", "Milliseconds of hovering before it opens.", "250"),
     ],
-    notes: ["Opens at once on keyboard focus and closes on Escape.", "Touch has no hover, so never put essential information here."],
+    notes: ["Opens at once on keyboard focus and closes on Escape.", "On a touch screen a tap opens it, and a tap elsewhere closes it. Never put essential information here."],
   },
   switch: {
     usage: `<Switch label="Email me receipts" defaultChecked onCheckedChange={save} />`,

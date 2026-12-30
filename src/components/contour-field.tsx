@@ -111,19 +111,37 @@ export function ContourField({ cell = 9, levels = 11, speed = 1, lift = 0.55, cl
       if (entry?.isIntersecting && !still) frame = requestAnimationFrame(loop);
     });
     watch.observe(element);
-    const move = (event: PointerEvent) => {
+    let settle = 0;
+    const raise = (clientX: number, clientY: number) => {
+      window.clearTimeout(settle);
       const rect = element.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
       const inside = x > 0 && y > 0 && x < rect.width && y < rect.height;
       if (inside && pointer.push < 0.02) Object.assign(pointer, { x, y });
       if (inside) Object.assign(pointer, { toX: x, toY: y });
       pointer.toPush = inside ? 1 : 0;
     };
-    window.addEventListener("pointermove", move, { passive: true });
+    const move = (event: PointerEvent) => event.pointerType !== "touch" && raise(event.clientX, event.clientY);
+    // Pointer events stop when a finger starts to scroll the page. Touch events keep coming.
+    const touch = (event: TouchEvent) => raise(event.touches[0]!.clientX, event.touches[0]!.clientY);
+    const release = () => {
+      settle = window.setTimeout(() => (pointer.toPush = 0), 900);
+    };
+    const quiet = { passive: true };
+    window.addEventListener("pointermove", move, quiet);
+    window.addEventListener("touchstart", touch, quiet);
+    window.addEventListener("touchmove", touch, quiet);
+    window.addEventListener("touchend", release, quiet);
+    window.addEventListener("touchcancel", release, quiet);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("touchstart", touch);
+      window.removeEventListener("touchmove", touch);
+      window.removeEventListener("touchend", release);
+      window.removeEventListener("touchcancel", release);
       resize.disconnect();
       watch.disconnect();
       canvas.remove();
