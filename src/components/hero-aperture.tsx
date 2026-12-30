@@ -1,0 +1,67 @@
+"use client";
+
+import * as React from "react";
+
+export interface HeroApertureProps {
+  /** The words on each side of the picture. */
+  before: string;
+  after: string;
+  image: { src: string; alt: string };
+  /** Shown over the picture once it fills the frame. */
+  children?: React.ReactNode;
+  /** Height of the pinned frame. */
+  height?: string;
+  as?: "h1" | "h2";
+}
+
+const css = `
+.nv-aperture { position: relative; width: 100%; height: calc(var(--frame) * 2.4); background: var(--novara-color-bg); color: var(--novara-color-text); }
+.nv-aperture-frame { position: sticky; top: 0; container-type: size; display: grid; place-items: center; height: var(--frame); overflow: hidden; }
+.nv-aperture-title { display: flex; flex-direction: column; align-items: center; gap: 34cqh; margin: 0; font: 300 clamp(2.5rem, 11cqw, 8rem)/1 var(--novara-font-display); text-align: center; }
+.nv-aperture-title span:first-child { transform: translateY(calc(var(--p) * -60cqh)); }
+.nv-aperture-title span:last-child { transform: translateY(calc(var(--p) * 60cqh)); }
+.nv-aperture-picture { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--p)) * 35cqh) calc((1 - var(--p)) * 24cqw) round calc((1 - var(--p)) * 1.25rem)); }
+.nv-aperture-picture img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--p) * 0.25)); }
+.nv-aperture-inside { position: absolute; inset: auto 0 0; padding: 5rem clamp(1.25rem, 5cqw, 4rem) 2rem; background: linear-gradient(transparent, rgb(6 9 14 / 0.8)); color: #fff; font: 500 var(--novara-text-lg)/1.6 var(--novara-font-body); opacity: calc((var(--p) - 0.8) * 5); }
+@media (prefers-reduced-motion: reduce) { .nv-aperture { height: var(--frame); } }`;
+
+/** A window between two lines of type. Scrolling opens it until the picture fills the frame. */
+export function HeroAperture({ before, after, image, children, height = "100svh", as: Title = "h1" }: HeroApertureProps) {
+  const track = React.useRef<HTMLElement>(null);
+  const frame = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const outer = track.current!;
+    const inner = frame.current!;
+    let queued = 0;
+    const read = () => {
+      queued = 0;
+      const a = outer.getBoundingClientRect();
+      const b = inner.getBoundingClientRect();
+      const room = a.height - b.height;
+      // How far the pinned frame has slid down its track. This works in any scrolling box, not only the page.
+      const p = room > 1 ? Math.min(1, Math.max(0, (b.top - a.top) / (room * 0.85))) : 0;
+      outer.style.setProperty("--p", String(1 - (1 - p) ** 2));
+    };
+    const queue = () => (queued ||= requestAnimationFrame(read));
+    read();
+    window.addEventListener("scroll", queue, { passive: true, capture: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(queued);
+      window.removeEventListener("scroll", queue, { capture: true });
+      window.removeEventListener("resize", queue);
+    };
+  }, []);
+
+  return (
+    <section ref={track} className="nv-aperture" style={{ "--frame": height, "--p": 0 } as React.CSSProperties}>
+      <style href="nv-hero-aperture" precedence="novara">{css}</style>
+      <div ref={frame} className="nv-aperture-frame">
+        <Title className="nv-aperture-title"><span>{before}</span> <span>{after}</span></Title>
+        <div className="nv-aperture-picture"><img src={image.src} alt={image.alt} /></div>
+        {children ? <div className="nv-aperture-inside">{children}</div> : null}
+      </div>
+    </section>
+  );
+}
