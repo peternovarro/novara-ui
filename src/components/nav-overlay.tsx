@@ -12,9 +12,9 @@ export interface NavOverlayProps {
 }
 
 const css = `
-.nv-overlay-bar { display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; width: 100%; padding: 1rem var(--novara-gutter, 1.25rem); color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-overlay-brand { color: inherit; font: 400 1.5rem/1 var(--novara-font-display); text-decoration: none; }
-.nv-overlay-button { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid currentColor; border-radius: 1.5rem; background: none; color: inherit; font: 700 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; }
+.nv-overlay-bar { display: flex; gap: 1rem; justify-content: space-between; align-items: center; box-sizing: border-box; width: 100%; padding: 1rem var(--novara-gutter, 1.25rem); color: var(--novara-color-text); font-family: var(--novara-font-body); }
+.nv-overlay-brand { color: inherit; font: 400 1.5rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
+.nv-overlay-button { display: flex; flex: none; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid currentColor; border-radius: 1.5rem; background: none; color: inherit; font: 700 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; }
 .nv-overlay-button i { position: relative; width: 1rem; height: 0.5rem; }
 .nv-overlay-button i::before, .nv-overlay-button i::after { content: ""; position: absolute; left: 0; width: 100%; height: 1.75px; background: currentColor; transition: transform 320ms var(--novara-ease), width 320ms var(--novara-ease); }
 .nv-overlay-button i::before { top: 0; }

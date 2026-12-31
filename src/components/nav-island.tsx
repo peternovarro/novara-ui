@@ -13,9 +13,9 @@ export interface NavIslandProps {
 
 const css = `
 .nv-island { position: sticky; z-index: 60; top: 0.75rem; container-type: inline-size; width: 100%; font-family: var(--novara-font-body); }
-.nv-island-pill { display: grid; grid-template-columns: 1fr auto auto; align-items: center; box-sizing: border-box; width: min(100% - 1.5rem, 26rem); margin: 0 auto; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: color-mix(in oklab, var(--novara-color-surface) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--novara-color-text); box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6); transition: width 520ms var(--novara-ease); }
+.nv-island-pill { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; box-sizing: border-box; width: min(100% - 1.5rem, 26rem); margin: 0 auto; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: color-mix(in oklab, var(--novara-color-surface) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--novara-color-text); box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6); transition: width 520ms var(--novara-ease); }
 .nv-island[data-open] .nv-island-pill { background: var(--novara-color-surface); }
-.nv-island-brand { padding: 0 0.875rem; color: inherit; font: 400 1.25rem/1 var(--novara-font-display); text-decoration: none; white-space: nowrap; }
+.nv-island-brand { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: 0 0.875rem; overflow: hidden; color: inherit; font: 400 1.25rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
 .nv-island-cta { display: grid; place-items: center; min-height: 2.5rem; padding: 0 1.125rem; border-radius: 1.25rem; background: var(--novara-color-text); color: var(--novara-color-bg); font-size: var(--novara-text-sm); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 180ms; }
 .nv-island-cta:hover { background: var(--novara-color-accent); }
 .nv-island-toggle { position: relative; width: 2.75rem; height: 2.5rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -32,7 +32,7 @@ const css = `
 .nv-island-mark { display: none; }
 .nv-island :is(a, button):focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 1px; border-radius: 1.25rem; }
 @container (min-width: 44rem) {
-  .nv-island-pill { grid-template-columns: auto 1fr auto; width: fit-content; }
+  .nv-island-pill { grid-template-columns: minmax(0, auto) 1fr auto; width: fit-content; max-width: calc(100% - 1.5rem); }
   /* Over a hero it floats instead of taking up a row. */
   .nv-island:has(+ :is(.nv-hero, .nv-hsplit, .nv-reel, .nv-aperture, .nv-ctap), + main > :is(.nv-hero, .nv-hsplit, .nv-reel, .nv-aperture, .nv-ctap):first-child) .nv-island-pill { margin-bottom: -4rem; }
   .nv-island-toggle { display: none; }

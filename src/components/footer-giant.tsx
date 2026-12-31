@@ -17,7 +17,7 @@ const css = `
 .nv-giant a { color: inherit; font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px; transition: background-size 320ms var(--novara-ease); }
 .nv-giant a:is(:hover, :focus-visible) { background-size: 100% 1.5px; }
 .nv-giant a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.nv-giant-word { display: flex; justify-content: space-between; box-sizing: border-box; margin: 0; padding: 0 var(--novara-gutter, 1.25rem); font: 300 var(--fit, 16cqw)/0.96 var(--novara-font-display); white-space: pre; }
+.nv-giant-word { display: flex; justify-content: space-between; box-sizing: border-box; margin: 0; padding: 0 var(--novara-gutter, 1.25rem); font: 300 var(--fit, 16cqw)/1.15 var(--novara-font-display); white-space: pre; }
 .nv-giant-word span { display: inline-block; transform: translateY(calc((1 - var(--on, 1)) * 105%)); transition: transform 1100ms calc(var(--n) * 45ms) var(--novara-ease); }
 .nv-giant-word span:hover { transform: translateY(-7%); transition: transform 180ms; }
 .nv-giant-clip { overflow: hidden; }

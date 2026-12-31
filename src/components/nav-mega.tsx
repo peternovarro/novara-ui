@@ -33,13 +33,13 @@ export interface NavMegaProps {
 const css = `
 .nv-mega { position: sticky; z-index: 60; top: 0; container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-mega-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.5rem; box-sizing: border-box; height: 4rem; padding: 0 var(--novara-gutter, 1.25rem); border-bottom: 1px solid var(--novara-color-border); background: var(--novara-color-bg); }
-.nv-mega-brand { display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem; color: inherit; font: 400 1.25rem/1 var(--novara-font-display); text-decoration: none; white-space: nowrap; }
+.nv-mega-brand { display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem; color: inherit; min-width: 0; font: 400 1.25rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
 .nv-mega-items { display: none; margin: 0; padding: 0; list-style: none; }
 .nv-mega-item { display: flex; align-items: center; gap: 0.375rem; min-height: 2.5rem; padding: 0 0.75rem; border: 0; border-radius: var(--novara-radius-md); background: none; color: inherit; font: 600 var(--novara-text-sm)/1 var(--novara-font-body); text-decoration: none; cursor: pointer; }
 .nv-mega-item:is(:hover, [aria-expanded="true"]) { background: var(--novara-color-surface); }
 .nv-mega-item svg { transition: transform 320ms var(--novara-ease); }
 .nv-mega-item[aria-expanded="true"] svg { transform: rotate(180deg); }
-.nv-mega-end { display: flex; align-items: center; gap: 0.5rem; min-width: 0; margin-left: auto; }
+.nv-mega-end { display: flex; align-items: center; gap: 0.5rem; min-width: min-content; margin-left: auto; }
 .nv-mega-toggle { position: relative; flex: none; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .nv-mega-toggle::before, .nv-mega-toggle::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; top: calc(50% - 1px); height: 1.75px; background: currentColor; transform: translateY(-3.5px); transition: transform 320ms var(--novara-ease); }
 .nv-mega-toggle::after { transform: translateY(3.5px); }
