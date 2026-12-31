@@ -107,7 +107,7 @@ export function NavMega({ brand, items, children, linkAs: Link = "a", homeHref =
   }, []);
 
   // A short wait means crossing the bar on the way to somewhere else does not open anything.
-  const hover = (index: number, wait: number) => (event: React.PointerEvent) => {
+  const hover = (event: React.PointerEvent, index: number, wait: number) => {
     if (event.pointerType !== "mouse") return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setActive(index), wait);
@@ -125,7 +125,7 @@ export function NavMega({ brand, items, children, linkAs: Link = "a", homeHref =
     <header
       ref={root}
       className={`nv-mega ${className}`}
-      onPointerLeave={hover(-1, 220)}
+      onPointerLeave={(event) => hover(event, -1, 220)}
       onKeyDown={(event) => event.key === "Escape" && close()}
       onBlur={(event) => event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && close()}
     >
@@ -137,11 +137,11 @@ export function NavMega({ brand, items, children, linkAs: Link = "a", homeHref =
             {items.map((entry, index) => (
               <li key={entry.label}>
                 {entry.columns ? (
-                  <button type="button" className="nv-mega-item" aria-expanded={active === index} aria-controls={`${id}-panel`} onPointerEnter={hover(index, active < 0 ? 90 : 0)} onClick={() => { window.clearTimeout(timer.current); setActive(active === index ? -1 : index); }}>
+                  <button type="button" className="nv-mega-item" aria-expanded={active === index} aria-controls={`${id}-panel`} onPointerEnter={(event) => hover(event, index, active < 0 ? 90 : 0)} onClick={() => { window.clearTimeout(timer.current); setActive(active === index ? -1 : index); }}>
                     {entry.label}<Chevron />
                   </button>
                 ) : (
-                  <Link className="nv-mega-item" href={entry.href ?? "/"} onPointerEnter={hover(-1, 90)} onClick={close}>{entry.label}</Link>
+                  <Link className="nv-mega-item" href={entry.href ?? "/"} onPointerEnter={(event: React.PointerEvent) => hover(event, -1, 90)} onClick={close}>{entry.label}</Link>
                 )}
               </li>
             ))}
@@ -152,7 +152,7 @@ export function NavMega({ brand, items, children, linkAs: Link = "a", homeHref =
           <button type="button" className="nv-mega-toggle" aria-label="Menu" aria-expanded={sheet} aria-controls={`${id}-sheet`} onClick={() => setSheet(!sheet)} />
         </div>
       </div>
-      <div className="nv-mega-panel" id={`${id}-panel`} data-open={item ? true : undefined} style={{ height }} onPointerEnter={hover(active, 0)}>
+      <div className="nv-mega-panel" id={`${id}-panel`} data-open={item ? true : undefined} style={{ height }} onPointerEnter={(event) => hover(event, active, 0)}>
         {item?.columns ? (
           <div ref={inner} key={active} className="nv-mega-inner">
             <div className="nv-mega-columns">

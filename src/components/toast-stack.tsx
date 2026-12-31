@@ -62,12 +62,8 @@ export function ToastStackProvider({ children, max = 4, position = "bottom" }: T
   }, []);
   const measure = React.useCallback((id: number, height: number) => setHeights((now) => (now[id] === height ? now : { ...now, [id]: height })), []);
 
-  let offset = 0;
-  const rows = entries.map((entry, index) => {
-    const row = { entry, index, offset };
-    offset += (heights[entry.id] ?? 64) + 8;
-    return row;
-  });
+  // Where each one starts, and last of all where the pile ends.
+  const offsets = entries.reduce((list, entry) => [...list, list[list.length - 1]! + (heights[entry.id] ?? 64) + 8], [0]);
   return (
     <StackContext.Provider value={push}>
       {children}
@@ -78,13 +74,13 @@ export function ToastStackProvider({ children, max = 4, position = "bottom" }: T
             className="nv-tstack"
             data-position={position}
             data-open={open || undefined}
-            style={{ "--open-height": `${open ? offset : 0}px` } as React.CSSProperties}
+            style={{ "--open-height": `${open ? offsets[entries.length]! : 0}px` } as React.CSSProperties}
             onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
             onPointerLeave={(event) => event.pointerType === "mouse" && setOpen(false)}
             onFocus={() => setOpen(true)}
             onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
           >
-            {rows.map((row) => <Item key={row.entry.id} {...row} open={open} dismiss={dismiss} measure={measure} onTap={() => setOpen((now) => !now)} />)}
+            {entries.map((entry, index) => <Item key={entry.id} entry={entry} index={index} offset={offsets[index]!} open={open} dismiss={dismiss} measure={measure} onTap={() => setOpen((now) => !now)} />)}
           </ol>
         </section>,
         document.body,
