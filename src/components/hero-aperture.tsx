@@ -18,7 +18,7 @@ const css = `
 .nv-aperture { position: relative; width: 100%; height: calc(var(--frame) * 2.4); background: var(--novara-color-bg); color: var(--novara-color-text); }
 .nv-aperture-frame { position: sticky; top: 0; container-type: size; display: grid; place-items: center; height: var(--frame); overflow: hidden; }
 /* Two rows of equal height keep the gap in the middle, behind the picture, when only one side wraps. */
-.nv-aperture-title { display: grid; grid-template-rows: 1fr 1fr; justify-items: center; gap: 38cqh; margin: 0; padding-inline: clamp(1.25rem, 5cqw, 4rem); font: var(--novara-weight-display, 300) clamp(2.5rem, min(11cqw, 15cqh), 8rem)/1 var(--novara-font-display); text-align: center; text-wrap: balance; }
+.nv-aperture-title { display: grid; grid-template-rows: 1fr 1fr; justify-items: center; gap: 38cqh; margin: 0; padding-inline: clamp(1.25rem, 5cqw, 4rem); font: var(--novara-weight-display, 300) clamp(2.5rem, min(11cqw, var(--fit)), 8rem)/1 var(--novara-font-display); text-align: center; text-wrap: balance; }
 .nv-aperture-title span:first-child { align-self: end; transform: translateY(calc(var(--p) * -60cqh)); }
 .nv-aperture-title span:last-child { transform: translateY(calc(var(--p) * 60cqh)); }
 .nv-aperture-picture { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--p)) * 35cqh) calc((1 - var(--p)) * 24cqw) round calc((1 - var(--p)) * 1.25rem)); }
@@ -64,8 +64,12 @@ export function HeroAperture({ before, after, image, children, height = "100svh"
     };
   }, []);
 
+  // The longer a side is, the more lines it may need above or below the picture: two, then three, then four.
+  const longest = Math.max(before.length, after.length);
+  const fit = longest > 20 ? "7cqh" : longest > 14 ? "10cqh" : "15cqh";
+
   return (
-    <section ref={track} className="nv-aperture" style={{ "--frame": height, "--p": 0 } as React.CSSProperties}>
+    <section ref={track} className="nv-aperture" style={{ "--frame": height, "--fit": fit, "--p": 0 } as React.CSSProperties}>
       <style href="nv-hero-aperture" precedence="novara">{css}</style>
       <div ref={frame} className="nv-aperture-frame">
         <Title className="nv-aperture-title"><span>{before}</span> <span>{after}</span></Title>
