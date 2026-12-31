@@ -13,7 +13,7 @@ export interface NavIslandProps {
 
 const css = `
 .nv-island { position: sticky; z-index: 60; top: 0.75rem; container-type: inline-size; width: 100%; font-family: var(--novara-font-body); }
-.nv-island-pill { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; box-sizing: border-box; width: min(100% - 1.5rem, 26rem); margin: 0 auto; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: color-mix(in oklab, var(--novara-color-surface) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--novara-color-text); box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6); transition: width 520ms var(--novara-ease); }
+.nv-island-pill { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; box-sizing: border-box; width: min(100% - 1.5rem, 26rem); margin: 0 auto; padding: 0.375rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: color-mix(in oklab, var(--novara-color-surface) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--novara-color-text); box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6); transition: width 520ms var(--novara-ease), margin-bottom 420ms var(--novara-ease); }
 .nv-island[data-open] .nv-island-pill { background: var(--novara-color-surface); }
 .nv-island-brand { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: 0 0.875rem; overflow: hidden; color: inherit; font: 400 1.25rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
 .nv-island-cta { display: grid; place-items: center; min-height: 2.5rem; padding: 0 1.125rem; border-radius: 1.25rem; background: var(--novara-color-text); color: var(--novara-color-bg); font-size: var(--novara-text-sm); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 180ms; }
@@ -31,6 +31,8 @@ const css = `
 .nv-island-links a:is(:hover, :focus-visible, [aria-current]) { color: var(--novara-color-text); }
 .nv-island-mark { display: none; }
 .nv-island :is(a, button):focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 1px; border-radius: 1.25rem; }
+/* The open menu lies over the page. Pushing the page down would spoil where its links land. */
+@container (max-width: 43.99rem) { .nv-island[data-open] .nv-island-pill { margin-bottom: calc(-1 * var(--drop, 0px)); } }
 @container (min-width: 44rem) {
   .nv-island-pill { grid-template-columns: minmax(0, auto) 1fr auto; width: fit-content; max-width: calc(100% - 1.5rem); }
   /* Over a hero it floats instead of taking up a row. */
@@ -50,6 +52,8 @@ export function NavIsland({ brand, links, cta, current, className = "" }: NavIsl
   const [open, setOpen] = React.useState(false);
   const [small, setSmall] = React.useState(false);
   const [mark, setMark] = React.useState<{ left: number; width: number } | null>(null);
+  const [drop, setDrop] = React.useState(0);
+  const list = React.useRef<HTMLUListElement>(null);
   const id = React.useId();
 
   React.useEffect(() => {
@@ -59,16 +63,20 @@ export function NavIsland({ brand, links, cta, current, className = "" }: NavIsl
     return () => window.removeEventListener("scroll", read);
   }, []);
 
+  const toggle = () => {
+    setDrop(list.current?.scrollHeight ?? 0);
+    setOpen(!open);
+  };
   const aim = (event: React.SyntheticEvent<HTMLElement>) => setMark({ left: event.currentTarget.offsetLeft, width: event.currentTarget.offsetWidth });
   return (
     <header className={`nv-island ${className}`} data-open={open || undefined} data-small={small || undefined} onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
       <style href="nv-nav-island" precedence="novara">{css}</style>
-      <div className="nv-island-pill">
+      <div className="nv-island-pill" style={{ "--drop": `${drop}px` } as React.CSSProperties}>
         <a className="nv-island-brand" href="/">{brand}</a>
         {cta ? <a className="nv-island-cta" href={cta.href}>{cta.label}</a> : <span />}
-        <button type="button" className="nv-island-toggle" aria-label="Menu" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} />
+        <button type="button" className="nv-island-toggle" aria-label="Menu" aria-expanded={open} aria-controls={id} onClick={toggle} />
         <nav className="nv-island-drop" id={id} aria-label="Main">
-          <ul className="nv-island-links" onPointerLeave={() => setMark(null)} onBlur={() => setMark(null)}>
+          <ul ref={list} className="nv-island-links" onPointerLeave={() => setMark(null)} onBlur={() => setMark(null)}>
             <span className="nv-island-mark" aria-hidden="true" style={{ width: mark?.width ?? 0, opacity: mark ? 1 : 0, transform: `translateX(${mark?.left ?? 0}px)` }} />
             {links.map((link) => (
               <li key={link.href + link.label}>
