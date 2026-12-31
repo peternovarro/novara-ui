@@ -16,6 +16,7 @@ export interface BookingProps {
   onBook?: (choice: { date: string; time: string }) => void | Promise<void>;
   /** Posts { date, time } as JSON to this address when onBook is not given. One of the two is needed. */
   action?: string;
+  /** Pass an empty string when a heading already stands beside it. */
   headline?: string;
   submitLabel?: string;
   locale?: string;
@@ -79,9 +80,9 @@ export function Booking({ times, days = 14, closed = [], isFree, onBook, action,
   };
 
   return (
-    <section className="nv-booking" aria-label={headline}>
+    <section className="nv-booking" aria-label={headline || submitLabel}>
       <style href="nv-booking" precedence="novara">{css}</style>
-      <h2 className="nv-booking-title">{headline}</h2>
+      {headline ? <h2 className="nv-booking-title">{headline}</h2> : null}
       <p className="nv-booking-month" aria-hidden="true">{chosen?.toLocaleDateString(locale, { month: "long", year: "numeric" }) ?? "\u00a0"}</p>
       <div className="nv-booking-days" role="group" aria-label="Day">
         {list.map((entry) => (

@@ -7,6 +7,7 @@ export interface OpeningHoursProps {
   week: readonly (readonly (readonly [opens: string, closes: string])[])[];
   /** Where the business is, so visitors elsewhere still see the right answer. */
   timeZone?: string;
+  /** Pass an empty string when a heading already stands beside it. */
   headline?: string;
   /** Holiday hours, or how to get in touch out of hours. */
   note?: string;
@@ -23,7 +24,7 @@ const css = `
 .nv-hours-day { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem; align-items: center; padding: 0.625rem 0.75rem; border-top: 1px solid var(--novara-color-border); font-variant-numeric: tabular-nums; }
 .nv-hours-day[data-today] { border-color: transparent; border-radius: var(--novara-radius-md); background: var(--novara-color-surface); font-weight: 700; }
 .nv-hours-day[data-today] + .nv-hours-day { border-color: transparent; }
-.nv-hours-times { text-align: right; }
+.nv-hours-times { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.125rem 1rem; text-align: right; white-space: nowrap; }
 .nv-hours-shut { color: var(--novara-color-textMuted); }
 .nv-hours-bar { position: relative; grid-column: 1 / -1; height: 0.375rem; margin-top: 0.5rem; border-radius: 1rem; background: var(--novara-color-border); }
 .nv-hours-bar i { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: var(--novara-color-accent); }
@@ -65,9 +66,9 @@ export function OpeningHours({ week, timeZone = "Europe/London", headline = "Ope
   }, [timeZone]);
   const state = now ? status(week, now) : null;
   return (
-    <section className="nv-hours" aria-label={headline}>
+    <section className="nv-hours" aria-label={headline || "Opening hours"}>
       <style href="nv-opening-hours" precedence="novara">{css}</style>
-      <h2 className="nv-hours-title">{headline}</h2>
+      {headline ? <h2 className="nv-hours-title">{headline}</h2> : null}
       <p className="nv-hours-now" data-open={state?.open || undefined}>{state?.text}</p>
       <ul className="nv-hours-list">
         {DAYS.map((day, index) => {
@@ -76,7 +77,7 @@ export function OpeningHours({ week, timeZone = "Europe/London", headline = "Ope
           return (
             <li key={day} className="nv-hours-day" data-today={today || undefined}>
               <span>{day}</span>
-              <span className={`nv-hours-times ${spans.length ? "" : "nv-hours-shut"}`}>{spans.length ? spans.map(([opens, closes]) => `${opens} to ${closes}`).join(", ") : "Closed"}</span>
+              <span className={`nv-hours-times ${spans.length ? "" : "nv-hours-shut"}`}>{spans.length ? spans.map(([opens, closes]) => <span key={opens}>{opens} to {closes}</span>) : "Closed"}</span>
               {today && spans.length ? (
                 <span className="nv-hours-bar" aria-hidden="true">
                   {spans.map(([opens, closes]) => <i key={opens} style={{ left: `${minutes(opens) / 14.4}%`, right: `${100 - minutes(closes) / 14.4}%` }} />)}

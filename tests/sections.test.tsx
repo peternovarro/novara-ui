@@ -5,6 +5,7 @@ import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Block } from "../app/blocks";
 import { FRAMES, SAMPLES } from "../lib/samples";
+import { OpeningHours } from "../src/components/opening-hours";
 import { Booking } from "../src/components/booking";
 import { Consent } from "../src/components/consent";
 import { ContactForm } from "../src/components/contact-form";
@@ -238,5 +239,12 @@ describe("FaqSearch", () => {
     await userEvent.type(screen.getByRole("searchbox"), "galley");
     expect(screen.getByRole("status")).toHaveTextContent("1 answer");
     expect(screen.queryByText("Bikes?")).toBeNull();
+  });
+
+  it("leaves out its own heading when the page already has one", () => {
+    render(<><Booking headline="" submitLabel="Book this table" times={["09:00"]} /><OpeningHours headline="" week={[[["12:00", "15:00"], ["18:00", "22:00"]], [], [], [], [], [], []]} /></>);
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(screen.getByRole("region", { name: "Book this table" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Opening hours" })).toHaveTextContent("12:00 to 15:00");
   });
 });

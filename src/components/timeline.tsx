@@ -22,9 +22,9 @@ const css = `
 .nv-timeline-item p { max-width: 54ch; margin: 0.25rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 @container (min-width: 40rem) {
   .nv-timeline-list::before, .nv-timeline-list::after { left: calc(9rem + 0.4375rem); }
-  .nv-timeline-item { grid-template-columns: 7.5rem 1fr; gap: 0 3.5rem; padding-left: 0; }
+  .nv-timeline-item { grid-template-columns: 7.5rem 1fr; grid-template-rows: auto 1fr; gap: 0 3.5rem; padding-left: 0; }
   .nv-timeline-item::before { left: 9rem; }
-  .nv-timeline-when { padding-top: 0.2rem; text-align: right; }
+  .nv-timeline-when { grid-row: 1 / span 2; padding-top: 0.2rem; text-align: right; }
   .nv-timeline-item p { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .nv-timeline-item::before { transition: none; } }`;
