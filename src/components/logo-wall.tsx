@@ -16,7 +16,7 @@ const css = `
 .nv-logos { container-type: inline-size; width: 100%; color: var(--novara-color-text); }
 .nv-logos-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 1px 0 0 1px; list-style: none; }
 .nv-logos-cell { position: relative; height: 5.5rem; margin: -1px 0 0 -1px; border: 1px solid var(--novara-color-border); perspective: 40rem; }
-.nv-logos-face { position: absolute; inset: 0; display: grid; place-items: center; padding: 0.75rem; font: 400 1.25rem/1.15 var(--novara-font-display); text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.nv-logos-face { position: absolute; inset: 0; display: grid; place-items: center; padding: 0.75rem; font: var(--novara-weight-title, 400) 1.25rem/1.15 var(--novara-font-display); text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .nv-logos-face img { max-width: 78%; max-height: 2.25rem; object-fit: contain; }
 .nv-logos-face[data-in] { animation: nv-logos-in 620ms 260ms var(--novara-ease) backwards; }
 .nv-logos-face[data-out] { animation: nv-logos-out 320ms ease-in forwards; }

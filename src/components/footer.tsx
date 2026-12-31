@@ -11,7 +11,7 @@ export interface FooterProps {
 const css = `
 .nv-footer { container-type: inline-size; width: 100%; border-top: 1px solid var(--novara-color-border); background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-footer-grid { display: grid; gap: 2rem; padding: 2.5rem var(--novara-gutter, 1.25rem); }
-.nv-footer-brand { margin: 0; font: 400 1.625rem/1.1 var(--novara-font-display); }
+.nv-footer-brand { margin: 0; font: var(--novara-weight-title, 400) 1.625rem/1.1 var(--novara-font-display); }
 .nv-footer-tagline { max-width: 30ch; margin: 0.625rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 .nv-footer-columns { display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; }
 .nv-footer-title { margin: 0 0 0.75rem; font-size: var(--novara-text-sm); font-weight: 700; }

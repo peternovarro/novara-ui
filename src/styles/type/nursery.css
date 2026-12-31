@@ -1,0 +1,16 @@
+/* Nursery: Bagel Fat One with Lexend.
+   Bagel Fat One by Kyungwon Kim, JAMO. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Bagel+Fat+One
+   Lexend by Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Lexend
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/bagel-fat-one/400.css";
+@import "@fontsource-variable/lexend";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Bagel Fat One", Impact, sans-serif;
+  --novara-font-body: "Lexend Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

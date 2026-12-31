@@ -21,7 +21,7 @@ const css = `
 .nv-cover-item button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--novara-radius-lg); background: none; cursor: pointer; will-change: transform; }
 .nv-cover-item img { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: inherit; object-fit: cover; box-shadow: 0 30px 40px -26px rgb(0 0 0 / 0.75); }
 .nv-cover-item button:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 4px; }
-.nv-cover-title { margin: 0; font: 400 1.375rem/1.3 var(--novara-font-display); text-align: center; }`;
+.nv-cover-title { margin: 0; font: var(--novara-weight-title, 400) 1.375rem/1.3 var(--novara-font-display); text-align: center; }`;
 
 /** Covers turn to face you as they reach the middle. It is an ordinary scrolling row underneath, so swiping feels native. */
 export function Coverflow({ items, label, start = Math.floor(items.length / 2), coverWidth = "11rem", className = "" }: CoverflowProps) {

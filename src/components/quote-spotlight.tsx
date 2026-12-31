@@ -12,7 +12,7 @@ const css = `
 .nv-quote-stack { display: grid; }
 .nv-quote-item { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity 260ms, visibility 260ms; }
 .nv-quote-item[data-on] { visibility: visible; opacity: 1; }
-.nv-quote-item blockquote { max-width: 26ch; margin: 0; font: 300 clamp(1.625rem, 5.2cqw, 3.25rem)/1.2 var(--novara-font-display); text-wrap: pretty; }
+.nv-quote-item blockquote { max-width: 26ch; margin: 0; font: var(--novara-weight-display, 300) clamp(1.625rem, 5.2cqw, 3.25rem)/1.2 var(--novara-font-display); text-wrap: pretty; }
 .nv-quote-item[data-on] blockquote span { animation: nv-quote-word 700ms calc(120ms + var(--n) * 38ms) backwards; }
 .nv-quote-by { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.5rem; font-weight: 700; line-height: 1.4; }
 .nv-quote-by img { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; }

@@ -27,6 +27,9 @@
   --novara-radius-full: 9999px;
   --novara-font-body: "Jura", system-ui, sans-serif;
   --novara-font-display: "Josefin Sans", system-ui, sans-serif;
+  /* How heavy headlines and small titles are. A font pair sets these to suit itself. */
+  --novara-weight-display: 300;
+  --novara-weight-title: 400;
   /* The space beside a page. Every section lines up on it. cqw is the width of the section itself. */
   --novara-gutter: max(clamp(1.25rem, 5cqw, 4rem), calc((100cqw - 76rem) / 2));
   --novara-ease: cubic-bezier(0.16, 1, 0.3, 1);

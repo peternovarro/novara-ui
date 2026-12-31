@@ -19,7 +19,7 @@ const css = `
 .nv-progress[data-full] .nv-progress-track i { background: var(--novara-color-success); }
 .nv-progress[data-unsure] .nv-progress-track i { width: 38%; transform: none; animation: nv-progress-run 1.5s ease-in-out infinite; }
 .nv-progress-ring { display: inline-grid; justify-items: center; gap: 0.5rem; width: auto; }
-.nv-progress-ring > div { position: relative; display: grid; place-items: center; width: 6rem; height: 6rem; font: 300 1.75rem/1 var(--novara-font-display); }
+.nv-progress-ring > div { position: relative; display: grid; place-items: center; width: 6rem; height: 6rem; font: var(--novara-weight-display, 300) 1.75rem/1 var(--novara-font-display); }
 .nv-progress-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke-width: 7; stroke: var(--novara-color-border); }
 .nv-progress-ring circle + circle { stroke: var(--novara-color-accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); transition: stroke-dashoffset 820ms var(--novara-ease), stroke 320ms; }
 .nv-progress-ring[data-full] circle + circle { stroke: var(--novara-color-success); }

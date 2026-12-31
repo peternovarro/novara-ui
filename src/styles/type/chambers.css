@@ -1,0 +1,16 @@
+/* Chambers: Libre Caslon Text with Public Sans.
+   Libre Caslon Text by Pablo Impallari. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Libre+Caslon+Text
+   Public Sans by USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Public+Sans
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/libre-caslon-text";
+@import "@fontsource-variable/public-sans";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Libre Caslon Text Variable", Georgia, serif;
+  --novara-font-body: "Public Sans Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 700;
+}

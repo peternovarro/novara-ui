@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-seaside",
+  "type": "registry:item",
+  "title": "Seaside fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Shrikhand with Karla. Fat, slanted and happy.",
+  "dependencies": [
+    "@fontsource/shrikhand",
+    "@fontsource-variable/karla"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/seaside.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Seaside: Shrikhand with Karla.\n   Shrikhand by Jonny Pinhorn. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Shrikhand\n   Karla by Jonny Pinhorn. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Karla\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/shrikhand/400.css\";\n@import \"@fontsource-variable/karla\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Shrikhand\", Impact, sans-serif;\n  --novara-font-body: \"Karla Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

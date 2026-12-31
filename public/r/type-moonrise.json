@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-moonrise",
+  "type": "registry:item",
+  "title": "Moonrise fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Basteleur with Uncut Sans. Swollen letters for strange evenings.",
+  "dependencies": [
+    "@fontsource/basteleur",
+    "@fontsource-variable/uncut-sans"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/moonrise.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Moonrise: Basteleur with Uncut Sans.\n   Basteleur by Keussel. SIL Open Font License 1.1.\n   https://gitlab.com/velvetyne/basteleur\n   Uncut Sans by Kasper Nordkvist. SIL Open Font License 1.1.\n   https://github.com/kaspernordkvist/uncut_sans\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/basteleur/400.css\";\n@import \"@fontsource-variable/uncut-sans\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Basteleur\", Impact, sans-serif;\n  --novara-font-body: \"Uncut Sans Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

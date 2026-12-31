@@ -1802,6 +1802,510 @@
           "target": "@ui/section.tsx"
         }
       ]
+    },
+    {
+      "name": "type-house",
+      "type": "registry:item",
+      "title": "House fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Josefin Sans with Jura. What this whole site is set in.",
+      "dependencies": [
+        "@fontsource-variable/josefin-sans",
+        "@fontsource-variable/jura"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/house.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-table",
+      "type": "registry:item",
+      "title": "Table fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Young Serif with Figtree. Warm and generous, and the prices stay easy to read.",
+      "dependencies": [
+        "@fontsource/young-serif",
+        "@fontsource-variable/figtree"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/table.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-maison",
+      "type": "registry:item",
+      "title": "Maison fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Bodoni Moda with Albert Sans. Hairlines and space. Give the headline plenty of both.",
+      "dependencies": [
+        "@fontsource-variable/bodoni-moda",
+        "@fontsource-variable/albert-sans"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/maison.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-salon",
+      "type": "registry:item",
+      "title": "Salon fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Cormorant with Hanken Grotesk. Delicate above, plain below.",
+      "dependencies": [
+        "@fontsource-variable/cormorant",
+        "@fontsource-variable/hanken-grotesk"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/salon.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-chambers",
+      "type": "registry:item",
+      "title": "Chambers fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Libre Caslon Text with Public Sans. Settled and trustworthy, with nothing to prove.",
+      "dependencies": [
+        "@fontsource-variable/libre-caslon-text",
+        "@fontsource-variable/public-sans"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/chambers.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-toolbox",
+      "type": "registry:item",
+      "title": "Toolbox fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Big Shoulders with Atkinson Hyperlegible Next. Reads from across the street, then up close on a phone.",
+      "dependencies": [
+        "@fontsource-variable/big-shoulders",
+        "@fontsource-variable/atkinson-hyperlegible-next"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/toolbox.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-terrace",
+      "type": "registry:item",
+      "title": "Terrace fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Anton with Familjen Grotesk. Match-day volume.",
+      "dependencies": [
+        "@fontsource/anton",
+        "@fontsource-variable/familjen-grotesk"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/terrace.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-mentor",
+      "type": "registry:item",
+      "title": "Mentor fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Bricolage Grotesque with Instrument Sans. Friendly, with enough character to be remembered.",
+      "dependencies": [
+        "@fontsource-variable/bricolage-grotesque",
+        "@fontsource-variable/instrument-sans"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/mentor.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-studio",
+      "type": "registry:item",
+      "title": "Studio fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Syne with Host Grotesk. Wide and awkward on purpose.",
+      "dependencies": [
+        "@fontsource-variable/syne",
+        "@fontsource-variable/host-grotesk"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/studio.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-gallery",
+      "type": "registry:item",
+      "title": "Gallery fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Instrument Serif with Schibsted Grotesk. Stands back and lets the pictures talk.",
+      "dependencies": [
+        "@fontsource/instrument-serif",
+        "@fontsource-variable/schibsted-grotesk"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/gallery.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-clinic",
+      "type": "registry:item",
+      "title": "Clinic fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Newsreader with Onest. Calm, clear and unhurried.",
+      "dependencies": [
+        "@fontsource-variable/newsreader",
+        "@fontsource-variable/onest"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/clinic.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-keys",
+      "type": "registry:item",
+      "title": "Keys fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Petrona with Urbanist. A little old money, a lot of light.",
+      "dependencies": [
+        "@fontsource-variable/petrona",
+        "@fontsource-variable/urbanist"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/keys.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-vows",
+      "type": "registry:item",
+      "title": "Vows fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Pinyon Script with EB Garamond. Copperplate for the names. A book face for the details.",
+      "dependencies": [
+        "@fontsource/pinyon-script",
+        "@fontsource-variable/eb-garamond"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/vows.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-barber",
+      "type": "registry:item",
+      "title": "Barber fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Rye with Besley. Wood type and a hot towel.",
+      "dependencies": [
+        "@fontsource/rye",
+        "@fontsource-variable/besley"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/barber.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-matinee",
+      "type": "registry:item",
+      "title": "Matinee fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Limelight with Outfit. The curtain goes up in 1928.",
+      "dependencies": [
+        "@fontsource/limelight",
+        "@fontsource-variable/outfit"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/matinee.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-seaside",
+      "type": "registry:item",
+      "title": "Seaside fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Shrikhand with Karla. Fat, slanted and happy.",
+      "dependencies": [
+        "@fontsource/shrikhand",
+        "@fontsource-variable/karla"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/seaside.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-nursery",
+      "type": "registry:item",
+      "title": "Nursery fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Bagel Fat One with Lexend. Soft edges everywhere.",
+      "dependencies": [
+        "@fontsource/bagel-fat-one",
+        "@fontsource-variable/lexend"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/nursery.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-launch",
+      "type": "registry:item",
+      "title": "Launch fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Unbounded with Geologica. Wide, round and sure of itself.",
+      "dependencies": [
+        "@fontsource-variable/unbounded",
+        "@fontsource-variable/geologica"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/launch.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-press",
+      "type": "registry:item",
+      "title": "Press fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "League Gothic with Literata. A front page, then a long read.",
+      "dependencies": [
+        "@fontsource-variable/league-gothic",
+        "@fontsource-variable/literata"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/press.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-arcade",
+      "type": "registry:item",
+      "title": "Arcade fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Pixelify Sans with DM Mono. Insert coin.",
+      "dependencies": [
+        "@fontsource-variable/pixelify-sans",
+        "@fontsource/dm-mono"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/arcade.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-terminal",
+      "type": "registry:item",
+      "title": "Terminal fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Martian Mono with JetBrains Mono. Every letter the same width, and still not dull.",
+      "dependencies": [
+        "@fontsource-variable/martian-mono",
+        "@fontsource-variable/jetbrains-mono"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/terminal.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-encore",
+      "type": "registry:item",
+      "title": "Encore fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Jacquard 24 with Victor Mono. Blackletter on the poster, small print underneath.",
+      "dependencies": [
+        "@fontsource/jacquard-24",
+        "@fontsource-variable/victor-mono"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/encore.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-milano",
+      "type": "registry:item",
+      "title": "Milano fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Ortica Linear with Apfel Grotezk. Two fonts from the same Italian collective.",
+      "dependencies": [
+        "@fontsource/ortica-linear",
+        "@fontsource/apfel-grotezk"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/milano.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+    },
+    {
+      "name": "type-moonrise",
+      "type": "registry:item",
+      "title": "Moonrise fonts",
+      "categories": [
+        "fonts"
+      ],
+      "description": "Basteleur with Uncut Sans. Swollen letters for strange evenings.",
+      "dependencies": [
+        "@fontsource/basteleur",
+        "@fontsource-variable/uncut-sans"
+      ],
+      "files": [
+        {
+          "path": "src/styles/type/moonrise.css",
+          "type": "registry:file",
+          "target": "~/novara-type.css"
+        }
+      ],
+      "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
     }
   ]
 }

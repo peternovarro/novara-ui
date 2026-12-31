@@ -1,0 +1,16 @@
+/* Seaside: Shrikhand with Karla.
+   Shrikhand by Jonny Pinhorn. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Shrikhand
+   Karla by Jonny Pinhorn. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Karla
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/shrikhand/400.css";
+@import "@fontsource-variable/karla";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Shrikhand", Impact, sans-serif;
+  --novara-font-body: "Karla Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

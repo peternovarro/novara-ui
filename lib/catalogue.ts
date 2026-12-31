@@ -49,7 +49,8 @@ export interface CatalogueItem {
   files: string[];
 }
 
-export const ITEMS: CatalogueItem[] = registry.items.map((item) => ({
+/** Font pairs are installed the same way but have pages of their own, in lib/fonts.ts. */
+export const ITEMS: CatalogueItem[] = registry.items.filter((item) => item.categories[0] !== "fonts").map((item) => ({
   name: item.name,
   title: item.title,
   description: item.description,

@@ -18,14 +18,14 @@ const css = `
 .nv-ticket { --paper: #efe7d3; --ink: #1f2330; display: flex; width: min(33rem, 100%); height: 11.5rem; color: var(--ink); font-family: var(--novara-font-body); filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.35)); user-select: none; -webkit-user-select: none; }
 .nv-ticket-main, .nv-ticket-stub { box-sizing: border-box; background: var(--paper); }
 .nv-ticket-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 1.125rem 1.25rem; clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 4%, 100% 8%, calc(100% - 3px) 12%, 100% 16%, calc(100% - 3px) 20%, 100% 24%, calc(100% - 3px) 28%, 100% 32%, calc(100% - 3px) 36%, 100% 40%, calc(100% - 3px) 44%, 100% 48%, calc(100% - 3px) 52%, 100% 56%, calc(100% - 3px) 60%, 100% 64%, calc(100% - 3px) 68%, 100% 72%, calc(100% - 3px) 76%, 100% 80%, calc(100% - 3px) 84%, 100% 88%, calc(100% - 3px) 92%, 100% 96%, 100% 100%, 0 100%); }
-.nv-ticket-main h3 { margin: 0; font: 400 clamp(1.375rem, 6vw, 2.125rem)/1.05 var(--novara-font-display); text-wrap: balance; }
+.nv-ticket-main h3 { margin: 0; font: var(--novara-weight-title, 400) clamp(1.375rem, 6vw, 2.125rem)/1.05 var(--novara-font-display); text-wrap: balance; }
 .nv-ticket dl { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
 .nv-ticket dt { font-size: var(--novara-text-xs); font-weight: 600; opacity: 0.72; }
 .nv-ticket dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .nv-ticket-stub { position: relative; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 7rem; padding: 1.125rem 0.75rem; border: 0; border-left: 2px dashed color-mix(in oklab, var(--ink) 45%, transparent); color: inherit; font: inherit; text-align: center; cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; transform-origin: 0 100%; transform: translate(calc(var(--off, 0) * 1px), calc(var(--off, 0) * 0.12px)) rotate(calc(var(--pull, 0) * 13deg)); transition: transform 520ms var(--novara-ease), opacity 420ms; }
 .nv-ticket-stub[data-held] { transition: none; cursor: grabbing; }
 .nv-ticket-stub[data-torn] { border-left-color: transparent; opacity: 0; cursor: default; }
-.nv-ticket-stub strong { font: 400 1.125rem/1.15 var(--novara-font-display); }
+.nv-ticket-stub strong { font: var(--novara-weight-title, 400) 1.125rem/1.15 var(--novara-font-display); }
 .nv-ticket-stub:focus-visible { outline: 3px solid var(--novara-color-accent); outline-offset: 3px; }
 .nv-ticket-bars { width: 100%; height: 3.25rem; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 13px); }
 .nv-ticket-stub small { font-size: var(--novara-text-xs); font-weight: 700; font-variant-numeric: tabular-nums; }

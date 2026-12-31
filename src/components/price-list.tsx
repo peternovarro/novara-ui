@@ -11,13 +11,13 @@ export interface PriceListProps {
 
 const css = `
 .nv-prices { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-prices-title { margin: 0 0 1.25rem; font: 300 clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); }
+.nv-prices-title { margin: 0 0 1.25rem; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); }
 .nv-prices-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
 .nv-prices-filters button { min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.25rem; background: none; color: inherit; font: 600 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; transition: background-color 180ms, color 180ms; }
 .nv-prices-filters button[aria-pressed="true"] { border-color: transparent; background: var(--novara-color-text); color: var(--novara-color-bg); }
 .nv-prices-filters button:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 2px; }
 .nv-prices-groups { display: grid; gap: 2.5rem clamp(2rem, 7cqw, 5rem); }
-.nv-prices-group h3 { margin: 0; font: 400 1.625rem/1.2 var(--novara-font-display); }
+.nv-prices-group h3 { margin: 0; font: var(--novara-weight-title, 400) 1.625rem/1.2 var(--novara-font-display); }
 .nv-prices-group > p { margin: 0.25rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); }
 .nv-prices-group ul { margin: 0.75rem 0 0; padding: 0; list-style: none; }
 .nv-prices-item { padding: 0.75rem 0; transition: opacity 320ms; }

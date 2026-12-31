@@ -1,0 +1,16 @@
+/* Matinee: Limelight with Outfit.
+   Limelight by Nicole Fally, Sorkin Type. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Limelight
+   Outfit by Smartsheet Inc, Rodrigo Fuenzalida. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Outfit
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/limelight/400.css";
+@import "@fontsource-variable/outfit";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Limelight", Impact, sans-serif;
+  --novara-font-body: "Outfit Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

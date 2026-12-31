@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-keys",
+  "type": "registry:item",
+  "title": "Keys fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Petrona with Urbanist. A little old money, a lot of light.",
+  "dependencies": [
+    "@fontsource-variable/petrona",
+    "@fontsource-variable/urbanist"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/keys.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Keys: Petrona with Urbanist.\n   Petrona by Ringo R. Seeber. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Petrona\n   Urbanist by Corey Hu. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Urbanist\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/petrona\";\n@import \"@fontsource-variable/urbanist\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Petrona Variable\", Georgia, serif;\n  --novara-font-body: \"Urbanist Variable\", system-ui, sans-serif;\n  --novara-weight-display: 600;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

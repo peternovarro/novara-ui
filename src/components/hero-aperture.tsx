@@ -17,7 +17,7 @@ export interface HeroApertureProps {
 const css = `
 .nv-aperture { position: relative; width: 100%; height: calc(var(--frame) * 2.4); background: var(--novara-color-bg); color: var(--novara-color-text); }
 .nv-aperture-frame { position: sticky; top: 0; container-type: size; display: grid; place-items: center; height: var(--frame); overflow: hidden; }
-.nv-aperture-title { display: flex; flex-direction: column; align-items: center; gap: 34cqh; margin: 0; font: 300 clamp(2.5rem, 11cqw, 8rem)/1 var(--novara-font-display); text-align: center; }
+.nv-aperture-title { display: flex; flex-direction: column; align-items: center; gap: 34cqh; margin: 0; font: var(--novara-weight-display, 300) clamp(2.5rem, 11cqw, 8rem)/1 var(--novara-font-display); text-align: center; }
 .nv-aperture-title span:first-child { transform: translateY(calc(var(--p) * -60cqh)); }
 .nv-aperture-title span:last-child { transform: translateY(calc(var(--p) * 60cqh)); }
 .nv-aperture-picture { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--p)) * 35cqh) calc((1 - var(--p)) * 24cqw) round calc((1 - var(--p)) * 1.25rem)); }

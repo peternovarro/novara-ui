@@ -1,0 +1,16 @@
+/* Moonrise: Basteleur with Uncut Sans.
+   Basteleur by Keussel. SIL Open Font License 1.1.
+   https://gitlab.com/velvetyne/basteleur
+   Uncut Sans by Kasper Nordkvist. SIL Open Font License 1.1.
+   https://github.com/kaspernordkvist/uncut_sans
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/basteleur/400.css";
+@import "@fontsource-variable/uncut-sans";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Basteleur", Impact, sans-serif;
+  --novara-font-body: "Uncut Sans Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

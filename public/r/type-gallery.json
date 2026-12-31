@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-gallery",
+  "type": "registry:item",
+  "title": "Gallery fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Instrument Serif with Schibsted Grotesk. Stands back and lets the pictures talk.",
+  "dependencies": [
+    "@fontsource/instrument-serif",
+    "@fontsource-variable/schibsted-grotesk"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/gallery.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Gallery: Instrument Serif with Schibsted Grotesk.\n   Instrument Serif by Rodrigo Fuenzalida, Jordan Egstad. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Instrument+Serif\n   Schibsted Grotesk by Bakken & Bæck, Henrik Kongsvoll. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Schibsted+Grotesk\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/instrument-serif/400.css\";\n@import \"@fontsource-variable/schibsted-grotesk\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Instrument Serif\", Georgia, serif;\n  --novara-font-body: \"Schibsted Grotesk Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

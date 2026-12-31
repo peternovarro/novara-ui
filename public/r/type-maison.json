@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-maison",
+  "type": "registry:item",
+  "title": "Maison fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Bodoni Moda with Albert Sans. Hairlines and space. Give the headline plenty of both.",
+  "dependencies": [
+    "@fontsource-variable/bodoni-moda",
+    "@fontsource-variable/albert-sans"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/maison.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Maison: Bodoni Moda with Albert Sans.\n   Bodoni Moda by Owen Earl. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Bodoni+Moda\n   Albert Sans by Andreas Rasmussen. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Albert+Sans\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/bodoni-moda/opsz.css\";\n@import \"@fontsource-variable/albert-sans\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Bodoni Moda Variable\", Georgia, serif;\n  --novara-font-body: \"Albert Sans Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 500;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

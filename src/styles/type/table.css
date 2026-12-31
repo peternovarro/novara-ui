@@ -1,0 +1,16 @@
+/* Table: Young Serif with Figtree.
+   Young Serif by Bastien Sozeau. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Young+Serif
+   Figtree by Erik Kennedy. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Figtree
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/young-serif/400.css";
+@import "@fontsource-variable/figtree";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Young Serif", Georgia, serif;
+  --novara-font-body: "Figtree Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

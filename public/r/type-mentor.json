@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-mentor",
+  "type": "registry:item",
+  "title": "Mentor fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Bricolage Grotesque with Instrument Sans. Friendly, with enough character to be remembered.",
+  "dependencies": [
+    "@fontsource-variable/bricolage-grotesque",
+    "@fontsource-variable/instrument-sans"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/mentor.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Mentor: Bricolage Grotesque with Instrument Sans.\n   Bricolage Grotesque by Mathieu Triay. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Bricolage+Grotesque\n   Instrument Sans by Rodrigo Fuenzalida, Jordan Egstad. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Instrument+Sans\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/bricolage-grotesque/opsz.css\";\n@import \"@fontsource-variable/instrument-sans\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Bricolage Grotesque Variable\", system-ui, sans-serif;\n  --novara-font-body: \"Instrument Sans Variable\", system-ui, sans-serif;\n  --novara-weight-display: 700;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

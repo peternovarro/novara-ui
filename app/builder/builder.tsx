@@ -3,6 +3,7 @@
 import * as React from "react";
 import { change, finish, place, type Placed, read, SHELF, shelfOf, START, STORE, words } from "../../lib/builder";
 import { blocksIn, pageCode, recipe } from "../../lib/code";
+import { HOUSE, pairOf, PAIRS } from "../../lib/pairs";
 import { installCommand } from "../../lib/site";
 import { Button } from "../../src/components/button";
 import { Input } from "../../src/components/input";
@@ -30,20 +31,25 @@ export function Builder() {
 
 function Workbench() {
   const [sections, setSections] = React.useState<Placed[]>([]);
+  const [fonts, setFonts] = React.useState(HOUSE);
   const [editing, setEditing] = React.useState<string | null>(null);
   const [phone, setPhone] = React.useState(false);
   const frame = React.useRef<HTMLIFrameElement>(null);
   const loaded = React.useRef(false);
-  const latest = React.useRef("[]");
+  const latest = React.useRef("null");
 
   React.useEffect(() => {
-    let saved: Placed[] | null = null;
+    let saved: ReturnType<typeof read> = null;
     try {
       saved = read(localStorage.getItem(STORE));
     } catch {
       // Storage can be blocked. The page then lasts only as long as this visit.
     }
-    setSections(saved?.length ? saved : START.map((name) => place(name)));
+    setSections(saved?.sections.length ? saved.sections : START.map((name) => place(name)));
+    // The font pages link here with a pair already chosen.
+    const asked = pairOf(new URLSearchParams(location.search).get("fonts") ?? undefined)?.id;
+    setFonts(asked ?? saved?.fonts ?? HOUSE);
+    if (asked) history.replaceState(null, "", location.pathname);
     // The frame asks for the page once it is listening.
     const ready = (event: MessageEvent) => {
       if (event.origin === location.origin && event.data === "ready") frame.current?.contentWindow?.postMessage(latest.current, location.origin);
@@ -54,14 +60,14 @@ function Workbench() {
   React.useEffect(() => {
     // The first pass is the empty page from before anything was loaded.
     if (!loaded.current) return void (loaded.current = true);
-    latest.current = JSON.stringify(sections);
+    latest.current = JSON.stringify({ fonts, sections });
     frame.current?.contentWindow?.postMessage(latest.current, location.origin);
     try {
       localStorage.setItem(STORE, latest.current);
     } catch {
       // As above.
     }
-  }, [sections]);
+  }, [fonts, sections]);
 
   // Sections sit side by side in the frame in the same order as the list.
   const order = React.useRef<Placed[]>([]);
@@ -106,10 +112,13 @@ function Workbench() {
   const brand = sections.map((entry) => entry.props.brand).find((value) => typeof value === "string") as string | undefined;
   const page = finish(sections);
   const names = blocksIn(page);
+  const pair = pairOf(fonts)!;
+  // The house pair is what the theme already names, so it is only spelled out when something else is chosen.
+  const chosen = fonts === HOUSE ? undefined : fonts;
   const output = [
-    { value: "install", label: "Install", code: names.length ? installCommand(...names) : "" },
-    { value: "page", label: "Page", code: pageCode(page) },
-    { value: "recipe", label: "Recipe", code: recipe(page) },
+    { value: "install", label: "Install", code: names.length ? installCommand(...names, ...(chosen ? [`type-${chosen}`] : [])) : "" },
+    { value: "page", label: "Page", code: pageCode(page, chosen) },
+    { value: "recipe", label: "Recipe", code: recipe(page, chosen) },
   ];
 
   return (
@@ -118,6 +127,7 @@ function Workbench() {
         <h1>Page builder</h1>
         <p className="quiet">It saves in this browser as you go. Nothing is sent anywhere.</p>
         {brand === undefined ? null : <Input id="brand" label="Name on the page" value={brand} onChange={(event) => { const value = event.target.value; setSections((list) => list.map((entry) => ("brand" in entry.props ? { ...entry, props: { ...entry.props, brand: value } } : entry))); }} />}
+        <Select id="fonts" label="Fonts" description={`${pair.display.name} with ${pair.body.name}`} value={fonts} onChange={(event) => setFonts(event.target.value)} options={PAIRS.map((entry) => ({ value: entry.id, label: `${entry.name}: ${entry.suits.toLowerCase()}` }))} />
         <ol className="parts">
           {sections.map((entry, index) => {
             const family = shelfOf(entry.block);

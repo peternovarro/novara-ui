@@ -11,7 +11,7 @@ export interface FeatureScrollProps {
 
 const css = `
 .nv-fscroll { container-type: inline-size; width: 100%; background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-fscroll-title { max-width: 18ch; margin: 0; padding: clamp(3.5rem, 9cqw, 7rem) var(--novara-gutter, 1.25rem) 0; font: 300 clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
+.nv-fscroll-title { max-width: 18ch; margin: 0; padding: clamp(3.5rem, 9cqw, 7rem) var(--novara-gutter, 1.25rem) 0; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
 .nv-fscroll-grid { display: grid; }
 .nv-fscroll-media { position: sticky; z-index: 1; top: 0; height: calc(var(--frame) * 0.52); padding: 1rem var(--novara-gutter, 1.25rem); box-sizing: border-box; background: linear-gradient(var(--novara-color-bg) 88%, transparent); }
 .nv-fscroll-frame { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--novara-radius-lg) + 4px); }
@@ -20,7 +20,7 @@ const css = `
 .nv-fscroll-steps { margin: 0; padding: 0 var(--novara-gutter, 1.25rem) calc(var(--frame) * 0.2); list-style: none; }
 .nv-fscroll-step { display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--frame) * 0.5); opacity: 0.32; transition: opacity 420ms; }
 .nv-fscroll-step[data-on] { opacity: 1; }
-.nv-fscroll-step h3 { margin: 0; font: 400 clamp(1.5rem, 3cqw, 2.25rem)/1.2 var(--novara-font-display); }
+.nv-fscroll-step h3 { margin: 0; font: var(--novara-weight-title, 400) clamp(1.5rem, 3cqw, 2.25rem)/1.2 var(--novara-font-display); }
 .nv-fscroll-step p { max-width: 44ch; margin: 0.5rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-lg); line-height: 1.6; }
 @container (min-width: 46rem) {
   .nv-fscroll-grid { grid-template-columns: 1fr 1.15fr; padding: 0 var(--novara-gutter, 1.25rem); gap: clamp(2rem, 6cqw, 5rem); }

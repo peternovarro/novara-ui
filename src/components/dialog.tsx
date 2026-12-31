@@ -25,7 +25,7 @@ const css = `
   background: var(--novara-color-surface); color: var(--novara-color-text); font-family: var(--novara-font-body);
   line-height: 1.6; box-shadow: 0 32px 80px -24px rgb(0 0 0 / 0.7); animation: nv-dialog-rise 420ms var(--novara-ease);
 }
-.nv-dialog-title { margin: 0 0 0.5rem; font: 400 1.5rem/1.2 var(--novara-font-display); text-wrap: balance; }
+.nv-dialog-title { margin: 0 0 0.5rem; font: var(--novara-weight-title, 400) 1.5rem/1.2 var(--novara-font-display); text-wrap: balance; }
 .nv-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.625rem; margin-top: 1.5rem; }
 @keyframes nv-dialog-fade { from { opacity: 0; } }
 @keyframes nv-dialog-rise { from { opacity: 0; transform: translateY(20px) scale(0.98); } }

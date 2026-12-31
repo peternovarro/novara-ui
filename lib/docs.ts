@@ -28,7 +28,7 @@ export const DOCS: Record<string, Doc> = {
 
 // Dark is the default. For light, on the page or any section:
 <html data-novara-theme="light">`,
-    notes: ["Every component reads these variables, so changing a value restyles the whole set.", "The theme names Josefin Sans and Jura but does not load them. Load them yourself, or point the two font variables at your own."],
+    notes: ["Every component reads these variables, so changing a value restyles the whole set.", "The theme names Josefin Sans and Jura but does not load them. Install type-house to load them, or pick another of the font pairs.", "Fonts of your own go in --novara-font-display and --novara-font-body. --novara-weight-display and --novara-weight-title say how heavy headlines and small titles are."],
   },
   section: {
     usage: `<Section headline="Places worth the crossing" intro="Six within an hour of the pier.">

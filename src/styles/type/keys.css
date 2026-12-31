@@ -1,0 +1,16 @@
+/* Keys: Petrona with Urbanist.
+   Petrona by Ringo R. Seeber. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Petrona
+   Urbanist by Corey Hu. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Urbanist
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/petrona";
+@import "@fontsource-variable/urbanist";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Petrona Variable", Georgia, serif;
+  --novara-font-body: "Urbanist Variable", system-ui, sans-serif;
+  --novara-weight-display: 600;
+  --novara-weight-title: 600;
+}

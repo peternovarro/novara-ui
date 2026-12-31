@@ -24,12 +24,12 @@ export interface BookingProps {
 
 const css = `
 .nv-booking { container-type: inline-size; box-sizing: border-box; width: 100%; max-width: 38rem; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-booking-title { margin: 0 0 1rem; font: 400 1.75rem/1.2 var(--novara-font-display); }
+.nv-booking-title { margin: 0 0 1rem; font: var(--novara-weight-title, 400) 1.75rem/1.2 var(--novara-font-display); }
 .nv-booking-month { margin: 0 0 0.5rem; font-size: var(--novara-text-sm); font-weight: 700; }
 .nv-booking-days { display: flex; gap: 0.375rem; min-height: 5rem; margin: 0; padding: 0.25rem; margin-inline: -0.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .nv-booking-days::-webkit-scrollbar { display: none; }
 .nv-booking-day { flex: none; display: grid; align-content: center; justify-items: center; gap: 0.125rem; width: 3.5rem; height: 4.5rem; scroll-snap-align: start; border: 1px solid var(--novara-color-border); border-radius: calc(var(--novara-radius-md) + 2px); background: var(--novara-color-surface); color: inherit; font: 600 var(--novara-text-xs)/1.2 var(--novara-font-body); cursor: pointer; transition: background-color 180ms, color 180ms, border-color 180ms; }
-.nv-booking-day b { font: 400 1.5rem/1.1 var(--novara-font-display); }
+.nv-booking-day b { font: var(--novara-weight-title, 400) 1.5rem/1.1 var(--novara-font-display); }
 .nv-booking :is(.nv-booking-day, .nv-booking-time):hover { border-color: var(--novara-color-text); }
 .nv-booking :is(.nv-booking-day, .nv-booking-time)[aria-pressed="true"] { border-color: transparent; background: var(--novara-color-accent); color: var(--novara-color-bg); }
 .nv-booking :is(.nv-booking-day, .nv-booking-time):disabled { opacity: 0.34; pointer-events: none; }

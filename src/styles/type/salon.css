@@ -1,0 +1,16 @@
+/* Salon: Cormorant with Hanken Grotesk.
+   Cormorant by Christian Thalmann. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Cormorant
+   Hanken Grotesk by Alfredo Marco Pradil, Hanken Design Co. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Hanken+Grotesk
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/cormorant";
+@import "@fontsource-variable/hanken-grotesk";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Cormorant Variable", Georgia, serif;
+  --novara-font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --novara-weight-display: 500;
+  --novara-weight-title: 600;
+}

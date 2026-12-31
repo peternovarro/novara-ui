@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-matinee",
+  "type": "registry:item",
+  "title": "Matinee fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Limelight with Outfit. The curtain goes up in 1928.",
+  "dependencies": [
+    "@fontsource/limelight",
+    "@fontsource-variable/outfit"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/matinee.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Matinee: Limelight with Outfit.\n   Limelight by Nicole Fally, Sorkin Type. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Limelight\n   Outfit by Smartsheet Inc, Rodrigo Fuenzalida. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Outfit\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/limelight/400.css\";\n@import \"@fontsource-variable/outfit\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Limelight\", Impact, sans-serif;\n  --novara-font-body: \"Outfit Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

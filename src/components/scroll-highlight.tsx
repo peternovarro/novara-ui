@@ -9,7 +9,7 @@ export interface ScrollHighlightProps {
 }
 
 const css = `
-.nv-slight { margin: 0; color: var(--novara-color-text); font: 300 clamp(1.625rem, 4.5vw, 3.25rem)/1.28 var(--novara-font-display); text-wrap: pretty; }
+.nv-slight { margin: 0; color: var(--novara-color-text); font: var(--novara-weight-display, 300) clamp(1.625rem, 4.5vw, 3.25rem)/1.28 var(--novara-font-display); text-wrap: pretty; }
 .nv-slight span { opacity: calc(0.2 + 0.8 * clamp(0, (var(--p, 1) * (var(--of) + 4) - var(--n)) / 4, 1)); }
 @media (prefers-reduced-motion: reduce) { .nv-slight span { opacity: 1; } }`;
 

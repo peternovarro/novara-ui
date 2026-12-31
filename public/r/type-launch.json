@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-launch",
+  "type": "registry:item",
+  "title": "Launch fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Unbounded with Geologica. Wide, round and sure of itself.",
+  "dependencies": [
+    "@fontsource-variable/unbounded",
+    "@fontsource-variable/geologica"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/launch.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Launch: Unbounded with Geologica.\n   Unbounded by NaN. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Unbounded\n   Geologica by Monokrom, Sindre Bremnes, Frode Helland. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Geologica\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/unbounded\";\n@import \"@fontsource-variable/geologica\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Unbounded Variable\", Impact, sans-serif;\n  --novara-font-body: \"Geologica Variable\", system-ui, sans-serif;\n  --novara-weight-display: 600;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

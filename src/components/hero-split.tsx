@@ -18,7 +18,7 @@ const css = `
 .nv-hsplit { container-type: inline-size; width: 100%; background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-hsplit-grid { display: grid; }
 .nv-hsplit-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2.5rem var(--novara-gutter, 1.25rem); }
-.nv-hsplit-title { margin: 0; font: 300 clamp(2.5rem, 7.2cqw, 5.25rem)/1.04 var(--novara-font-display); text-wrap: balance; }
+.nv-hsplit-title { margin: 0; font: var(--novara-weight-display, 300) clamp(2.5rem, 7.2cqw, 5.25rem)/1.04 var(--novara-font-display); text-wrap: balance; }
 .nv-hsplit-title span { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
 .nv-hsplit-title i { display: inline-block; font-style: normal; animation: nv-hsplit-rise 900ms calc(var(--n) * 55ms) var(--novara-ease) backwards; }
 .nv-hsplit-sub { max-width: 42ch; margin: 1.25rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-lg); line-height: 1.6; }

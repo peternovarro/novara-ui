@@ -6,11 +6,11 @@ import path from "node:path";
 import { FAMILIES, familyOf, inFamily, isSection, ITEMS } from "../../../lib/catalogue";
 import { jsx } from "../../../lib/code";
 import { DOCS } from "../../../lib/docs";
-import { highlight } from "../../../lib/highlight";
 import { exportsOf, propTables } from "../../../lib/props";
 import { sample } from "../../../lib/samples";
 import { GITHUB_URL, installCommand } from "../../../lib/site";
-import { CopyButton, Install } from "../../copy";
+import { Code } from "../../code";
+import { Install } from "../../copy";
 import { PreviewFrame } from "../../preview-frame";
 import { Breadcrumbs } from "../../../src/components/breadcrumbs";
 
@@ -26,15 +26,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = `${item.title} React component`;
   const url = `/components/${name}`;
   return { title, description: item.description, alternates: { canonical: url }, openGraph: { title, description: item.description, url } };
-}
-
-async function Code({ code, language = "tsx", label }: { code: string; language?: string; label: string }) {
-  return (
-    <div className="code">
-      <div className="code-bar"><span>{label}</span><CopyButton text={code} /></div>
-      <div tabIndex={0} role="region" aria-label={label} dangerouslySetInnerHTML={{ __html: await highlight(code, language) }} />
-    </div>
-  );
 }
 
 /** Two of everything is enough to show the shape. */

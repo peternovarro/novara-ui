@@ -15,4 +15,13 @@ Novara UI is a public source library. Components should stay copy-pasteable.
 
 The tests fail if an item has no demo, no docs, an unexplained prop or a missing dependency. Run `npm run registry` after changing `registry.json`.
 
+## Adding a font
+
+1. Add a line to `fonts/list.mjs` with its Fontsource id and a sentence about how it looks. Check the sentence against the letters, not from memory.
+2. Run `npm run fonts`. It needs the internet. It fetches the credit, the licence and the files, and writes everything else. It stops if the licence is not an open one, or if it cannot prove who made the font. If the proof is on the maker's own page, add that page to `MAKERS`.
+3. A font whose download says "personal use" does not belong here, however good it is.
+4. A pair needs a sample business in `lib/pair-samples.ts`. The second font of a pair must be comfortable in a paragraph.
+
+Do not edit `fonts.json`, `pairs.json`, `public/fonts` or `src/styles/type` by hand. No colour fonts for now: Safari does not support the format they use, so they fail on an iPhone.
+
 Open an issue before a large new block. Industry kits and client-specific sections stay out of this repo.

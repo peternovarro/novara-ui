@@ -9,7 +9,7 @@ export interface TimelineProps {
 
 const css = `
 .nv-timeline { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-timeline-title { max-width: 18ch; margin: 0 0 2rem; font: 300 clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); text-wrap: balance; }
+.nv-timeline-title { max-width: 18ch; margin: 0 0 2rem; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); text-wrap: balance; }
 .nv-timeline-list { position: relative; margin: 0; padding: 0; list-style: none; }
 .nv-timeline-list::before, .nv-timeline-list::after { content: ""; position: absolute; top: 0.7rem; bottom: 0.7rem; left: 0.4375rem; width: 2px; background: var(--novara-color-border); }
 .nv-timeline-list::after { background: var(--novara-color-accent); transform: scaleY(var(--p, 1)); transform-origin: top; }
@@ -18,7 +18,7 @@ const css = `
 .nv-timeline-item::before { content: ""; position: absolute; z-index: 1; top: 0.35rem; left: 0; box-sizing: border-box; width: 1rem; height: 1rem; border: 2px solid var(--novara-color-borderStrong); border-radius: 50%; background: var(--novara-color-bg); transition: background-color 420ms, border-color 420ms, transform 620ms var(--novara-ease); }
 .nv-timeline-item[data-on]::before { border-color: var(--novara-color-accent); background: var(--novara-color-accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--novara-color-accent) 22%, transparent); }
 .nv-timeline-when { color: var(--novara-color-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-.nv-timeline-item h3 { margin: 0; font: 400 1.5rem/1.25 var(--novara-font-display); }
+.nv-timeline-item h3 { margin: 0; font: var(--novara-weight-title, 400) 1.5rem/1.25 var(--novara-font-display); }
 .nv-timeline-item p { max-width: 54ch; margin: 0.25rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 @container (min-width: 40rem) {
   .nv-timeline-list::before, .nv-timeline-list::after { left: calc(9rem + 0.4375rem); }

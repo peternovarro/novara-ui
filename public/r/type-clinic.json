@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-clinic",
+  "type": "registry:item",
+  "title": "Clinic fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Newsreader with Onest. Calm, clear and unhurried.",
+  "dependencies": [
+    "@fontsource-variable/newsreader",
+    "@fontsource-variable/onest"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/clinic.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Clinic: Newsreader with Onest.\n   Newsreader by Production Type. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Newsreader\n   Onest by Dmitri Voloshin, Andrey Kudryavtsev. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Onest\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/newsreader/opsz.css\";\n@import \"@fontsource-variable/onest\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Newsreader Variable\", Georgia, serif;\n  --novara-font-body: \"Onest Variable\", system-ui, sans-serif;\n  --novara-weight-display: 500;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

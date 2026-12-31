@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-toolbox",
+  "type": "registry:item",
+  "title": "Toolbox fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Big Shoulders with Atkinson Hyperlegible Next. Reads from across the street, then up close on a phone.",
+  "dependencies": [
+    "@fontsource-variable/big-shoulders",
+    "@fontsource-variable/atkinson-hyperlegible-next"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/toolbox.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Toolbox: Big Shoulders with Atkinson Hyperlegible Next.\n   Big Shoulders by Patric King. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Big+Shoulders\n   Atkinson Hyperlegible Next by Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/big-shoulders/opsz.css\";\n@import \"@fontsource-variable/atkinson-hyperlegible-next\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Big Shoulders Variable\", Impact, sans-serif;\n  --novara-font-body: \"Atkinson Hyperlegible Next Variable\", system-ui, sans-serif;\n  --novara-weight-display: 800;\n  --novara-weight-title: 700;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

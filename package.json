@@ -10,7 +10,8 @@
     "start": "next start --port 3030",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "registry": "node scripts/build-registry.mjs"
+    "registry": "node scripts/build-registry.mjs",
+    "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

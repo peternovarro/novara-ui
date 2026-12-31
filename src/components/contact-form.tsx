@@ -25,7 +25,7 @@ export interface ContactFormProps {
 const css = `
 .nv-contact { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-contact-grid { display: grid; gap: 2rem; }
-.nv-contact-title { margin: 0; font: 300 clamp(2rem, 6cqw, 3.75rem)/1.06 var(--novara-font-display); text-wrap: balance; }
+.nv-contact-title { margin: 0; font: var(--novara-weight-display, 300) clamp(2rem, 6cqw, 3.75rem)/1.06 var(--novara-font-display); text-wrap: balance; }
 .nv-contact-intro { max-width: 40ch; margin: 0.875rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-lg); line-height: 1.6; }
 .nv-contact-details { display: grid; gap: 0.75rem; margin: 1.75rem 0 0; }
 .nv-contact-details dt { color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); }
@@ -37,7 +37,7 @@ const css = `
 .nv-contact-thanks { display: grid; align-content: center; justify-items: start; min-height: 16rem; outline: none; }
 .nv-contact-thanks svg { color: var(--novara-color-success); }
 .nv-contact-thanks path { stroke-dasharray: 60; animation: nv-contact-draw 700ms 120ms var(--novara-ease) backwards; }
-.nv-contact-thanks h3 { margin: 1rem 0 0.25rem; font: 400 1.75rem/1.2 var(--novara-font-display); }
+.nv-contact-thanks h3 { margin: 1rem 0 0.25rem; font: var(--novara-weight-title, 400) 1.75rem/1.2 var(--novara-font-display); }
 .nv-contact-thanks p { margin: 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 @keyframes nv-contact-draw { from { stroke-dashoffset: 60; } }
 @container (min-width: 50rem) { .nv-contact-grid { grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 8cqw, 7rem); } }

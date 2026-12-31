@@ -15,7 +15,7 @@ const css = `
 .nv-ctap-frame { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.25rem; box-sizing: border-box; min-height: clamp(24rem, 52cqw, 40rem); overflow: hidden; padding: clamp(2rem, 5cqw, 4.5rem) var(--novara-gutter, 1.25rem); font-family: var(--novara-font-body); }
 .nv-ctap img { position: absolute; z-index: -2; top: -12%; left: 0; width: 100%; height: 124%; object-fit: cover; transform: translate3d(0, calc(var(--y, 0) * 9%), 0); }
 .nv-ctap-frame::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to top, rgb(5 9 16 / 0.86), rgb(5 9 16 / 0.42) 45%, transparent 78%); }
-.nv-ctap h2 { max-width: 16ch; margin: 0; font: 300 clamp(2.25rem, 7.5cqw, 5.5rem)/1.04 var(--novara-font-display); text-wrap: balance; }
+.nv-ctap h2 { max-width: 16ch; margin: 0; font: var(--novara-weight-display, 300) clamp(2.25rem, 7.5cqw, 5.5rem)/1.04 var(--novara-font-display); text-wrap: balance; }
 .nv-ctap p { max-width: 46ch; margin: 0; font-size: var(--novara-text-lg); font-weight: 500; line-height: 1.6; }`;
 
 /** A last word over a photograph that drifts a little slower than the page. */

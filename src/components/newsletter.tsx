@@ -17,7 +17,7 @@ export interface NewsletterProps {
 const css = `
 .nv-news { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
 .nv-news-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: end; }
-.nv-news-title { max-width: 18ch; margin: 0; font: 300 clamp(1.875rem, 5cqw, 3.25rem)/1.1 var(--novara-font-display); text-wrap: balance; }
+.nv-news-title { max-width: 18ch; margin: 0; font: var(--novara-weight-display, 300) clamp(1.875rem, 5cqw, 3.25rem)/1.1 var(--novara-font-display); text-wrap: balance; }
 .nv-news-text { max-width: 44ch; margin: 0.75rem 0 0; color: var(--novara-color-textMuted); line-height: 1.6; }
 .nv-news-field { position: relative; display: flex; box-sizing: border-box; height: 3.5rem; overflow: hidden; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.75rem; background: var(--novara-color-surface); }
 .nv-news-field:focus-within { border-color: var(--novara-color-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--novara-color-accent) 35%, transparent); }
