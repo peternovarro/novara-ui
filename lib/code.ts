@@ -57,5 +57,5 @@ export function pageCode(sections: readonly Section[]) {
   return `${imports}\n\nexport default function Page() {\n  return (\n    <>\n${sections.map(place).join("\n")}\n    </>\n  );\n}\n`;
 }
 
-/** The page as data, for generators. */
-export const recipe = (sections: readonly Section[]) => `${JSON.stringify({ library: SITE_NAME, version: 1, sections }, null, 2)}\n`;
+/** The page as data, for generators. It is a draft because it may still hold our sample words and invented customers. */
+export const recipe = (sections: readonly Section[]) => `${JSON.stringify({ library: SITE_NAME, version: 1, draft: true, sections }, null, 2)}\n`;

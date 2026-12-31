@@ -28,7 +28,7 @@ describe("builder", () => {
 
   it("writes a recipe with nothing private to the builder in it", () => {
     const made = JSON.parse(recipe(finish(START.map((name) => place(name)))));
-    expect(made).toMatchObject({ library: "novara-ui", version: 1 });
+    expect(made).toMatchObject({ library: "novara-ui", version: 1, draft: true });
     expect(made.sections.map((entry: { block: string }) => entry.block)).toEqual(START);
     expect(Object.keys(made.sections[0]).every((key) => ["block", "props", "section"].includes(key))).toBe(true);
   });

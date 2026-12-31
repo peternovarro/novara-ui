@@ -76,8 +76,10 @@ Sections take plain data: words, links and pictures. Put the ones that need a he
 The [page builder](https://ui.novarastudios.co.uk/builder) writes this for you. It also gives you the page as a recipe, a JSON file any generator can read:
 
 ```json
-{ "library": "novara-ui", "version": 1, "sections": [{ "block": "carousel", "props": { "label": "Places" }, "section": { "headline": "Places worth the crossing" } }] }
+{ "library": "novara-ui", "version": 1, "draft": true, "sections": [{ "block": "carousel", "props": { "label": "Places" }, "section": { "headline": "Places worth the crossing" } }] }
 ```
+
+`draft` is there because the page may still hold our sample words and invented customers. Take it out when the words are yours.
 
 Contact, booking and newsletter forms need `onSend`, `onBook`, `onSubscribe` or an `action` address. Until they have one they tell the visitor that nothing was sent.
 
