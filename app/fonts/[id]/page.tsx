@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FONTS, face, lastResort, LICENCES, makers, nextName, pairsWith, sheets, weightsOf } from "../../../lib/fonts";
+import { FONTS, face, lastResort, LICENCES, makers, nextName, pairsWith, sheets, stop, weightsOf } from "../../../lib/fonts";
 import { KINDS } from "../../../lib/pairs";
 import { Breadcrumbs } from "../../../src/components/breadcrumbs";
 import { Code } from "../../code";
@@ -46,7 +46,7 @@ export default async function FontPage({ params }: Params) {
       <div className="font-facts">
         <section aria-labelledby="credit">
           <h2 id="credit">Who made it</h2>
-          <p>{font.name} was drawn by {makers(font)}{font.from ? <>, and published by {font.from}</> : null}.</p>
+          <p>{font.name} was drawn by {makers(font)}{font.from ? <>, and published by {font.from}</> : null}{stop(font.from ?? font.by)}</p>
           <ul>
             <li><a href={font.home}>{font.google ? "See it on Google Fonts" : "Visit its home"}</a></li>
             {font.source !== font.home ? <li><a href={font.source}>Source files</a></li> : null}

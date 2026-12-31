@@ -34,6 +34,8 @@ export const LICENCES: Record<string, { name: string; short: string }> = {
   Unlicense: { name: "Unlicense, public domain", short: "The maker gave up all rights. A credit is still kind." },
 };
 export const makers = (font: Pick<Font, "by">) => font.by.replace(/, ([^,]+)$/, " and $1");
+/** The full stop after a name, unless the name already ends in one, as Co. does. */
+export const stop = (name: string) => (name.endsWith(".") ? "" : ".");
 export const lastResort = (kind: Font["kind"]) => ({ serif: "serif", sans: "sans-serif", loud: "sans-serif", script: "cursive", mono: "monospace", gothic: "serif", pixel: "monospace" })[kind];
 export const face = (font: Pick<Font, "id" | "kind">) => `"nf-${font.id}", ${lastResort(font.kind)}`;
 export const pairsWith = (id: string) => PAIRS.filter((pair) => pair.display.id === id || pair.body.id === id);

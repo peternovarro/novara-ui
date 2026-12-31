@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FONTS, makers } from "../../../lib/fonts";
+import { FONTS, makers, stop } from "../../../lib/fonts";
 import { PAIR_SAMPLES } from "../../../lib/pair-samples";
 import { pairOf, PAIRS, wear } from "../../../lib/pairs";
 import { installCommand } from "../../../lib/site";
@@ -39,7 +39,7 @@ export default function PairsPage() {
               <div className="pair-about">
                 <h2>{pair.name}</h2>
                 <p>{pair.suits}. {pair.about}</p>
-                <p className="quiet"><Link href={`/fonts/${pair.display.id}`}>{pair.display.name}</Link> by {credit(pair.display.id)}, with <Link href={`/fonts/${pair.body.id}`}>{pair.body.name}</Link> by {credit(pair.body.id)}.</p>
+                <p className="quiet"><Link href={`/fonts/${pair.display.id}`}>{pair.display.name}</Link> by {credit(pair.display.id)}, with <Link href={`/fonts/${pair.body.id}`}>{pair.body.name}</Link> by {credit(pair.body.id)}{stop(credit(pair.body.id))}</p>
                 <div className="pair-take">
                   <Install command={installCommand(`type-${pair.id}`)} />
                   <Link href={`/builder?fonts=${pair.id}`}>Try it on a page</Link>

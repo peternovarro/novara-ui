@@ -149,7 +149,7 @@ registry.items = registry.items.filter((item) => item.categories[0] !== "fonts")
 for (const pair of PAIRS) {
   const [display, body] = [find(pair.display), find(pair.body)];
   for (const weight of pair.weights) if (!display.weights?.includes(weight)) problems.push(`${pair.id}: ${display.name} has no ${weight}`);
-  const credit = (font) => `   ${font.name} by ${font.by}. ${LICENCES[font.licence]}.\n   ${font.home}\n`;
+  const credit = (font) => `   ${font.name} by ${font.by.replace(/\.$/, "")}. ${LICENCES[font.licence]}.\n   ${font.home}\n`;
   const css = `/* ${pair.name}: ${display.name} with ${body.name}.\n${credit(display)}${credit(body)}   The files come from the Fontsource packages, so visitors never contact Google. */\n${[...new Set([...sheets(display, pair.weights), ...sheets(body, [400, 500, 600, 700])])].map((sheet) => `@import "${sheet}";`).join("\n")}
 
 /* Twice, so it wins over novara.css in whichever order you import them. */
