@@ -17,13 +17,23 @@ export interface HeroApertureProps {
 const css = `
 .nv-aperture { position: relative; width: 100%; height: calc(var(--frame) * 2.4); background: var(--novara-color-bg); color: var(--novara-color-text); }
 .nv-aperture-frame { position: sticky; top: 0; container-type: size; display: grid; place-items: center; height: var(--frame); overflow: hidden; }
-.nv-aperture-title { display: flex; flex-direction: column; align-items: center; gap: 34cqh; margin: 0; font: var(--novara-weight-display, 300) clamp(2.5rem, 11cqw, 8rem)/1 var(--novara-font-display); text-align: center; }
-.nv-aperture-title span:first-child { transform: translateY(calc(var(--p) * -60cqh)); }
+/* Two rows of equal height keep the gap in the middle, behind the picture, when only one side wraps. */
+.nv-aperture-title { display: grid; grid-template-rows: 1fr 1fr; justify-items: center; gap: 38cqh; margin: 0; padding-inline: clamp(1.25rem, 5cqw, 4rem); font: var(--novara-weight-display, 300) clamp(2.5rem, min(11cqw, 15cqh), 8rem)/1 var(--novara-font-display); text-align: center; text-wrap: balance; }
+.nv-aperture-title span:first-child { align-self: end; transform: translateY(calc(var(--p) * -60cqh)); }
 .nv-aperture-title span:last-child { transform: translateY(calc(var(--p) * 60cqh)); }
 .nv-aperture-picture { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--p)) * 35cqh) calc((1 - var(--p)) * 24cqw) round calc((1 - var(--p)) * 1.25rem)); }
 .nv-aperture-picture img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--p) * 0.25)); }
 .nv-aperture-inside { position: absolute; inset: auto 0 0; padding: 5rem var(--novara-gutter, 1.25rem) 2rem; background: linear-gradient(transparent, rgb(6 9 14 / 0.8)); color: #fff; font: 500 var(--novara-text-lg)/1.6 var(--novara-font-body); opacity: calc((var(--p) - 0.8) * 5); }
-@media (prefers-reduced-motion: reduce) { .nv-aperture { height: var(--frame); } }`;
+/* Nothing opens, so the title, the whole picture and the words over it are simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .nv-aperture { height: auto; }
+  .nv-aperture-frame { position: relative; container-type: inline-size; height: auto; }
+  .nv-aperture-title { display: block; padding: 7rem var(--novara-gutter, 1.25rem) 3rem; }
+  .nv-aperture-title span:first-child, .nv-aperture-title span:last-child { transform: none; }
+  .nv-aperture-picture { position: relative; width: 100%; height: calc(var(--frame) * 0.7); clip-path: none; }
+  .nv-aperture-picture img { transform: none; }
+  .nv-aperture-inside { opacity: 1; }
+}`;
 
 /** A window between two lines of type. Scrolling opens it until the picture fills the frame. */
 export function HeroAperture({ before, after, image, children, height = "100svh", as: Title = "h1" }: HeroApertureProps) {

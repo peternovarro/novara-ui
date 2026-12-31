@@ -438,7 +438,7 @@ toast({ message: "Invoice deleted", action: { label: "Undo", onClick: restore } 
   /* Heroes */
   "hero-split": { notes: ["Set note to something practical, such as opening hours. It does more than a second slogan."] },
   "hero-reel": { notes: ["Pointing at it or tabbing into it stops the pictures moving on.", "With reduced motion the pictures change only when asked."] },
-  "hero-aperture": { notes: ["It follows the nearest thing that scrolls, which is usually the page.", "With reduced motion the picture is simply shown at full size."] },
+  "hero-aperture": { notes: ["It follows the nearest thing that scrolls, which is usually the page.", "With reduced motion the title comes first and the whole picture sits below it."] },
 
   /* Features */
   bento: { notes: ["Give a tile art instead of an image to run something live inside it, including any other component here.", "Spans add up to six on a wide screen. On a phone every tile takes the full width."] },
