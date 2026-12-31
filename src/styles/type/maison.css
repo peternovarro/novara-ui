@@ -1,0 +1,16 @@
+/* Maison: Bodoni Moda with Albert Sans.
+   Bodoni Moda by Owen Earl. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Bodoni+Moda
+   Albert Sans by Andreas Rasmussen. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Albert+Sans
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource-variable/albert-sans";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Bodoni Moda Variable", Georgia, serif;
+  --novara-font-body: "Albert Sans Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 500;
+}

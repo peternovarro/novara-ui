@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-studio",
+  "type": "registry:item",
+  "title": "Studio fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Syne with Host Grotesk. Wide and awkward on purpose.",
+  "dependencies": [
+    "@fontsource-variable/syne",
+    "@fontsource-variable/host-grotesk"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/studio.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Studio: Syne with Host Grotesk.\n   Syne by Bonjour Monde, Lucas Descroix, George Triantafyllakos. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Syne\n   Host Grotesk by Element Type, Doğukan Karapınar, İbrahim Kaçtıoğlu. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Host+Grotesk\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/syne\";\n@import \"@fontsource-variable/host-grotesk\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Syne Variable\", system-ui, sans-serif;\n  --novara-font-body: \"Host Grotesk Variable\", system-ui, sans-serif;\n  --novara-weight-display: 800;\n  --novara-weight-title: 700;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

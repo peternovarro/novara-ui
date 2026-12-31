@@ -1,0 +1,16 @@
+/* Toolbox: Big Shoulders with Atkinson Hyperlegible Next.
+   Big Shoulders by Patric King. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Big+Shoulders
+   Atkinson Hyperlegible Next by Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/big-shoulders/opsz.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Big Shoulders Variable", Impact, sans-serif;
+  --novara-font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --novara-weight-display: 800;
+  --novara-weight-title: 700;
+}

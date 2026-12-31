@@ -1,0 +1,16 @@
+/* Gallery: Instrument Serif with Schibsted Grotesk.
+   Instrument Serif by Rodrigo Fuenzalida, Jordan Egstad. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Instrument+Serif
+   Schibsted Grotesk by Bakken & Bæck, Henrik Kongsvoll. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Schibsted+Grotesk
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/schibsted-grotesk";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Instrument Serif", Georgia, serif;
+  --novara-font-body: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

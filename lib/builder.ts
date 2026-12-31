@@ -1,4 +1,5 @@
 import { FAMILIES, inFamily } from "./catalogue";
+import { HOUSE, pairOf } from "./pairs";
 import { FRAMES, sample, SAMPLES, type Section } from "./samples";
 
 /** A section with a key of its own, so two of the same kind can live on one page. */
@@ -58,12 +59,24 @@ export function change<T>(value: T, [key, ...rest]: (string | number)[], next: s
   return { ...value, [key]: change((value as Record<string, unknown>)[key], rest, next) };
 }
 
-/** Saved pages can be old or tampered with, so anything unfamiliar is dropped. */
-export function read(text: string | null): Placed[] | null {
+/** What the builder saves and sends to its preview. */
+export interface Draft {
+  /** A font pair. */
+  fonts: string;
+  sections: Placed[];
+}
+
+/** Saved pages can be old or tampered with, so anything unfamiliar is dropped. Before there were fonts, a page was only its list of sections. */
+export function read(text: string | null): Draft | null {
   try {
-    const list = JSON.parse(text ?? "null") as Placed[];
+    const saved = JSON.parse(text ?? "null") as Draft | Placed[] | null;
+    const list = Array.isArray(saved) ? saved : saved?.sections;
     if (!Array.isArray(list)) return null;
-    return list.filter((entry) => entry && typeof entry.id === "string" && Object.hasOwn(SAMPLES, entry.block) && entry.props && typeof entry.props === "object" && (entry.section === undefined || (entry.section && typeof entry.section === "object")));
+    const fonts = Array.isArray(saved) ? undefined : saved?.fonts;
+    return {
+      fonts: pairOf(fonts)?.id ?? HOUSE,
+      sections: list.filter((entry) => entry && typeof entry.id === "string" && Object.hasOwn(SAMPLES, entry.block) && entry.props && typeof entry.props === "object" && (entry.section === undefined || (entry.section && typeof entry.section === "object"))),
+    };
   } catch {
     return null;
   }

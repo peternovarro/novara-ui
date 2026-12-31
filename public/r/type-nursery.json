@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-nursery",
+  "type": "registry:item",
+  "title": "Nursery fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Bagel Fat One with Lexend. Soft edges everywhere.",
+  "dependencies": [
+    "@fontsource/bagel-fat-one",
+    "@fontsource-variable/lexend"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/nursery.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Nursery: Bagel Fat One with Lexend.\n   Bagel Fat One by Kyungwon Kim, JAMO. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Bagel+Fat+One\n   Lexend by Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Lexend\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/bagel-fat-one/400.css\";\n@import \"@fontsource-variable/lexend\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Bagel Fat One\", Impact, sans-serif;\n  --novara-font-body: \"Lexend Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

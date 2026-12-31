@@ -14,7 +14,7 @@ const css = `
 .nv-stats dl { display: grid; margin: 0; }
 .nv-stats-item { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.25rem 0; border-top: 1px solid var(--novara-color-borderStrong); }
 .nv-stats dt { max-width: 24ch; margin-top: 0.375rem; color: var(--novara-color-textMuted); line-height: 1.45; }
-.nv-stats dd { display: flex; align-items: baseline; margin: 0; font: 300 clamp(3rem, 7.4cqw, 5rem)/1 var(--novara-font-display); }
+.nv-stats dd { display: flex; align-items: baseline; margin: 0; font: var(--novara-weight-display, 300) clamp(3rem, 7.4cqw, 5rem)/1 var(--novara-font-display); }
 .nv-stats-source { margin: 1rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); }
 @container (min-width: 40rem) { .nv-stats dl { grid-template-columns: repeat(var(--count), 1fr); gap: 0 clamp(1.5rem, 4cqw, 3.5rem); } }`;
 

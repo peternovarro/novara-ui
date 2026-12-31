@@ -20,7 +20,7 @@ const css = `
 .nv-panels-button { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; color: inherit; cursor: pointer; }
 .nv-panels-button:focus-visible { outline: 3px solid var(--novara-color-accent); outline-offset: -3px; }
 .nv-panels-text { position: absolute; z-index: 2; inset: auto auto 0.875rem 1rem; width: min(24rem, 80cqw); pointer-events: none; }
-.nv-panels-title { margin: 0; font: 400 1.375rem/1.2 var(--novara-font-display); white-space: nowrap; }
+.nv-panels-title { margin: 0; font: var(--novara-weight-title, 400) 1.375rem/1.2 var(--novara-font-display); white-space: nowrap; }
 .nv-panels-more { margin: 0.25rem 0 0; font-size: var(--novara-text-sm); line-height: 1.5; opacity: 0; transform: translateY(8px); transition: opacity 180ms, transform 420ms var(--novara-ease); position: absolute; top: 100%; }
 .nv-panels-more a { color: inherit; pointer-events: auto; }
 .nv-panels-item[data-on] .nv-panels-more { position: static; opacity: 1; transform: none; transition-delay: 160ms; }

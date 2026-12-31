@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-chambers",
+  "type": "registry:item",
+  "title": "Chambers fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Libre Caslon Text with Public Sans. Settled and trustworthy, with nothing to prove.",
+  "dependencies": [
+    "@fontsource-variable/libre-caslon-text",
+    "@fontsource-variable/public-sans"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/chambers.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Chambers: Libre Caslon Text with Public Sans.\n   Libre Caslon Text by Pablo Impallari. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Libre+Caslon+Text\n   Public Sans by USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Public+Sans\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/libre-caslon-text\";\n@import \"@fontsource-variable/public-sans\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Libre Caslon Text Variable\", Georgia, serif;\n  --novara-font-body: \"Public Sans Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 700;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

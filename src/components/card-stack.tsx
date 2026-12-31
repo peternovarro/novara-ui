@@ -17,7 +17,7 @@ const css = `
 .nv-stack-card[data-deep] { opacity: 0; }
 .nv-stack-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .nv-stack-card div { position: absolute; inset: auto 0 0; padding: 3rem 1.125rem 1.125rem; background: linear-gradient(transparent, rgb(5 8 13 / 0.85)); }
-.nv-stack-card strong { display: block; font: 400 1.5rem/1.2 var(--novara-font-display); }
+.nv-stack-card strong { display: block; font: var(--novara-weight-title, 400) 1.5rem/1.2 var(--novara-font-display); }
 .nv-stack-card p { margin: 0.25rem 0 0; font-size: var(--novara-text-sm); line-height: 1.5; }
 .nv-stack-foot { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.125rem; font-size: var(--novara-text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
 .nv-stack-foot button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--novara-color-borderStrong); border-radius: 50%; background: none; color: inherit; cursor: pointer; }

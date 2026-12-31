@@ -51,11 +51,12 @@ function place({ block, props, section }: Section) {
 }
 
 /** A whole page for the Next.js app folder, or any React project with the @ alias. */
-export function pageCode(sections: readonly Section[]) {
+export function pageCode(sections: readonly Section[], fonts?: string) {
   const names = blocksIn(sections);
   const imports = names.map((name) => `import { ${pascal(name)} } from "@/components/ui/${name}";`).join("\n");
-  return `${imports}\n\nexport default function Page() {\n  return (\n    <>\n${sections.map(place).join("\n")}\n    </>\n  );\n}\n`;
+  const note = fonts ? '// In your layout, beside novara.css: import "./novara-type.css";\n' : "";
+  return `${note}${imports}\n\nexport default function Page() {\n  return (\n    <>\n${sections.map(place).join("\n")}\n    </>\n  );\n}\n`;
 }
 
 /** The page as data, for generators. It is a draft because it may still hold our sample words and invented customers. */
-export const recipe = (sections: readonly Section[]) => `${JSON.stringify({ library: SITE_NAME, version: 1, draft: true, sections }, null, 2)}\n`;
+export const recipe = (sections: readonly Section[], fonts?: string) => `${JSON.stringify({ library: SITE_NAME, version: 1, draft: true, fonts, sections }, null, 2)}\n`;

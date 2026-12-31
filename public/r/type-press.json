@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-press",
+  "type": "registry:item",
+  "title": "Press fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "League Gothic with Literata. A front page, then a long read.",
+  "dependencies": [
+    "@fontsource-variable/league-gothic",
+    "@fontsource-variable/literata"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/press.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Press: League Gothic with Literata.\n   League Gothic by Tyler Finck, Caroline Hadilaksono, Micah Rich. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/League+Gothic\n   Literata by TypeTogether. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Literata\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/league-gothic/wdth.css\";\n@import \"@fontsource-variable/literata/opsz.css\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"League Gothic Variable\", Impact, sans-serif;\n  --novara-font-body: \"Literata Variable\", Georgia, serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

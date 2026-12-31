@@ -1,0 +1,16 @@
+/* Vows: Pinyon Script with EB Garamond.
+   Pinyon Script by Nicole Fally. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Pinyon+Script
+   EB Garamond by Georg Duffner, Octavio Pardo. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/EB+Garamond
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/pinyon-script/400.css";
+@import "@fontsource-variable/eb-garamond";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Pinyon Script", cursive;
+  --novara-font-body: "EB Garamond Variable", Georgia, serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

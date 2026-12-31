@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 import { FAMILIES, familyOf, GROUPS, inFamily, ITEMS } from "../lib/catalogue";
+import { KINDS } from "../lib/pairs";
 import { PHOTOS } from "../lib/samples";
 import { GITHUB_URL } from "../lib/site";
 import { CommandMenu } from "../src/components/command-menu";
@@ -30,6 +31,14 @@ const MENU: MegaItem[] = [
   { label: "Sections", columns: split(links("sections"), 5), feature: { ...PHOTOS.harbour, alt: "", title: "Build a whole page from these", href: "/builder" } },
   { label: "Components", columns: split(links("components"), 4), feature: { ...PHOTOS.lighthouse, alt: "", title: "New: a ticket you can tear", href: "/components/tear-ticket" } },
   { label: "Effects", columns: split(links("effects"), 3), feature: { ...PHOTOS.storm, alt: "", title: "New: rain on glass", href: "/components/rain-glass" } },
+  {
+    label: "Fonts",
+    columns: [
+      { links: KINDS.slice(0, 4).map((kind) => ({ label: kind.label, href: `/fonts#${kind.value}`, note: kind.about })) },
+      { links: [...KINDS.slice(4).map((kind) => ({ label: kind.label, href: `/fonts#${kind.value}`, note: kind.about })), { label: "Try your own", href: "/fonts/try", note: "See a font from DaFont on a page before you use it." }] },
+    ],
+    feature: { ...PHOTOS.dusk, alt: "", title: "Pairs for every kind of business", href: "/fonts/pairs" },
+  },
   { label: "Page builder", href: "/builder" },
 ];
 
@@ -47,6 +56,9 @@ export function Chrome({ children }: { children: React.ReactNode }) {
         keywords: item.description,
         onSelect: () => router.push(`/components/${item.name}`),
       })),
+      ...KINDS.map((kind) => ({ id: `fonts-${kind.value}`, label: `${kind.label} fonts`, group: "Fonts", keywords: kind.about, onSelect: () => router.push(`/fonts#${kind.value}`) })),
+      { id: "font-pairs", label: "Font pairs", group: "Fonts", keywords: "typography google fonts", onSelect: () => router.push("/fonts/pairs") },
+      { id: "font-try", label: "Try your own font file", group: "Fonts", keywords: "dafont upload licence", onSelect: () => router.push("/fonts/try") },
       { id: "builder", label: "Page builder", group: "Site", onSelect: () => router.push("/builder") },
       { id: "theme-toggle", label: "Switch light or dark", group: "Site", onSelect: toggleTheme },
       { id: "github", label: "Open on GitHub", group: "Site", onSelect: () => window.open(GITHUB_URL, "_blank", "noopener") },
@@ -82,6 +94,8 @@ export function Chrome({ children }: { children: React.ReactNode }) {
             <p>Project</p>
             <ul>
               <li><Link href="/builder">Page builder</Link></li>
+              <li><Link href="/fonts">Fonts</Link></li>
+              <li><Link href="/fonts/pairs">Font pairs</Link></li>
               <li><Link href="/components/theme">Theme</Link></li>
               <li><a href={GITHUB_URL}>GitHub</a></li>
               <li><a href={`${GITHUB_URL}/issues`}>Report a problem</a></li>

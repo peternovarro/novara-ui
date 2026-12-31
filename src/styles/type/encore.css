@@ -1,0 +1,16 @@
+/* Encore: Jacquard 24 with Victor Mono.
+   Jacquard 24 by Sarah Cadigan-Fried. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Jacquard+24
+   Victor Mono by Rune Bjørnerås. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Victor+Mono
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/jacquard-24/400.css";
+@import "@fontsource-variable/victor-mono";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Jacquard 24", serif;
+  --novara-font-body: "Victor Mono Variable", ui-monospace, monospace;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

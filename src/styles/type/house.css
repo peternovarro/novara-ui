@@ -1,0 +1,16 @@
+/* House: Josefin Sans with Jura.
+   Josefin Sans by Santiago Orozco. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Josefin+Sans
+   Jura by Daniel Johnson, Cyreal. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Jura
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/josefin-sans";
+@import "@fontsource-variable/jura";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Josefin Sans Variable", system-ui, sans-serif;
+  --novara-font-body: "Jura Variable", system-ui, sans-serif;
+  --novara-weight-display: 300;
+  --novara-weight-title: 400;
+}

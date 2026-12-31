@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-milano",
+  "type": "registry:item",
+  "title": "Milano fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Ortica Linear with Apfel Grotezk. Two fonts from the same Italian collective.",
+  "dependencies": [
+    "@fontsource/ortica-linear",
+    "@fontsource/apfel-grotezk"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/milano.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Milano: Ortica Linear with Apfel Grotezk.\n   Ortica Linear by Benedetta Bovani. SIL Open Font License 1.1.\n   https://github.com/collletttivo/ortica\n   Apfel Grotezk by Luigi Gorlero. SIL Open Font License 1.1.\n   https://www.collletttivo.it/typefaces/apfel-grotezk\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/ortica-linear/300.css\";\n@import \"@fontsource/ortica-linear/700.css\";\n@import \"@fontsource/apfel-grotezk/400.css\";\n@import \"@fontsource/apfel-grotezk/500.css\";\n@import \"@fontsource/apfel-grotezk/700.css\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Ortica Linear\", Georgia, serif;\n  --novara-font-body: \"Apfel Grotezk\", system-ui, sans-serif;\n  --novara-weight-display: 300;\n  --novara-weight-title: 700;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

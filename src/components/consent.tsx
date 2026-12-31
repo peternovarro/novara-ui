@@ -22,7 +22,7 @@ export interface ConsentProps {
 const css = `
 .nv-consent { box-sizing: border-box; width: min(27rem, 100%); padding: 1.25rem; border: 1px solid var(--novara-color-borderStrong); border-radius: calc(var(--novara-radius-lg) + 4px); background: var(--novara-color-surface); color: var(--novara-color-text); font-family: var(--novara-font-body); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65); animation: nv-consent-in 620ms var(--novara-ease); }
 .nv-consent[data-pinned] { position: fixed; z-index: 105; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: min(27rem, calc(100vw - 2rem)); }
-.nv-consent h2 { margin: 0 0 0.375rem; font: 400 1.375rem/1.2 var(--novara-font-display); }
+.nv-consent h2 { margin: 0 0 0.375rem; font: var(--novara-weight-title, 400) 1.375rem/1.2 var(--novara-font-display); }
 .nv-consent p { margin: 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); line-height: 1.55; }
 .nv-consent p a { color: var(--novara-color-text); }
 .nv-consent-list { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 420ms var(--novara-ease), visibility 420ms; }

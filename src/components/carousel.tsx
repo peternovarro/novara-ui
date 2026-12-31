@@ -26,7 +26,7 @@ const css = `
 .nv-carousel-photo { overflow: hidden; border-radius: var(--novara-radius-lg); aspect-ratio: 4 / 5; }
 .nv-carousel-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--novara-ease); }
 .nv-carousel-card:hover img { transform: scale(1.05); }
-.nv-carousel-card strong { display: block; margin-top: 0.75rem; font: 400 1.25rem/1.25 var(--novara-font-display); }
+.nv-carousel-card strong { display: block; margin-top: 0.75rem; font: var(--novara-weight-title, 400) 1.25rem/1.25 var(--novara-font-display); }
 .nv-carousel-card p { margin: 0.125rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); line-height: 1.5; }
 .nv-carousel-foot { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0 var(--edge, 0); }
 .nv-carousel-rail { position: relative; flex: 1; height: 2px; margin-right: 0.75rem; overflow: hidden; background: var(--novara-color-border); }

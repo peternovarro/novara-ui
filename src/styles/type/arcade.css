@@ -1,0 +1,17 @@
+/* Arcade: Pixelify Sans with DM Mono.
+   Pixelify Sans by Stefie Justprince. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Pixelify+Sans
+   DM Mono by Colophon Foundry. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/DM+Mono
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/pixelify-sans";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Pixelify Sans Variable", ui-monospace, monospace;
+  --novara-font-body: "DM Mono", ui-monospace, monospace;
+  --novara-weight-display: 600;
+  --novara-weight-title: 600;
+}

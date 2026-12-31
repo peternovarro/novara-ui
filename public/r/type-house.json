@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-house",
+  "type": "registry:item",
+  "title": "House fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Josefin Sans with Jura. What this whole site is set in.",
+  "dependencies": [
+    "@fontsource-variable/josefin-sans",
+    "@fontsource-variable/jura"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/house.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* House: Josefin Sans with Jura.\n   Josefin Sans by Santiago Orozco. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Josefin+Sans\n   Jura by Daniel Johnson, Cyreal. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Jura\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/josefin-sans\";\n@import \"@fontsource-variable/jura\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Josefin Sans Variable\", system-ui, sans-serif;\n  --novara-font-body: \"Jura Variable\", system-ui, sans-serif;\n  --novara-weight-display: 300;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

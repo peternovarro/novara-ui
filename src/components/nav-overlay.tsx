@@ -13,7 +13,7 @@ export interface NavOverlayProps {
 
 const css = `
 .nv-overlay-bar { display: flex; gap: 1rem; justify-content: space-between; align-items: center; box-sizing: border-box; width: 100%; padding: 1rem var(--novara-gutter, 1.25rem); color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-overlay-brand { color: inherit; font: 400 1.5rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
+.nv-overlay-brand { color: inherit; font: var(--novara-weight-title, 400) 1.5rem/1.05 var(--novara-font-display); text-decoration: none; text-wrap: balance; }
 .nv-overlay-button { display: flex; flex: none; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid currentColor; border-radius: 1.5rem; background: none; color: inherit; font: 700 var(--novara-text-sm)/1 var(--novara-font-body); cursor: pointer; }
 .nv-overlay-button i { position: relative; width: 1rem; height: 0.5rem; }
 .nv-overlay-button i::before, .nv-overlay-button i::after { content: ""; position: absolute; left: 0; width: 100%; height: 1.75px; background: currentColor; transition: transform 320ms var(--novara-ease), width 320ms var(--novara-ease); }
@@ -27,7 +27,7 @@ const css = `
 .nv-overlay-links { display: grid; align-content: center; flex: 1; margin: 0; padding: 2rem var(--novara-gutter, 1.25rem); list-style: none; }
 .nv-overlay-links li { overflow: hidden; border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
 .nv-overlay-links li:last-child { border-bottom: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
-.nv-overlay-links a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: 0.16em 0 0.08em; color: inherit; font: 300 clamp(2.5rem, 10vmin, 5.5rem)/1.12 var(--novara-font-display); text-decoration: none; transition: padding 420ms var(--novara-ease), opacity 220ms; animation: nv-overlay-rise 820ms calc(180ms + var(--n) * 60ms) var(--novara-ease) backwards; }
+.nv-overlay-links a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: 0.16em 0 0.08em; color: inherit; font: var(--novara-weight-display, 300) clamp(2.5rem, 10vmin, 5.5rem)/1.12 var(--novara-font-display); text-decoration: none; transition: padding 420ms var(--novara-ease), opacity 220ms; animation: nv-overlay-rise 820ms calc(180ms + var(--n) * 60ms) var(--novara-ease) backwards; }
 .nv-overlay-links:hover a:not(:hover) { opacity: 0.42; }
 .nv-overlay-links a:hover { padding-left: 0.35em; }
 .nv-overlay-links small { font: 600 var(--novara-text-sm)/1.4 var(--novara-font-body); }

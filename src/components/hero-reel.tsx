@@ -21,7 +21,7 @@ const css = `
 .nv-reel-frame:is([data-on], [data-leaving]) img { animation: nv-reel-drift calc(var(--time) + 1400ms) linear both; }
 .nv-reel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(6 9 14 / 0.25), transparent 30%, rgb(6 9 14 / 0.82)); }
 .nv-reel-text { padding: 6rem var(--novara-gutter, 1.25rem) 1.75rem; }
-.nv-reel-title { max-width: 15ch; margin: 0; font: 300 clamp(2.75rem, 8cqw, 6rem)/1 var(--novara-font-display); text-wrap: balance; }
+.nv-reel-title { max-width: 15ch; margin: 0; font: var(--novara-weight-display, 300) clamp(2.75rem, 8cqw, 6rem)/1 var(--novara-font-display); text-wrap: balance; }
 .nv-reel-sub { max-width: 46ch; margin: 1rem 0 1.5rem; font-size: var(--novara-text-lg); line-height: 1.55; }
 .nv-reel .nv-button[data-variant] { background: #fff; color: #10151d; }
 .nv-reel .nv-button[data-variant]:hover { background: #dbe5ee; }

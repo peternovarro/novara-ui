@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-encore",
+  "type": "registry:item",
+  "title": "Encore fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Jacquard 24 with Victor Mono. Blackletter on the poster, small print underneath.",
+  "dependencies": [
+    "@fontsource/jacquard-24",
+    "@fontsource-variable/victor-mono"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/encore.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Encore: Jacquard 24 with Victor Mono.\n   Jacquard 24 by Sarah Cadigan-Fried. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Jacquard+24\n   Victor Mono by Rune Bjørnerås. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Victor+Mono\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/jacquard-24/400.css\";\n@import \"@fontsource-variable/victor-mono\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Jacquard 24\", serif;\n  --novara-font-body: \"Victor Mono Variable\", ui-monospace, monospace;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

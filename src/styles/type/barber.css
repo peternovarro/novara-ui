@@ -1,0 +1,16 @@
+/* Barber: Rye with Besley.
+   Rye by Nicole Fally. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Rye
+   Besley by Owen Earl. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Besley
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/rye/400.css";
+@import "@fontsource-variable/besley";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Rye", Impact, sans-serif;
+  --novara-font-body: "Besley Variable", Georgia, serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

@@ -1,0 +1,16 @@
+/* Clinic: Newsreader with Onest.
+   Newsreader by Production Type. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Newsreader
+   Onest by Dmitri Voloshin, Andrey Kudryavtsev. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Onest
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/onest";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Newsreader Variable", Georgia, serif;
+  --novara-font-body: "Onest Variable", system-ui, sans-serif;
+  --novara-weight-display: 500;
+  --novara-weight-title: 600;
+}

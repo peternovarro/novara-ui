@@ -9,14 +9,14 @@ export interface TeamGridProps {
 
 const css = `
 .nv-team { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-team-title { margin: 0 0 1.75rem; font: 300 clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); }
+.nv-team-title { margin: 0 0 1.75rem; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.5rem)/1.08 var(--novara-font-display); }
 .nv-team-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .nv-team-person { position: relative; overflow: hidden; aspect-ratio: 5 / 4; border-radius: calc(var(--novara-radius-lg) + 4px); background: color-mix(in oklab, var(--novara-color-accent) calc(26% + var(--n) * 11%), var(--novara-color-bg)); }
 .nv-team-person > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--novara-ease); }
-.nv-team-initials { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 12%; color: color-mix(in oklab, var(--novara-color-text) 82%, transparent); font: 300 clamp(4rem, 24cqw, 7rem)/1 var(--novara-font-display); transition: transform 620ms var(--novara-ease), opacity 320ms; }
+.nv-team-initials { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 12%; color: color-mix(in oklab, var(--novara-color-text) 82%, transparent); font: var(--novara-weight-display, 300) clamp(4rem, 24cqw, 7rem)/1 var(--novara-font-display); transition: transform 620ms var(--novara-ease), opacity 320ms; }
 .nv-team-info { position: absolute; inset: auto 0 0; display: block; width: 100%; box-sizing: border-box; padding: 0.875rem 1.125rem 1rem; border: 0; background: var(--novara-color-surface); color: inherit; font: inherit; text-align: left; }
 button.nv-team-info { padding-right: 3rem; cursor: pointer; }
-.nv-team-info strong { display: block; font: 400 1.25rem/1.25 var(--novara-font-display); }
+.nv-team-info strong { display: block; font: var(--novara-weight-title, 400) 1.25rem/1.25 var(--novara-font-display); }
 .nv-team-info > span { color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); }
 .nv-team-plus { position: absolute; top: 1.375rem; right: 1.125rem; width: 0.875rem; height: 0.875rem; background: linear-gradient(currentColor, currentColor) center / 100% 1.75px no-repeat, linear-gradient(currentColor, currentColor) center / 1.75px 100% no-repeat; transition: transform 420ms var(--novara-ease); }
 [aria-expanded="true"] .nv-team-plus { transform: rotate(45deg); }

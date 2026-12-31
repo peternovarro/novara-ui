@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-terminal",
+  "type": "registry:item",
+  "title": "Terminal fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Martian Mono with JetBrains Mono. Every letter the same width, and still not dull.",
+  "dependencies": [
+    "@fontsource-variable/martian-mono",
+    "@fontsource-variable/jetbrains-mono"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/terminal.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Terminal: Martian Mono with JetBrains Mono.\n   Martian Mono by Roman Shamin, Evil Martians. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Martian+Mono\n   JetBrains Mono by JetBrains, Philipp Nurullin, Konstantin Bulenkov. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/JetBrains+Mono\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/martian-mono\";\n@import \"@fontsource-variable/jetbrains-mono\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Martian Mono Variable\", ui-monospace, monospace;\n  --novara-font-body: \"JetBrains Mono Variable\", ui-monospace, monospace;\n  --novara-weight-display: 600;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

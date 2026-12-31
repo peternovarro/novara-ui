@@ -2,7 +2,7 @@
 
 92 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
-[See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code.
+[See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
 ## Install
 
@@ -87,7 +87,24 @@ Contact, booking and newsletter forms need `onSend`, `onBook`, `onSubscribe` or 
 
 Every component reads `--novara-*` CSS variables. Swap the values in `novara.css` to restyle the set. Dark is the default. Put `data-novara-theme="light"` on `<html>` or any section for light.
 
-The theme names two fonts, Josefin Sans and Jura, and does not load them. Load those, or change `--novara-font-display` and `--novara-font-body` to your own.
+## Fonts
+
+The theme names two fonts, Josefin Sans and Jura, and does not load them. A font pair does. There are 24, each made for a kind of business, and one command restyles every component:
+
+```bash
+npx shadcn@latest add peternovarro/novara-ui/type-table
+```
+
+```ts
+import "./novara.css";
+import "./novara-type.css";
+```
+
+`type-table` is Young Serif with Figtree, for restaurants. `type-house` is the pair the theme names. [See them all](https://ui.novarastudios.co.uk/fonts/pairs), or choose one in the page builder, which adds `"fonts": "table"` to the recipe.
+
+A pair sets `--novara-font-display`, `--novara-font-body`, `--novara-weight-display` and `--novara-weight-title`. Set the same four to use fonts of your own. The files come from [Fontsource](https://fontsource.org) packages and are served by your site, so visitors never contact Google.
+
+[The font list](https://ui.novarastudios.co.uk/fonts) has 117 from Google Fonts and 31 from independent makers. Every one names who drew it, links to its home and carries its licence, and all of them may be used for paid work. Got something from DaFont? [Drop the ZIP in](https://ui.novarastudios.co.uk/fonts/try) to see it on a page and read what its licence says. The file stays in your browser.
 
 ## Catalogue
 
@@ -120,4 +137,4 @@ npm run build
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The demo pictures in `public/demo` were drawn in code for this project and are covered too. The Novara name and logo are not.
+MIT. See [LICENSE](LICENSE). The demo pictures in `public/demo` were drawn in code for this project and are covered too. The fonts in `public/fonts` are not ours: each belongs to the people named in `fonts.json`, under the licence in `public/fonts/licences`. The Novara name and logo are not.

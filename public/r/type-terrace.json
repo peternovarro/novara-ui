@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-terrace",
+  "type": "registry:item",
+  "title": "Terrace fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Anton with Familjen Grotesk. Match-day volume.",
+  "dependencies": [
+    "@fontsource/anton",
+    "@fontsource-variable/familjen-grotesk"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/terrace.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Terrace: Anton with Familjen Grotesk.\n   Anton by Vernon Adams. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Anton\n   Familjen Grotesk by Familjen STHLM AB. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Familjen+Grotesk\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/anton/400.css\";\n@import \"@fontsource-variable/familjen-grotesk\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Anton\", Impact, sans-serif;\n  --novara-font-body: \"Familjen Grotesk Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

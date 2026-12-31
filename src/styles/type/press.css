@@ -1,0 +1,16 @@
+/* Press: League Gothic with Literata.
+   League Gothic by Tyler Finck, Caroline Hadilaksono, Micah Rich. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/League+Gothic
+   Literata by TypeTogether. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Literata
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/league-gothic/wdth.css";
+@import "@fontsource-variable/literata/opsz.css";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "League Gothic Variable", Impact, sans-serif;
+  --novara-font-body: "Literata Variable", Georgia, serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

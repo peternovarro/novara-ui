@@ -28,10 +28,10 @@ const css = `
 .nv-pricing-grid { display: grid; gap: 1rem; margin-top: 1.25rem; }
 .nv-pricing-plan { display: flex; flex-direction: column; box-sizing: border-box; padding: 1.5rem; border: 1px solid var(--novara-color-border); border-radius: var(--novara-radius-lg); background: var(--novara-color-surface); }
 .nv-pricing-plan[data-featured] { border-color: transparent; background: var(--novara-color-text); color: var(--novara-color-bg); }
-.nv-pricing-name { margin: 0; font: 400 1.5rem/1.2 var(--novara-font-display); }
+.nv-pricing-name { margin: 0; font: var(--novara-weight-title, 400) 1.5rem/1.2 var(--novara-font-display); }
 .nv-pricing-text { margin: 0.375rem 0 0; font-size: var(--novara-text-sm); line-height: 1.55; opacity: 0.78; }
 .nv-pricing-price { display: flex; align-items: baseline; gap: 0.5rem; margin: 1.25rem 0; font-size: var(--novara-text-sm); }
-.nv-pricing-amount { font: 300 2.75rem/1 var(--novara-font-display); }
+.nv-pricing-amount { font: var(--novara-weight-display, 300) 2.75rem/1 var(--novara-font-display); }
 .nv-pricing-features { display: grid; gap: 0.625rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: var(--novara-text-sm); line-height: 1.45; }
 .nv-pricing-features li { display: flex; gap: 0.625rem; }
 .nv-pricing-features svg { flex: none; margin-top: 0.2em; }

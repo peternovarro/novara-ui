@@ -19,7 +19,7 @@ const css = `
 .nv-otp label { display: block; margin-bottom: 0.5rem; font-size: var(--novara-text-sm); font-weight: 600; }
 .nv-otp-row { position: relative; display: flex; gap: 0.5rem; }
 .nv-otp-row input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: transparent; caret-color: transparent; font-size: 1rem; letter-spacing: 2em; opacity: 0.01; cursor: text; }
-.nv-otp-box { display: grid; place-items: center; box-sizing: border-box; width: 3rem; height: 3.5rem; border: 1px solid var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); background: var(--novara-color-surface); font: 400 1.625rem/1 var(--novara-font-display); transition: border-color 180ms, box-shadow 180ms; }
+.nv-otp-box { display: grid; place-items: center; box-sizing: border-box; width: 3rem; height: 3.5rem; border: 1px solid var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); background: var(--novara-color-surface); font: var(--novara-weight-title, 400) 1.625rem/1 var(--novara-font-display); transition: border-color 180ms, box-shadow 180ms; }
 .nv-otp-box span { animation: nv-otp-in 320ms var(--novara-ease); }
 .nv-otp-row input:focus ~ .nv-otp-box[data-next] { border-color: var(--novara-color-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--novara-color-accent) 35%, transparent); }
 .nv-otp-row input:focus ~ .nv-otp-box[data-next]:empty::after { content: ""; width: 1.5px; height: 1.5rem; background: currentColor; animation: nv-otp-caret 1.05s steps(1) infinite; }

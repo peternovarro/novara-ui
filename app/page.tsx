@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { COUNT, FAMILIES, GROUPS, inFamily, ITEMS } from "../lib/catalogue";
+import { FONTS, face } from "../lib/fonts";
+import { PAIRS } from "../lib/pairs";
 import { installCommand } from "../lib/site";
 import { ContourField } from "../src/components/contour-field";
 import { LinkButton } from "../src/components/button";
@@ -17,6 +19,9 @@ const PICKS = [
   "marker", "range-slider",
 ];
 const WIDE = ["split-flap", "image-accordion", "coverflow", "quote-spotlight", "marker"];
+
+/** A few names that look good shouting over each other. */
+const WALL = ["fraunces", "anton", "caveat", "unbounded", "bodoni-moda", "chomsky", "bagel-fat-one", "instrument-serif", "pixelify-sans", "shrikhand", "syne", "limelight", "ortica-linear", "rye"];
 
 export default function HomePage() {
   return (
@@ -48,6 +53,16 @@ export default function HomePage() {
       <section className="picks" aria-labelledby="picks">
         <h2 id="picks">Try a few</h2>
         <Gallery items={PICKS.map((name) => ITEMS.find((item) => item.name === name)!)} wide={WIDE} />
+      </section>
+
+      <section className="type-wall" aria-labelledby="type-wall">
+        <link rel="stylesheet" href="/fonts/faces.css" precedence="default" />
+        <h2 id="type-wall">{FONTS.length} fonts to go with them</h2>
+        <ul>{WALL.map((id) => FONTS.find((font) => font.id === id)!).map((font) => <li key={font.id}><Link href={`/fonts/${font.id}`} style={{ fontFamily: face(font), fontWeight: font.main }}>{font.name}</Link></li>)}</ul>
+        <div className="row start">
+          <LinkButton href="/fonts" variant="secondary">Try them with your own words</LinkButton>
+          <LinkButton href="/fonts/pairs" variant="ghost">See {PAIRS.length} pairs</LinkButton>
+        </div>
       </section>
 
       <section className="promo" data-novara-theme="dark" aria-labelledby="promo">

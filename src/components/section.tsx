@@ -19,7 +19,7 @@ const css = `
 .nv-section:not([data-tinted], [data-novara-theme]) + .nv-section:not([data-tinted], [data-novara-theme]) > .nv-section-inner { padding-top: 0; }
 .nv-section-inner { display: grid; gap: clamp(1.75rem, 4cqw, 3rem); padding: clamp(3.5rem, 9cqw, 7rem) var(--novara-gutter, 1.25rem); }
 .nv-section-inner > * { min-width: 0; }
-.nv-section-title { max-width: 18ch; margin: 0; font: 300 clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
+.nv-section-title { max-width: 18ch; margin: 0; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
 .nv-section-intro { max-width: 52ch; margin: 0.875rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-lg); font-weight: 500; line-height: 1.6; }
 @container (min-width: 60rem) { .nv-section-inner[data-split] { grid-template-columns: 5fr 7fr; gap: 5cqw; } }`;
 

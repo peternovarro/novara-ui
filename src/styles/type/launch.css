@@ -1,0 +1,16 @@
+/* Launch: Unbounded with Geologica.
+   Unbounded by NaN. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Unbounded
+   Geologica by Monokrom, Sindre Bremnes, Frode Helland. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Geologica
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/geologica";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Unbounded Variable", Impact, sans-serif;
+  --novara-font-body: "Geologica Variable", system-ui, sans-serif;
+  --novara-weight-display: 600;
+  --novara-weight-title: 600;
+}

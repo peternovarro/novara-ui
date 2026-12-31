@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-salon",
+  "type": "registry:item",
+  "title": "Salon fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Cormorant with Hanken Grotesk. Delicate above, plain below.",
+  "dependencies": [
+    "@fontsource-variable/cormorant",
+    "@fontsource-variable/hanken-grotesk"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/salon.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Salon: Cormorant with Hanken Grotesk.\n   Cormorant by Christian Thalmann. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Cormorant\n   Hanken Grotesk by Alfredo Marco Pradil, Hanken Design Co.. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Hanken+Grotesk\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/cormorant\";\n@import \"@fontsource-variable/hanken-grotesk\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Cormorant Variable\", Georgia, serif;\n  --novara-font-body: \"Hanken Grotesk Variable\", system-ui, sans-serif;\n  --novara-weight-display: 500;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

@@ -1,0 +1,19 @@
+/* Milano: Ortica Linear with Apfel Grotezk.
+   Ortica Linear by Benedetta Bovani. SIL Open Font License 1.1.
+   https://github.com/collletttivo/ortica
+   Apfel Grotezk by Luigi Gorlero. SIL Open Font License 1.1.
+   https://www.collletttivo.it/typefaces/apfel-grotezk
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/ortica-linear/300.css";
+@import "@fontsource/ortica-linear/700.css";
+@import "@fontsource/apfel-grotezk/400.css";
+@import "@fontsource/apfel-grotezk/500.css";
+@import "@fontsource/apfel-grotezk/700.css";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Ortica Linear", Georgia, serif;
+  --novara-font-body: "Apfel Grotezk", system-ui, sans-serif;
+  --novara-weight-display: 300;
+  --novara-weight-title: 700;
+}

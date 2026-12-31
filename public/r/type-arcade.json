@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-arcade",
+  "type": "registry:item",
+  "title": "Arcade fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Pixelify Sans with DM Mono. Insert coin.",
+  "dependencies": [
+    "@fontsource-variable/pixelify-sans",
+    "@fontsource/dm-mono"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/arcade.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Arcade: Pixelify Sans with DM Mono.\n   Pixelify Sans by Stefie Justprince. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Pixelify+Sans\n   DM Mono by Colophon Foundry. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/DM+Mono\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource-variable/pixelify-sans\";\n@import \"@fontsource/dm-mono/400.css\";\n@import \"@fontsource/dm-mono/500.css\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Pixelify Sans Variable\", ui-monospace, monospace;\n  --novara-font-body: \"DM Mono\", ui-monospace, monospace;\n  --novara-weight-display: 600;\n  --novara-weight-title: 600;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

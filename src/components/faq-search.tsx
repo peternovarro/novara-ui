@@ -13,7 +13,7 @@ export interface FaqSearchProps {
 const css = `
 .nv-faqs { container-type: inline-size; width: 100%; background: var(--novara-color-bg); color: var(--novara-color-text); font-family: var(--novara-font-body); line-height: 1.6; }
 .nv-faqs-grid { display: grid; gap: 2rem clamp(2rem, 7cqw, 6rem); padding: clamp(3.5rem, 9cqw, 7rem) var(--novara-gutter, 1.25rem); }
-.nv-faqs h2 { margin: 0 0 1.25rem; font: 300 clamp(2rem, 5cqw, 3.5rem)/1.12 var(--novara-font-display); text-wrap: balance; }
+.nv-faqs h2 { margin: 0 0 1.25rem; font: var(--novara-weight-display, 300) clamp(2rem, 5cqw, 3.5rem)/1.12 var(--novara-font-display); text-wrap: balance; }
 .nv-faqs-field { position: relative; display: block; max-width: 26rem; }
 .nv-faqs-field svg { position: absolute; top: calc(50% - 8px); left: 1rem; pointer-events: none; }
 .nv-faqs-field input { box-sizing: border-box; width: 100%; height: 3rem; padding: 0 1rem 0 2.625rem; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.5rem; background: var(--novara-color-surface); color: inherit; font: 500 1rem/1 var(--novara-font-body); -webkit-appearance: none; appearance: none; }

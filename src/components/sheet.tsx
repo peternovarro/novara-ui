@@ -20,7 +20,7 @@ const css = `
 .nv-sheet-grab { flex: none; display: grid; place-items: center; width: 100%; height: 1.75rem; margin-bottom: -0.25rem; cursor: grab; touch-action: none; }
 .nv-sheet-grab::before { content: ""; width: 2.5rem; height: 0.3125rem; border-radius: 1rem; background: var(--novara-color-borderStrong); }
 .nv-sheet-head { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.25rem 1.25rem 0.75rem; touch-action: none; }
-.nv-sheet-head h2 { margin: 0; font: 400 1.5rem/1.2 var(--novara-font-display); }
+.nv-sheet-head h2 { margin: 0; font: var(--novara-weight-title, 400) 1.5rem/1.2 var(--novara-font-display); }
 .nv-sheet-close { flex: none; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: color-mix(in oklab, currentColor 10%, transparent); color: inherit; font: 500 1.375rem/1 var(--novara-font-body); cursor: pointer; }
 .nv-sheet-close:hover { background: color-mix(in oklab, currentColor 20%, transparent); }
 .nv-sheet-close:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 2px; }

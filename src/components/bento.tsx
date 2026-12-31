@@ -21,7 +21,7 @@ export interface BentoProps {
 
 const css = `
 .nv-bento { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-bento-title { max-width: 18ch; margin: 0; font: 300 clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
+.nv-bento-title { max-width: 18ch; margin: 0; font: var(--novara-weight-display, 300) clamp(2rem, 5.5cqw, 3.75rem)/1.08 var(--novara-font-display); text-wrap: balance; }
 .nv-bento-intro { max-width: 52ch; margin: 0.875rem 0 0; color: var(--novara-color-textMuted); font-size: var(--novara-text-lg); line-height: 1.6; }
 .nv-bento-grid { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 :is(.nv-bento-title, .nv-bento-intro) + .nv-bento-grid { margin-top: 2rem; }
@@ -33,8 +33,8 @@ const css = `
 .nv-bento-cell:hover .nv-bento-art > img { transform: scale(1.05); }
 .nv-bento-text { padding: 1.125rem 1.25rem 1.25rem; }
 .nv-bento-cell:not(:has(.nv-bento-art)) .nv-bento-text { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 2.5rem; }
-.nv-bento-text h3 { margin: 0; font: 400 1.375rem/1.25 var(--novara-font-display); }
-.nv-bento-cell:not(:has(.nv-bento-art)) h3 { font-size: 1.875rem; font-weight: 300; }
+.nv-bento-text h3 { margin: 0; font: var(--novara-weight-title, 400) 1.375rem/1.25 var(--novara-font-display); }
+.nv-bento-cell:not(:has(.nv-bento-art)) h3 { font-size: 1.875rem; font-weight: var(--novara-weight-display, 300); }
 .nv-bento-text p { max-width: 48ch; margin: 0.375rem 0 0; color: var(--novara-color-textMuted); font-size: 0.9375rem; line-height: 1.55; }
 .nv-bento-text a { color: inherit; text-decoration: none; }
 .nv-bento-text a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }

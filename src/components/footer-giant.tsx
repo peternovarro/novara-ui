@@ -17,7 +17,7 @@ const css = `
 .nv-giant a { color: inherit; font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px; transition: background-size 320ms var(--novara-ease); }
 .nv-giant a:is(:hover, :focus-visible) { background-size: 100% 1.5px; }
 .nv-giant a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.nv-giant-word { display: flex; justify-content: space-between; box-sizing: border-box; margin: 0; padding: 0 var(--novara-gutter, 1.25rem); font: 300 var(--fit, 16cqw)/1.15 var(--novara-font-display); white-space: pre; }
+.nv-giant-word { display: flex; justify-content: space-between; box-sizing: border-box; margin: 0; padding: 0 var(--novara-gutter, 1.25rem); font: var(--novara-weight-display, 300) var(--fit, 16cqw)/1.15 var(--novara-font-display); white-space: pre; }
 .nv-giant-word span { display: inline-block; transform: translateY(calc((1 - var(--on, 1)) * 105%)); transition: transform 1100ms calc(var(--n) * 45ms) var(--novara-ease); }
 .nv-giant-word span:hover { transform: translateY(-7%); transition: transform 180ms; }
 .nv-giant-clip { overflow: hidden; }
@@ -37,13 +37,18 @@ export function FooterGiant({ brand, columns = [], legal }: FooterGiantProps) {
       if (used && Math.abs(room / used - 1) > 0.015) element.style.setProperty("--fit", `${Math.floor(size * (room / used) * 0.995)}px`);
     };
     fit();
-    const resize = new ResizeObserver(fit);
-    resize.observe(element);
-    void document.fonts?.ready.then(fit);
+    // A new font changes the letters and not the box around them, so both are watched. Fitting a frame later keeps it from setting itself off.
+    let frame = 0;
+    const resize = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
+    });
+    [element, ...element.children].forEach((part) => resize.observe(part));
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && element.getBoundingClientRect().top > window.innerHeight) element.style.setProperty("--on", "0");
     const watch = new IntersectionObserver(([entry]) => entry?.isIntersecting && (element.style.setProperty("--on", "1"), watch.disconnect()), { threshold: 0.25 });
     watch.observe(element);
     return () => {
+      cancelAnimationFrame(frame);
       resize.disconnect();
       watch.disconnect();
     };

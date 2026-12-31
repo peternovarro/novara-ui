@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-table",
+  "type": "registry:item",
+  "title": "Table fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Young Serif with Figtree. Warm and generous, and the prices stay easy to read.",
+  "dependencies": [
+    "@fontsource/young-serif",
+    "@fontsource-variable/figtree"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/table.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Table: Young Serif with Figtree.\n   Young Serif by Bastien Sozeau. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Young+Serif\n   Figtree by Erik Kennedy. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Figtree\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/young-serif/400.css\";\n@import \"@fontsource-variable/figtree\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Young Serif\", Georgia, serif;\n  --novara-font-body: \"Figtree Variable\", system-ui, sans-serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-barber",
+  "type": "registry:item",
+  "title": "Barber fonts",
+  "categories": [
+    "fonts"
+  ],
+  "description": "Rye with Besley. Wood type and a hot towel.",
+  "dependencies": [
+    "@fontsource/rye",
+    "@fontsource-variable/besley"
+  ],
+  "files": [
+    {
+      "path": "src/styles/type/barber.css",
+      "type": "registry:file",
+      "target": "~/novara-type.css",
+      "content": "/* Barber: Rye with Besley.\n   Rye by Nicole Fally. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Rye\n   Besley by Owen Earl. SIL Open Font License 1.1.\n   https://fonts.google.com/specimen/Besley\n   The files come from the Fontsource packages, so visitors never contact Google. */\n@import \"@fontsource/rye/400.css\";\n@import \"@fontsource-variable/besley\";\n\n/* Twice, so it wins over novara.css in whichever order you import them. */\n:root:root {\n  --novara-font-display: \"Rye\", Impact, sans-serif;\n  --novara-font-body: \"Besley Variable\", Georgia, serif;\n  --novara-weight-display: 400;\n  --novara-weight-title: 400;\n}\n"
+    }
+  ],
+  "docs": "Import \"./novara-type.css\" beside \"./novara.css\". Both fonts are free for commercial use. Their makers are named in the file."
+}

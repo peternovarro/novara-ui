@@ -1,0 +1,16 @@
+/* Studio: Syne with Host Grotesk.
+   Syne by Bonjour Monde, Lucas Descroix, George Triantafyllakos. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Syne
+   Host Grotesk by Element Type, Doğukan Karapınar, İbrahim Kaçtıoğlu. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Host+Grotesk
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/host-grotesk";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Syne Variable", system-ui, sans-serif;
+  --novara-font-body: "Host Grotesk Variable", system-ui, sans-serif;
+  --novara-weight-display: 800;
+  --novara-weight-title: 700;
+}

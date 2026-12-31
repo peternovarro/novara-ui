@@ -1,0 +1,16 @@
+/* Mentor: Bricolage Grotesque with Instrument Sans.
+   Bricolage Grotesque by Mathieu Triay. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Bricolage+Grotesque
+   Instrument Sans by Rodrigo Fuenzalida, Jordan Egstad. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Instrument+Sans
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/instrument-sans";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --novara-font-body: "Instrument Sans Variable", system-ui, sans-serif;
+  --novara-weight-display: 700;
+  --novara-weight-title: 600;
+}

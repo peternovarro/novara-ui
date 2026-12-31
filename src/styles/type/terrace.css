@@ -1,0 +1,16 @@
+/* Terrace: Anton with Familjen Grotesk.
+   Anton by Vernon Adams. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Anton
+   Familjen Grotesk by Familjen STHLM AB. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Familjen+Grotesk
+   The files come from the Fontsource packages, so visitors never contact Google. */
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/familjen-grotesk";
+
+/* Twice, so it wins over novara.css in whichever order you import them. */
+:root:root {
+  --novara-font-display: "Anton", Impact, sans-serif;
+  --novara-font-body: "Familjen Grotesk Variable", system-ui, sans-serif;
+  --novara-weight-display: 400;
+  --novara-weight-title: 400;
+}

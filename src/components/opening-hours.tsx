@@ -15,7 +15,7 @@ export interface OpeningHoursProps {
 
 const css = `
 .nv-hours { container-type: inline-size; width: 100%; max-width: 34rem; color: var(--novara-color-text); font-family: var(--novara-font-body); }
-.nv-hours-title { margin: 0 0 0.5rem; font: 400 1.75rem/1.2 var(--novara-font-display); }
+.nv-hours-title { margin: 0 0 0.5rem; font: var(--novara-weight-title, 400) 1.75rem/1.2 var(--novara-font-display); }
 .nv-hours-now { display: flex; align-items: center; gap: 0.625rem; min-height: 1.6em; margin: 0 0 1rem; font-weight: 700; }
 .nv-hours-now::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--novara-color-danger); }
 .nv-hours-now[data-open]::before { background: var(--novara-color-success); }
