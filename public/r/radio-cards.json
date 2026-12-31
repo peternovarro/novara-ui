@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-cards",
+  "type": "registry:ui",
+  "title": "Radio cards",
+  "categories": [
+    "forms"
+  ],
+  "description": "One choice from a few, each with a line of explanation.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/radio-cards.tsx",
+      "type": "registry:ui",
+      "target": "@ui/radio-cards.tsx",
+      "content": "\"use client\";\n\nexport interface RadioCardsProps {\n  legend: string;\n  name: string;\n  options: readonly { value: string; label: string; text?: string; price?: string; disabled?: boolean }[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  className?: string;\n}\n\nconst css = `\n.nv-radios { container-type: inline-size; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-radios legend { margin-bottom: 0.625rem; padding: 0; font-size: var(--novara-text-sm); font-weight: 600; }\n.nv-radios-list { display: grid; gap: 0.5rem; }\n.nv-radios-card { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.875rem; align-items: start; padding: 0.9375rem 1rem; border: 1px solid var(--novara-color-border); border-radius: calc(var(--novara-radius-lg) + 2px); background: var(--novara-color-surface); font-weight: 700; line-height: 1.4; cursor: pointer; transition: border-color 180ms, box-shadow 180ms; }\n.nv-radios-card:hover { border-color: var(--novara-color-borderStrong); }\n.nv-radios-card:has(input:checked) { border-color: var(--novara-color-accent); box-shadow: inset 0 0 0 1px var(--novara-color-accent); }\n.nv-radios-card:has(input:focus-visible) { outline: 2px solid var(--novara-color-accent); outline-offset: 3px; }\n.nv-radios-card:has(input:disabled) { opacity: 0.45; cursor: default; }\n.nv-radios-card input { appearance: none; -webkit-appearance: none; display: grid; place-items: center; box-sizing: border-box; width: 1.25rem; height: 1.25rem; margin: 0.07rem 0 0; border: 1.5px solid var(--novara-color-borderStrong); border-radius: 50%; outline: none; cursor: inherit; }\n.nv-radios-card input::before { content: \"\"; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--novara-color-accent); transform: scale(0); transition: transform 320ms var(--novara-ease); }\n.nv-radios-card input:checked { border-color: var(--novara-color-accent); }\n.nv-radios-card input:checked::before { transform: none; }\n.nv-radios-card small { display: block; color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); font-weight: 500; }\n.nv-radios-card b { font-variant-numeric: tabular-nums; }\n@media (prefers-reduced-motion: reduce) { .nv-radios * { transition: none !important; } }`;\n\n/** One choice from a few, where each needs a line of explanation. */\nexport function RadioCards({ legend, name, options, value, defaultValue, onValueChange, className = \"\" }: RadioCardsProps) {\n  return (\n    <fieldset className={`nv-radios ${className}`}>\n      <style href=\"nv-radio-cards\" precedence=\"novara\">{css}</style>\n      <legend>{legend}</legend>\n      <div className=\"nv-radios-list\">\n        {options.map((option) => (\n          <label key={option.value} className=\"nv-radios-card\">\n            <input type=\"radio\" name={name} value={option.value} disabled={option.disabled} {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })} onChange={() => onValueChange?.(option.value)} />\n            <span>{option.label}{option.text ? <small>{option.text}</small> : null}</span>\n            {option.price ? <b>{option.price}</b> : null}\n          </label>\n        ))}\n      </div>\n    </fieldset>\n  );\n}\n"
+    }
+  ]
+}

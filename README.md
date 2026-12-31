@@ -1,16 +1,16 @@
 # Novara UI
 
-Open-source React components from Novara. Copy the source into your project. You own the files.
+92 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
-This is Novara's first public library. The internal `novara-library` monorepo stays private.
+[See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code.
 
 ## Install
 
-You need a React project with the [shadcn CLI](https://ui.shadcn.com/docs/cli).
+You need a React 19 project with the [shadcn CLI](https://ui.shadcn.com/docs/cli).
 
 ```bash
 npx shadcn@latest add peternovarro/novara-ui/theme
-npx shadcn@latest add peternovarro/novara-ui/button
+npx shadcn@latest add peternovarro/novara-ui/hero-split
 ```
 
 Then import the theme once:
@@ -27,19 +27,67 @@ npx shadcn@latest list peternovarro/novara-ui
 
 ## What's included
 
-| Group | Components |
+| Website sections | |
 | --- | --- |
-| Signature | Split flap, Hold button, Loupe, Lantern, Redact, Develop, Mist, Stories |
-| Motion | Contour field, Odometer, Compare, Marquee |
-| Interface | Command menu, Tabs, Dialog, Toast, Tooltip, Switch, Button, Badge, Card, Table |
-| Forms | Input, Select, Textarea |
-| Blocks | Hero, Pricing, FAQ, Footer |
+| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination |
+| Banners and notices | Announcement bar, Cookie consent, Marquee |
+| Heroes | Hero, Split hero, Reel hero, Aperture hero |
+| Features | Bento grid, Scrolling story, Timeline |
+| Carousels | Carousel, Coverflow, Card stack, Stories |
+| Galleries | Lightbox, Image accordion, Compare, Loupe |
+| Testimonials and logos | Quote spotlight, Quote wall, Logo wall |
+| Numbers and people | Stat band, Team grid |
+| Pricing | Pricing, Price list |
+| Contact and booking | Booking, Contact form, Opening hours, Newsletter |
+| FAQs | FAQ, Searchable FAQ |
+| Calls to action | Lighthouse call to action, Photo call to action |
+| Footers | Footer, Giant footer |
 
-You need React 19. Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library.
+| Components | |
+| --- | --- |
+| Buttons | Button, Hold button, Slide to confirm, Ink button, Copy button |
+| Cards | Card, Tilt card, Flip card, Tear-off ticket |
+| Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop |
+| Toasts | Toast, Toast stack, Toast island |
+| Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
+| Tabs, tables and badges | Tabs, Table, Badge |
+| Loading | Progress, Skeleton, Tide loader |
+| Theme and layout | Theme, Section |
 
-They work from the keyboard and calm down when the visitor asks for reduced motion.
+| Effects | |
+| --- | --- |
+| Text | Split flap, Odometer, Text reveal, Weight wave, Marker, Scroll highlight, Typewriter, Scramble, Redact |
+| Backgrounds | Contour field, Caustics, Dot field, Mist |
+| Photos | Rain on glass, Develop, Lantern |
+
+Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library. They work with a finger and from the keyboard, and calm down when the visitor asks for reduced motion.
+
+## Build a page
+
+Sections take plain data: words, links and pictures. Put the ones that need a heading and space around them inside `Section`, and everything lines up.
+
+```tsx
+<HeroSplit headline="Three islands, one ticket, no rush." image={{ src: "/harbour.webp", alt: "Boats in the harbour" }} />
+<Section headline="Places worth the crossing">
+  <Carousel label="Places" items={places} />
+</Section>
+```
+
+The [page builder](https://ui.novarastudios.co.uk/builder) writes this for you. It also gives you the page as a recipe, a JSON file any generator can read:
+
+```json
+{ "library": "novara-ui", "version": 1, "draft": true, "sections": [{ "block": "carousel", "props": { "label": "Places" }, "section": { "headline": "Places worth the crossing" } }] }
+```
+
+`draft` is there because the page may still hold our sample words and invented customers. Take it out when the words are yours.
+
+Contact, booking and newsletter forms need `onSend`, `onBook`, `onSubscribe` or an `action` address. Until they have one they tell the visitor that nothing was sent.
+
+## Make it yours
 
 Every component reads `--novara-*` CSS variables. Swap the values in `novara.css` to restyle the set. Dark is the default. Put `data-novara-theme="light"` on `<html>` or any section for light.
+
+The theme names two fonts, Josefin Sans and Jura, and does not load them. Load those, or change `--novara-font-display` and `--novara-font-body` to your own.
 
 ## Catalogue
 

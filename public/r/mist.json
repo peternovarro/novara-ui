@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Mist",
   "categories": [
-    "signature"
+    "backgrounds"
   ],
   "description": "Drifting mist over any image. It parts around the pointer.",
   "registryDependencies": [

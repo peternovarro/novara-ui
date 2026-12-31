@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:ui",
+  "title": "Stepper",
+  "categories": [
+    "forms"
+  ],
+  "description": "Plus and minus for small counts. Hold to run through quickly.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme",
+    "peternovarro/novara-ui/odometer"
+  ],
+  "files": [
+    {
+      "path": "src/components/stepper.tsx",
+      "type": "registry:ui",
+      "target": "@ui/stepper.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Odometer } from \"./odometer\";\n\nexport interface StepperProps {\n  label: string;\n  value?: number;\n  defaultValue?: number;\n  min?: number;\n  max?: number;\n  onValueChange?: (value: number) => void;\n  className?: string;\n}\n\nconst css = `\n.nv-stepper { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; color: var(--novara-color-text); font: 600 var(--novara-text-base)/1.3 var(--novara-font-body); }\n.nv-stepper-keys { display: flex; align-items: center; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.5rem; }\n.nv-stepper button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }\n.nv-stepper button:hover { background: color-mix(in oklab, var(--novara-color-text) 12%, transparent); }\n.nv-stepper button:disabled { opacity: 0.3; pointer-events: none; }\n.nv-stepper button:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: -2px; }\n.nv-stepper-value { min-width: 2.25rem; font-size: 1.125rem; font-weight: 700; text-align: center; }\n.nv-stepper-value .nv-odometer { justify-content: center; }`;\n\n/** For small counts. Press and hold to run through quickly. */\nexport function Stepper({ label, value, defaultValue = 1, min = 0, max = 99, onValueChange, className = \"\" }: StepperProps) {\n  const [inner, setInner] = React.useState(defaultValue);\n  const count = value ?? inner;\n  const now = React.useRef(count);\n  const timer = React.useRef(0);\n  React.useEffect(() => void (now.current = count), [count]);\n  React.useEffect(() => () => window.clearTimeout(timer.current), []);\n\n  const step = (by: number) => {\n    const next = Math.min(max, Math.max(min, now.current + by));\n    if (next === now.current) return;\n    now.current = next;\n    setInner(next);\n    onValueChange?.(next);\n  };\n  const hold = (by: number) => {\n    let wait = 420;\n    const again = () => {\n      step(by);\n      wait = Math.max(55, wait * 0.8);\n      timer.current = window.setTimeout(again, wait);\n    };\n    step(by);\n    timer.current = window.setTimeout(again, wait);\n  };\n  const stop = () => window.clearTimeout(timer.current);\n  const key = (by: number, name: string, path: string, off: boolean) => (\n    <button type=\"button\" aria-label={name} disabled={off} onPointerDown={(event) => event.button === 0 && hold(by)} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} onContextMenu={(event) => event.preventDefault()} onClick={(event) => event.detail === 0 && step(by)}>\n      <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" stroke=\"currentColor\" strokeWidth=\"1.8\" aria-hidden=\"true\"><path d={path} /></svg>\n    </button>\n  );\n  return (\n    <div className={`nv-stepper ${className}`} role=\"group\" aria-label={label}>\n      <style href=\"nv-stepper\" precedence=\"novara\">{css}</style>\n      <span aria-hidden=\"true\">{label}</span>\n      <div className=\"nv-stepper-keys\">\n        {key(-1, `Fewer: ${label}`, \"M1 7h12\", count <= min)}\n        <span className=\"nv-stepper-value\" aria-live=\"polite\"><Odometer value={count} duration={420} /></span>\n        {key(1, `More: ${label}`, \"M1 7h12M7 1v12\", count >= max)}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

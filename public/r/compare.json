@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Compare",
   "categories": [
-    "motion"
+    "galleries"
   ],
   "description": "Before and after, split by a divider you can drag.",
   "registryDependencies": [

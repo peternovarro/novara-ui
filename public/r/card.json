@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Card",
   "categories": [
-    "interface"
+    "cards"
   ],
   "description": "A bordered surface that can lift on hover.",
   "registryDependencies": [

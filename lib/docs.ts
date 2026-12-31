@@ -6,7 +6,9 @@ export interface PropDoc {
 }
 
 export interface Doc {
-  usage: string;
+  /** Leave it out for sections: their example is written from lib/samples.ts. */
+  usage?: string;
+  /** Leave it out to read the props from the source instead. */
   props?: PropDoc[];
   /** Keyboard, screen reader and reduced motion behaviour, or a limit worth knowing. */
   notes?: string[];
@@ -27,6 +29,16 @@ export const DOCS: Record<string, Doc> = {
 // Dark is the default. For light, on the page or any section:
 <html data-novara-theme="light">`,
     notes: ["Every component reads these variables, so changing a value restyles the whole set.", "The theme names Josefin Sans and Jura but does not load them. Load them yourself, or point the two font variables at your own."],
+  },
+  section: {
+    usage: `<Section headline="Places worth the crossing" intro="Six within an hour of the pier.">
+  <Carousel label="Places" items={places} />
+</Section>
+
+<Section theme="light" split headline="Before you ask">
+  <Faq items={questions} />
+</Section>`,
+    notes: ["Components here that do not run edge to edge have no outer spacing of their own. This gives them the same amount.", "Two plain sections in a row share the space between them, so gaps do not double up."],
   },
   "split-flap": {
     usage: `<SplitFlap value={platform} length={12} />`,
@@ -384,4 +396,260 @@ toast({ message: "Invoice deleted", action: { label: "Undo", onClick: restore } 
       p("legal", "ReactNode", "Last line."),
     ],
   },
+
+  /* Navigation */
+  "nav-mega": { notes: ["Hovering opens a panel after a short wait, so crossing the bar on the way elsewhere does nothing. Clicking and Enter open it at once.", "Escape, a click outside or tabbing past the end closes it.", "Pass your router's link as linkAs, for example linkAs={Link} in Next.js.", "It is the header of this site."] },
+  "nav-island": { notes: ["It sticks to the top of whatever scrolls it, so put it first in the page.", "On a narrow page the links fold into the bar behind a menu button."] },
+  "nav-overlay": { notes: ["Focus moves into the menu, stays there and returns to the button on close.", "The page behind does not scroll while it is open."] },
+  dock: {
+    usage: `<Dock
+  current="Map"
+  items={[
+    { label: "Home", icon: <HomeIcon />, href: "/" },
+    { label: "Map", icon: <MapIcon />, href: "/map" },
+    { label: "Search", icon: <SearchIcon />, onSelect: openSearch },
+  ]}
+/>`,
+    notes: ["On a touch screen, slide along it and let go on the one you want.", "Icons can be any SVG. They take the text colour."],
+  },
+  breadcrumbs: { notes: ["On a narrow screen it scrolls sideways instead of wrapping."] },
+  pagination: {
+    usage: `<Pagination page={page} pages={24} onPageChange={setPage} />
+
+// With real links, so it works without JavaScript
+<Pagination page={6} pages={24} hrefFor={(page) => \`/news?page=\${page}\`} />`,
+  },
+
+  /* Banners */
+  announcement: { notes: ["Pointing at it or tabbing into it stops the messages turning.", "Give it a storageKey and closing it is remembered. Change the key when the message changes.", "With reduced motion the first message stays put, so put the important one first."] },
+  consent: {
+    usage: `<Consent
+  policyHref="/privacy"
+  purposes={[
+    { id: "stats", label: "Counting visits", about: "Which pages are read, with no names attached." },
+  ]}
+  onChoice={(choice) => {
+    if (choice.stats) startAnalytics();
+  }}
+/>`,
+    notes: ["Load optional scripts from onChoice and nowhere else, or the choice means nothing.", "It asks and remembers. It does not find or block cookies for you, and it is not legal advice."],
+  },
+
+  /* Heroes */
+  "hero-split": { notes: ["Set note to something practical, such as opening hours. It does more than a second slogan."] },
+  "hero-reel": { notes: ["Pointing at it or tabbing into it stops the pictures moving on.", "With reduced motion the pictures change only when asked."] },
+  "hero-aperture": { notes: ["It follows the nearest thing that scrolls, which is usually the page.", "With reduced motion the picture is simply shown at full size."] },
+
+  /* Features */
+  bento: { notes: ["Give a tile art instead of an image to run something live inside it, including any other component here.", "Spans add up to six on a wide screen. On a phone every tile takes the full width."] },
+  "feature-scroll": { notes: ["Use three to five steps. Each one takes about a screen of scrolling.", "On a narrow page the picture sits above the words."] },
+  timeline: {},
+
+  /* Carousels and galleries */
+  carousel: { notes: ["It is an ordinary scrolling row, so swiping, trackpads and arrow keys behave as they do everywhere else.", "Pass children instead of items to put any component in the slides."] },
+  coverflow: { notes: ["Arrow keys work when it has focus, and clicking a cover brings it to the middle.", "With reduced motion the covers stay flat."] },
+  "card-stack": { notes: ["Buttons underneath do the same as a flick, for keyboards and anyone who would rather not swipe."] },
+  lightbox: { notes: ["Arrow keys browse and Escape closes. Focus goes back to the photo you came from.", "Give each photo a thumb to keep the grid light."] },
+  "image-accordion": { notes: ["Point, tap or tab to open a panel. On a narrow page the panels stack."] },
+
+  /* Testimonials and about */
+  "quote-spotlight": { notes: ["It never moves on by itself, so nobody loses their place."] },
+  "quote-wall": { notes: ["Pointing at it, touching it or tabbing into it stops the drift. With reduced motion it does not drift at all.", "Only publish words people really said, with their permission."] },
+  "logo-wall": { notes: ["Leave src out and the name is set in type.", "With reduced motion the names hold still."] },
+  "stat-band": { notes: ["Say where the numbers come from in source."] },
+  "team-grid": { notes: ["Initials stand in until there is a photograph."] },
+
+  /* Pricing, contact and booking */
+  "price-list": { notes: ["Filters dim what does not match and leave everything where it was.", "Prices are text, so you can write From £40 or Market price."] },
+  booking: {
+    usage: `<Booking
+  headline="Book a harbour tour"
+  times={["09:00", "10:30", "12:00", "14:00"]}
+  closed={[1]}
+  isFree={(date, time) => !taken.has(\`\${date} \${time}\`)}
+  onBook={async ({ date, time }) => {
+    await fetch("/api/bookings", { method: "POST", body: JSON.stringify({ date, time }) });
+  }}
+/>`,
+    notes: ["Without onBook, it posts JSON to action. With neither, it says plainly that nothing was reserved.", "It chooses a time. Taking payment and storing the booking are up to your server, which should check the time is still free.", "Throw from onBook to show that it did not work."],
+  },
+  "contact-form": {
+    usage: `<ContactForm
+  headline="Ask the harbour office"
+  topics={["A booking", "Lost property"]}
+  details={[{ label: "Phone", value: "01632 960 104", href: "tel:+441632960104" }]}
+  onSend={async (message) => {
+    const reply = await fetch("/api/contact", { method: "POST", body: JSON.stringify(message) });
+    if (!reply.ok) throw new Error();
+  }}
+/>`,
+    notes: ["Without onSend, it posts JSON to action. With neither, it says plainly that nothing was sent.", "If sending fails, everything typed stays where it is."],
+  },
+  "opening-hours": {
+    usage: `<OpeningHours
+  timeZone="Europe/London"
+  week={[
+    [["09:00", "17:00"]],                       // Monday
+    [["09:00", "12:30"], ["13:30", "17:00"]],   // Tuesday, closed for lunch
+    [["09:00", "17:00"]],
+    [["09:00", "17:00"]],
+    [["09:00", "20:00"]],
+    [["10:00", "16:00"]],
+    [],                                         // Sunday, closed
+  ]}
+/>`,
+    notes: ["Open or closed is worked out in the visitor's browser from your time zone, and keeps itself up to date.", "It does not know about bank holidays. Say those in note."],
+  },
+  newsletter: { notes: ["Without onSubscribe, it posts JSON to action. With neither, it says plainly that nothing was saved."] },
+  "faq-search": { notes: ["It searches questions and answers, opens what matches and marks the words.", "Without JavaScript every question still opens."] },
+  "cta-beam": { notes: ["Point at it, or drag a finger across, to aim the lamp.", "With reduced motion the beam holds still."] },
+  "cta-photo": { notes: ["Pick a picture that is quiet in the bottom left, where the words go.", "With reduced motion the picture stays put."] },
+  "footer-giant": { notes: ["The name is measured and fitted, so it fills the width whatever the font."] },
+
+  /* Buttons and cards */
+  "slide-confirm": {
+    usage: `<SlideConfirm doneLabel="Paid" onConfirm={() => pay(basket)}>
+  Slide to pay £48
+</SlideConfirm>`,
+    notes: ["Return a promise from onConfirm and the handle waits. Throw and it slides back.", "Enter or Space confirms at once, because a keyboard cannot slide."],
+  },
+  "ink-button": { usage: `<InkButton href="/islands">See the islands</InkButton>
+<InkButton onClick={book}>Book a crossing</InkButton>` },
+  "copy-button": { usage: `<CopyButton text="ORRA-7Q4K" label="Copy booking code" />
+<CopyButton text={code} label="Copy code" iconOnly />`, notes: ["Browsers only allow copying on https and localhost."] },
+  "tilt-card": {
+    usage: `<TiltCard tilt={9}>
+  <img src="/lighthouse.webp" alt="The Old Light at night" />
+  <h3>The Old Light</h3>
+</TiltCard>`,
+    notes: ["A finger tilts it too, and the page still scrolls.", "With reduced motion it stays flat."],
+  },
+  "flip-card": {
+    usage: `<FlipCard
+  label="the way to High Cabins"
+  front={<img src="/cabin.webp" alt="High Cabins in snow" />}
+  back={<p>Boat to North Holm, then two hours on foot.</p>}
+/>`,
+    notes: ["It turns on a press, not on hover, so touch screens and keyboards get both sides.", "The hidden side is taken out of the tab order."],
+  },
+  "tear-ticket": {
+    usage: `<TearTicket
+  title="Great Orra to The Calf"
+  details={[{ label: "Date", value: "14 June" }, { label: "Leaves", value: "09:40" }]}
+  stub={{ title: "Admit one", code: "7Q4K" }}
+  onTear={markAsUsed}
+/>`,
+    notes: ["Drag the stub to the right. The stub is also a button, so Enter tears it."],
+  },
+
+  /* Forms */
+  checkbox: { usage: `<Checkbox name="bike" label="Bring my bike" description="Free, on the car deck." />`, notes: ["Takes everything a normal checkbox takes."] },
+  "radio-cards": {
+    usage: `<RadioCards
+  legend="Ticket"
+  name="ticket"
+  defaultValue="day"
+  options={[
+    { value: "single", label: "Single", text: "One crossing, any boat today.", price: "£14" },
+    { value: "day", label: "Day ticket", text: "Hop on and off until midnight.", price: "£22" },
+  ]}
+/>`,
+    notes: ["They are native radio buttons, so arrow keys and forms work as usual."],
+  },
+  "otp-input": { usage: `<OtpInput id="code" label="Code from our text" onComplete={check} error={wrong ? "That code did not match." : undefined} />`, notes: ["There is one real input behind the boxes, so pasting works and phones offer the code from the message.", "Digits only."] },
+  "range-slider": {
+    usage: `<RangeSlider
+  label="Price a night"
+  min={40}
+  max={200}
+  step={5}
+  format={(value) => \`£\${value}\`}
+  counts={cabinsPerPrice}
+  onValueChange={([low, high]) => filter(low, high)}
+/>`,
+    notes: ["Tap the track to bring the nearer handle over.", "Arrow keys move whichever handle has focus."],
+  },
+  stepper: { usage: `<Stepper label="Adults" defaultValue={2} min={1} max={12} onValueChange={setAdults} />`, notes: ["Hold a button to run through quickly."] },
+  rating: { usage: `<Rating label="How was the crossing?" onValueChange={setScore} />
+<Rating label="Average score" value={4.6} readOnly />`, notes: ["The stars are radio buttons underneath, so arrow keys work and each has a word as well as a number."] },
+  "file-drop": { usage: `<FileDrop
+  label="Drop photos of the lost item"
+  hint="Pictures up to 10 MB."
+  accept="image/*"
+  onFilesChange={setFiles}
+/>`, notes: ["It collects files. Sending them is up to you.", "Check type and size again on your server, because anything in a browser can be bypassed."] },
+
+  /* Toasts and overlays */
+  "toast-stack": {
+    usage: `// Once, around your app
+<ToastStackProvider>{children}</ToastStackProvider>
+
+// Anywhere inside it
+const push = useToastStack();
+push({ title: "The 11:05 is cancelled", tone: "error", action: { label: "Move to 14:20", onClick: move } });`,
+    notes: ["Hover or tap the pile to fan it out, which also stops the clock.", "Swipe one sideways to throw it away."],
+  },
+  "toast-island": {
+    usage: `// Once, around your app
+<ToastIslandProvider>{children}</ToastIslandProvider>
+
+// Anywhere inside it
+const island = useToastIsland();
+await island.track(save(), { busy: "Saving", done: "Saved", failed: "Could not save" });
+island.show({ text: "Trip removed", action: { label: "Undo", onClick: restore } });`,
+    notes: ["It shows one thing at a time. For several at once, use the toast stack.", "track passes your promise's result and errors straight through."],
+  },
+  sheet: {
+    usage: `<Sheet open={open} onClose={() => setOpen(false)} title="The 09:40 to Great Orra" footer={<Button onClick={add}>Add to my trip</Button>}>
+  <p>Boards from pier 2 at 09:25.</p>
+</Sheet>`,
+    notes: ["On a phone, pull it down by the top to close it.", "Focus stays inside and returns to where it was. The page behind does not scroll."],
+  },
+  menu: {
+    usage: `<Menu
+  trigger="Booking 7Q4K"
+  items={[
+    { label: "Change date", hint: "D", onSelect: changeDate },
+    { label: "Download ticket", href: "/ticket.pdf" },
+    { label: "Cancel booking", tone: "danger", divided: true, onSelect: cancel },
+  ]}
+/>`,
+    notes: ["Arrow keys, Home, End and first letters all move through it.", "It opens upwards when there is no room below.", "hint is only text. It does not set up the shortcut."],
+  },
+
+  /* Loading */
+  progress: { usage: `<Progress label="Uploading photos" value={72} />
+<Progress label="Tank filling" value={level} shape="ring" />
+<Progress label="Looking for a signal" />`, notes: ["Leave value out when you cannot tell how long is left."] },
+  skeleton: { usage: `{article ? <Article {...article} /> : <Skeleton picture="16 / 9" avatar lines={3} label="Loading the article" />}`, notes: ["Match the shape of what is coming, so nothing jumps when it arrives.", "With reduced motion the glint stops."] },
+  "tide-loader": { usage: `<TideLoader label="Waiting for the tide" />` },
+
+  /* Text */
+  "text-reveal": { usage: `<TextReveal as="h2">Out past the last lamp, the sea keeps its own time.</TextReveal>
+<TextReveal as="h1" by="letter">Orra</TextReveal>`, notes: ["Screen readers get the sentence once, in one piece.", "With reduced motion, or without JavaScript, the words are simply there."] },
+  "weight-wave": { usage: `<h1><WeightWave weights={[100, 700]}>Low tide</WeightWave></h1>`, notes: ["It needs a variable font loaded with its full range of weights. With a fixed font the letters jump between weights or do nothing.", "Best at large sizes and on a few words."] },
+  marker: { usage: `<p>
+  The soup is <Marker>properly hot</Marker> and the view
+  costs <Marker kind="circle" colour="seagreen">nothing</Marker>.
+</p>`, notes: ["Keep each one to a few words, because a stroke cannot follow a line break."] },
+  "scroll-highlight": { usage: `<ScrollHighlight as="blockquote">
+  We started with one rowing boat and a promise to the post office.
+</ScrollHighlight>`, notes: ["Works on plain text only.", "With reduced motion the whole paragraph is lit from the start."] },
+  typewriter: { usage: `<h1>Take me <Typewriter lines={["somewhere quiet.", "somewhere with seals.", "somewhere by the sea."]} /></h1>`, notes: ["It keeps the space of the longest line, so nothing below it moves.", "Screen readers and reduced motion get the last line."] },
+  scramble: { usage: `<Scramble>{destination}</Scramble>
+<Scramble hover>GREAT ORRA</Scramble>`, notes: ["Change the text and it shuffles across.", "With reduced motion the new text appears at once."] },
+
+  /* Backgrounds and photos */
+  caustics: { usage: `<section style={{ position: "relative" }}>
+  <Caustics water={[11, 58, 74]} />
+  <h1 style={{ position: "relative" }}>Your heading</h1>
+</section>`, notes: ["It fills the nearest positioned parent.", "It stops drawing when off screen, and holds still with reduced motion.", "Uses one WebGL context. Without WebGL you get the plain water colour."] },
+  "dot-field": { usage: `<section style={{ position: "relative", color: "steelblue" }}>
+  <DotField gap={17} />
+  <h1 style={{ position: "relative" }}>Your heading</h1>
+</section>`, notes: ["Dots take the text colour.", "It stops drawing when off screen, and holds still with reduced motion."] },
+  "rain-glass": { usage: `<RainGlass className="photo" src="/harbour.webp" alt="Painted houses along the quay" />
+
+/* It fills its box, so give it a size. */
+.photo { aspect-ratio: 4 / 3; }`, notes: ["Wipe the mist with the pointer or a finger. It slowly comes back.", "Without WebGL the plain photo shows. With reduced motion the rain holds still but the glass still wipes.", "The image must come from your own site, or one that sends CORS headers."] },
 };

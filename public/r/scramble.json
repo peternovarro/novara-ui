@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble",
+  "type": "registry:ui",
+  "title": "Scramble",
+  "categories": [
+    "text"
+  ],
+  "description": "Letters shuffle, then settle from left to right.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/scramble.tsx",
+      "type": "registry:ui",
+      "target": "@ui/scramble.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface ScrambleProps {\n  /** Change this and the letters shuffle until they spell it. */\n  children: string;\n  /** Milliseconds for the whole change. */\n  duration?: number;\n  /** Characters to shuffle through. */\n  glyphs?: string;\n  /** Also shuffle when pointed at or tapped. */\n  hover?: boolean;\n  className?: string;\n}\n\nconst css = `\n.nv-scramble { display: inline-grid; }\n.nv-scramble > span { grid-area: 1 / 1; white-space: pre-wrap; }\n.nv-scramble-ghost { visibility: hidden; }\n.nv-scramble i { font-style: normal; color: var(--novara-color-accent); }`;\n\n/** Letters settle from left to right, like a code being cracked. */\nexport function Scramble({ children, duration = 900, glyphs = \"ABCDEFGHKLMNPRSTUVXYZ0123456789#/+\", hover = false, className = \"\" }: ScrambleProps) {\n  const [frame, setFrame] = React.useState<{ done: string; loose: string }>({ done: children, loose: \"\" });\n  const run = React.useRef(0);\n\n  const play = React.useCallback(() => {\n    cancelAnimationFrame(run.current);\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return setFrame({ done: children, loose: \"\" });\n    let start = 0;\n    let last = 0;\n    const draw = (now: number) => {\n      start ||= now;\n      const settled = Math.floor(((now - start) / duration) * children.length);\n      if (settled >= children.length) return setFrame({ done: children, loose: \"\" });\n      if (now - last > 45) {\n        last = now;\n        // Only shuffle a few letters ahead. The rest wait as blanks.\n        const loose = [...children.slice(settled, settled + 9)].map((letter) => (/\\s/.test(letter) ? letter : glyphs[Math.floor(Math.random() * glyphs.length)])).join(\"\");\n        setFrame({ done: children.slice(0, settled), loose });\n      }\n      run.current = requestAnimationFrame(draw);\n    };\n    run.current = requestAnimationFrame(draw);\n  }, [children, duration, glyphs]);\n\n  React.useEffect(() => {\n    play();\n    return () => cancelAnimationFrame(run.current);\n  }, [play]);\n  return (\n    <span className={`nv-scramble ${className}`} onPointerEnter={hover ? play : undefined}>\n      <style href=\"nv-scramble\" precedence=\"novara\">{css}</style>\n      <span className=\"nv-scramble-ghost\">{children}</span>\n      <span style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>{children}</span>\n      <span aria-hidden=\"true\">{frame.done}<i>{frame.loose}</i></span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

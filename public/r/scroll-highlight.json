@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-highlight",
+  "type": "registry:ui",
+  "title": "Scroll highlight",
+  "categories": [
+    "text"
+  ],
+  "description": "A paragraph that lights up word by word at the pace you scroll.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/scroll-highlight.tsx",
+      "type": "registry:ui",
+      "target": "@ui/scroll-highlight.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface ScrollHighlightProps {\n  children: string;\n  as?: \"p\" | \"h2\" | \"blockquote\";\n  className?: string;\n}\n\nconst css = `\n.nv-slight { margin: 0; color: var(--novara-color-text); font: 300 clamp(1.625rem, 4.5vw, 3.25rem)/1.28 var(--novara-font-display); text-wrap: pretty; }\n.nv-slight span { opacity: calc(0.2 + 0.8 * clamp(0, (var(--p, 1) * (var(--of) + 4) - var(--n)) / 4, 1)); }\n@media (prefers-reduced-motion: reduce) { .nv-slight span { opacity: 1; } }`;\n\n/** A paragraph that lights up word by word at the pace you scroll. */\nexport function ScrollHighlight({ children, as: Element = \"p\", className = \"\" }: ScrollHighlightProps) {\n  const ref = React.useRef<HTMLElement>(null);\n  const words = children.split(\" \");\n  React.useEffect(() => {\n    const element = ref.current!;\n    let queued = 0;\n    // Measure against whichever box scrolls: the page, or a panel inside it.\n    let box: HTMLElement | null = element.parentElement;\n    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;\n    const read = () => {\n      queued = 0;\n      const text = element.getBoundingClientRect();\n      const inner = box && box !== document.body && box !== document.documentElement ? box.getBoundingClientRect() : { top: 0, height: window.innerHeight };\n      const from = inner.top + inner.height * 0.86;\n      const to = inner.top + inner.height * 0.42;\n      element.style.setProperty(\"--p\", String(Math.min(1, Math.max(0, (from - text.top) / (from - to + text.height * 0.6)))));\n    };\n    const queue = () => (queued ||= requestAnimationFrame(read));\n    read();\n    window.addEventListener(\"scroll\", queue, { passive: true, capture: true });\n    window.addEventListener(\"resize\", queue);\n    return () => {\n      cancelAnimationFrame(queued);\n      window.removeEventListener(\"scroll\", queue, { capture: true });\n      window.removeEventListener(\"resize\", queue);\n    };\n  }, [children]);\n  return React.createElement(\n    Element,\n    { ref, className: `nv-slight ${className}`, style: { \"--of\": words.length } as React.CSSProperties },\n    <style key=\"css\" href=\"nv-scroll-highlight\" precedence=\"novara\">{css}</style>,\n    ...words.map((word, index) => <React.Fragment key={index}><span style={{ \"--n\": index } as React.CSSProperties}>{word}</span>{index < words.length - 1 ? \" \" : \"\"}</React.Fragment>),\n  );\n}\n"
+    }
+  ]
+}

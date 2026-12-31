@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { ITEMS } from "../lib/catalogue";
+import { FAMILIES, ITEMS } from "../lib/catalogue";
 import { SITE_URL } from "../lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL }, ...ITEMS.map((item) => ({ url: `${SITE_URL}/components/${item.name}` }))];
+  return [{ url: SITE_URL }, { url: `${SITE_URL}/builder` }, ...FAMILIES.map((family) => ({ url: `${SITE_URL}/${family.slug}` })), ...ITEMS.map((item) => ({ url: `${SITE_URL}/components/${item.name}` }))];
 }

@@ -15,7 +15,7 @@ const css = `
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   box-sizing: border-box; min-height: 2.75rem; padding: 0 1.125rem;
   border: 1px solid transparent; border-radius: var(--novara-radius-md);
-  font: 500 var(--novara-text-base)/1 var(--novara-font-body); cursor: pointer; user-select: none;
+  font: 500 var(--novara-text-base)/1 var(--novara-font-body); cursor: pointer; user-select: none; -webkit-user-select: none; text-decoration: none;
   transition: background-color 180ms, border-color 180ms, color 180ms, transform 180ms var(--novara-ease);
 }
 .nv-button[data-size="sm"] { min-height: 2.125rem; padding: 0 0.75rem; font-size: var(--novara-text-sm); }
@@ -69,3 +69,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     </>
   );
 });
+
+export interface LinkButtonProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}
+
+/** A real link that looks like a button. Use it when the press goes somewhere. */
+export function LinkButton({ variant = "primary", size = "md", className = "", children, ...rest }: LinkButtonProps) {
+  return (
+    <>
+      <style href="nv-button" precedence="novara">{css}</style>
+      <a {...rest} className={`nv-button ${className}`} data-variant={variant} data-size={size}>
+        <span className="nv-button-label">{children}</span>
+      </a>
+    </>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "type": "registry:ui",
+  "title": "Text reveal",
+  "categories": [
+    "text"
+  ],
+  "description": "Words climb out of their own line the first time they are seen.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/text-reveal.tsx",
+      "type": "registry:ui",
+      "target": "@ui/text-reveal.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface TextRevealProps {\n  children: string;\n  as?: \"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\";\n  /** Rise by the word or by the letter. */\n  by?: \"word\" | \"letter\";\n  /** Milliseconds between one piece and the next. */\n  stagger?: number;\n  className?: string;\n  /** Inline styles, such as a size. */\n  style?: React.CSSProperties;\n}\n\nconst css = `\n.nv-treveal-clip { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.04em 0.16em; margin: -0.08em -0.04em -0.16em; }\n.nv-treveal-clip i { display: inline-block; font-style: inherit; white-space: pre; }\n.nv-treveal[data-wait] i { transform: translateY(120%) rotate(5deg); }\n.nv-treveal[data-go] i { transition: transform 1000ms calc(var(--n) * var(--gap)) var(--novara-ease); }`;\n\n/** Words climb out of their own line the first time they are seen. Without JavaScript they are simply there. */\nexport function TextReveal({ children, as: Element = \"p\", by = \"word\", stagger = by === \"word\" ? 60 : 22, className = \"\", style }: TextRevealProps) {\n  const ref = React.useRef<HTMLElement>(null);\n  const [state, setState] = React.useState<\"plain\" | \"wait\" | \"go\">(\"plain\");\n  React.useEffect(() => {\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    setState(\"wait\");\n    const watch = new IntersectionObserver(([entry]) => {\n      if (!entry?.isIntersecting) return;\n      watch.disconnect();\n      requestAnimationFrame(() => requestAnimationFrame(() => setState(\"go\")));\n    }, { threshold: 0.4 });\n    watch.observe(ref.current!);\n    return () => watch.disconnect();\n  }, [children]);\n  let n = 0;\n  const words = children.split(\" \");\n  return React.createElement(\n    Element,\n    { ref, className: `nv-treveal ${className}`, \"data-wait\": state === \"wait\" || undefined, \"data-go\": state === \"go\" || undefined, style: { ...style, \"--gap\": `${stagger}ms` } as React.CSSProperties },\n    <style key=\"css\" href=\"nv-text-reveal\" precedence=\"novara\">{css}</style>,\n    <span key=\"sr\" style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>{children}</span>,\n    <span key=\"words\" aria-hidden=\"true\">\n      {words.map((word, index) => (\n        <React.Fragment key={index}>\n          <span className=\"nv-treveal-clip\">{(by === \"word\" ? [word] : [...word]).map((piece, at) => <i key={at} style={{ \"--n\": n++ } as React.CSSProperties}>{piece}</i>)}</span>\n          {index < words.length - 1 ? \" \" : \"\"}\n        </React.Fragment>\n      ))}\n    </span>,\n  );\n}\n"
+    }
+  ]
+}

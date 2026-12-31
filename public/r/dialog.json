@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Dialog",
   "categories": [
-    "interface"
+    "overlays"
   ],
   "description": "A modal that traps focus, closes on Escape and returns you to where you were.",
   "registryDependencies": [

@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Tabs",
   "categories": [
-    "interface"
+    "data"
   ],
   "description": "Tabs with a sliding marker and full arrow-key support.",
   "registryDependencies": [

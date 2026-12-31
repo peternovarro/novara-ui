@@ -3,12 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CATEGORIES, ITEMS } from "../../../lib/catalogue";
+import { FAMILIES, familyOf, inFamily, isSection, ITEMS } from "../../../lib/catalogue";
+import { jsx } from "../../../lib/code";
 import { DOCS } from "../../../lib/docs";
 import { highlight } from "../../../lib/highlight";
+import { exportsOf, propTables } from "../../../lib/props";
+import { sample } from "../../../lib/samples";
 import { GITHUB_URL, installCommand } from "../../../lib/site";
 import { CopyButton, Install } from "../../copy";
-import { Demo } from "../../demos";
+import { PreviewFrame } from "../../preview-frame";
+import { Breadcrumbs } from "../../../src/components/breadcrumbs";
 
 type Params = { params: Promise<{ name: string }> };
 
@@ -33,12 +37,23 @@ async function Code({ code, language = "tsx", label }: { code: string; language?
   );
 }
 
+/** Two of everything is enough to show the shape. */
+const brief = (value: unknown): unknown =>
+  Array.isArray(value) ? value.slice(0, 2).map(brief)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, brief(entry)]))
+      : value;
+
 export default async function ComponentPage({ params }: Params) {
   const { name } = await params;
   const index = ITEMS.findIndex((entry) => entry.name === name);
   const item = ITEMS[index];
   const doc = DOCS[name];
   if (!item || !doc) notFound();
+  const family = familyOf(item);
+  const tables = doc.props ? [{ name: "Props", props: doc.props, also: undefined }] : name === "theme" ? [] : propTables(item.files[0]!);
+  const parts = name === "theme" ? [] : exportsOf(item.files[0]!);
+  const usage = doc.usage ?? jsx(name, brief(sample(name)) as Record<string, unknown>);
+  const example = parts.length ? `import { ${parts.join(", ")} } from "@/components/ui/${name}";\n\n${usage}` : usage;
   const sources = await Promise.all(
     item.files.map(async (file) => ({ file, code: await readFile(path.join(process.cwd(), "src", file.replace(/^src\//, "")), "utf8") })),
   );
@@ -48,36 +63,37 @@ export default async function ComponentPage({ params }: Params) {
   return (
     <div className="docs">
       <nav className="sidebar" aria-label="Components">
-        {CATEGORIES.map((category) => (
-          <div key={category.value}>
-            <p>{category.label}</p>
-            <ul>
-              {ITEMS.filter((entry) => entry.category === category.value).map((entry) => (
-                <li key={entry.name}><Link href={`/components/${entry.name}`} aria-current={entry.name === name ? "page" : undefined}>{entry.title}</Link></li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ul>
+          {FAMILIES.map((entry) => (
+            <li key={entry.slug} data-on={entry === family || undefined}>
+              <Link href={`/${entry.slug}`}>{entry.label}</Link>
+              {entry === family ? (
+                <ul>{inFamily(entry.slug).map((other) => <li key={other.name}><Link href={`/components/${other.name}`} aria-current={other.name === name ? "page" : undefined}>{other.title}</Link></li>)}</ul>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </nav>
       <main id="main" className="doc">
+        <Breadcrumbs linkAs={Link} items={[{ label: "All", href: "/" }, ...(family ? [{ label: family.label, href: `/${family.slug}` }] : []), { label: item.title }]} />
         <h1>{item.title}</h1>
         <p className="lead">{item.description}</p>
-        <div id="preview" className="preview"><Demo name={name} /></div>
+        <PreviewFrame name={name} section={isSection(item)} />
 
         <h2>Install</h2>
         <Install command={installCommand(name)} />
 
         <h2>Use</h2>
-        <Code code={doc.usage} label="Example" />
+        <Code code={example} label="Example" />
 
-        {doc.props ? (
-          <>
-            <h2>Props</h2>
-            <div className="props" tabIndex={0} role="region" aria-label="Props">
+        {tables.map((table, at) => (
+          <section key={table.name} aria-label={table.name}>
+            {at ? <h3><code>{table.name}</code></h3> : <h2>Props</h2>}
+            <div className="props" tabIndex={0} role="region" aria-label={`${table.name} table`}>
               <table>
                 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
                 <tbody>
-                  {doc.props.map((prop) => (
+                  {table.props.map((prop) => (
                     <tr key={prop.name}>
                       <th scope="row"><code>{prop.name}</code></th>
                       <td><code>{prop.type}</code></td>
@@ -88,8 +104,9 @@ export default async function ComponentPage({ params }: Params) {
                 </tbody>
               </table>
             </div>
-          </>
-        ) : null}
+            {table.also ? <p className="quiet">{table.also}</p> : null}
+          </section>
+        ))}
 
         {doc.notes ? <><h2>Good to know</h2><ul className="notes">{doc.notes.map((note) => <li key={note}>{note}</li>)}</ul></> : null}
 

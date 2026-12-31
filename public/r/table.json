@@ -4,7 +4,7 @@
   "type": "registry:ui",
   "title": "Table",
   "categories": [
-    "interface"
+    "data"
   ],
   "description": "A captioned table with sortable columns and an empty state.",
   "registryDependencies": [
