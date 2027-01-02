@@ -377,6 +377,16 @@ export const SAMPLES = {
     join: { text: "First time?", label: "Make an account", href: "#join" },
     image: PHOTOS.lighthouse,
   } satisfies UI.SignInProps,
+  goal: {
+    title: "A new engine for the Maud",
+    text: "She has carried the post since 1962 and she would like to carry on.",
+    value: 6240,
+    target: 10000,
+    format: { style: "currency", currency: "GBP" },
+    milestones: [{ at: 2500, label: "A new propeller" }, { at: 5000, label: "The gearbox" }, { at: 10000, label: "The whole engine" }],
+    cta: { label: "Give something", href: "#give" },
+    note: "212 people so far.",
+  } satisfies UI.GoalProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -410,6 +420,7 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   "review-summary": { headline: "What passengers say" },
   areas: {},
   "plan-table": { headline: "Which ticket is yours?" },
+  goal: {},
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

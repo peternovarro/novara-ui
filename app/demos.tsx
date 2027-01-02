@@ -6,6 +6,8 @@ import {
   InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, NotificationBell, type Notice, Odometer, OfflineNotice, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, ReceiptProvider, Redact,
   Scramble, ScrollHighlight, Section, Select, Sheet, SideNav, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, TabBar, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
   TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
+  ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
+  type ActivityEntry, type BoardCard,
 } from "../src";
 import { FRAMES, PHOTOS, sample, SAMPLES } from "../lib/samples";
 import { Block, isBlock } from "./blocks";
@@ -402,6 +404,64 @@ function SideNavDemo() {
   );
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const GUSTS = [12, 18, 15, 24, 34, 29, 21, 16];
+function WindDemo() {
+  const scale = chartScale(0, 40);
+  const labels = GUSTS.map((_, index) => `${String(index * 3).padStart(2, "0")}:00`);
+  return (
+    <Chart title="Gusts at the pier" text="Knots, yesterday. A chart of our own, drawn inside the frame." table={{ head: ["", "Knots"], rows: labels.map((label, index) => [label, String(GUSTS[index])]) }}>
+      <ChartPlot bands name="Gusts at the pier" labels={labels} scale={scale} side={String} read={(at) => [{ name: "knots", value: String(GUSTS[at]), colour: chartColour(0) }]}>
+        {() => GUSTS.map((gust, index) => <svg key={index} className="gust" viewBox="0 0 24 24" aria-hidden="true" style={{ top: `${scale.place(gust)}%`, left: `${((index + 0.5) / GUSTS.length) * 100}%`, color: chartColour(0), rotate: `${index * 23 - 60}deg` }}><path d="M12 3l6 17-6-4-6 4z" fill="currentColor" /></svg>)}
+      </ChartPlot>
+    </Chart>
+  );
+}
+
+/** A year of bookings made up from the day number, so it is the same every time. Busy at weekends and in summer. */
+const BOOKINGS = Array.from({ length: 371 }, (_, index) => {
+  const day = new Date(Date.UTC(2026, 11, 28) + index * 86400000);
+  const summer = Math.max(0, Math.sin(((index - 80) / 365) * Math.PI * 2)) * 16;
+  const weekend = [0, 6].includes(day.getUTCDay()) ? 9 : 0;
+  const chance = Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1;
+  return { date: day.toISOString().slice(0, 10), value: chance < 0.22 ? 0 : Math.round((summer + weekend + 3) * chance) };
+});
+
+const DOINGS: Omit<ActivityEntry, "id" | "at">[] = [
+  { who: "Ines Duarte", did: "sold the last seat on", what: { label: "the 17:30", href: "#boat" }, icon: "tag" },
+  { who: "Tom Okafor", did: "put the kettle on", icon: "check" },
+  { who: "Bea Lindqvist", did: "left a note on", what: { label: "Berth 2" }, icon: "message", note: "Seal asleep on the steps. Use the other ladder." },
+];
+function FeedDemo() {
+  const [entries, setEntries] = React.useState<ActivityEntry[] | null>(null);
+  React.useEffect(() => {
+    const ago = (hours: number) => new Date(Date.now() - hours * 3600000).toISOString();
+    setEntries([
+      { id: "a", who: "Bea Lindqvist", did: "moved", what: { label: "the Maud", href: "#maud" }, at: ago(0.2), icon: "boat" },
+      { id: "b", who: "Tom Okafor", did: "left a note on", what: { label: "Berth 4", href: "#berth" }, at: ago(0.9), icon: "message", note: "The ring is loose again. I have tied her twice." },
+      { id: "c", who: "Ines Duarte", did: "finished", what: { label: "the June timetable" }, at: ago(26), icon: "check" },
+      { id: "d", who: "Wen Li", did: "paid for", what: { label: "a season ticket" }, at: ago(29), icon: "card" },
+    ]);
+  }, []);
+  if (!entries) return null;
+  const more = entries.length - 4;
+  return (
+    <div className="stack wide start feed-demo">
+      <Button size="sm" variant="secondary" disabled={more >= DOINGS.length} onClick={() => setEntries([...entries, { ...DOINGS[more]!, id: `new${more}`, at: new Date().toISOString() }])}>Something happens</Button>
+      <ActivityFeed entries={entries} />
+    </div>
+  );
+}
+
+const JOBS: BoardCard[] = [
+  { id: "1", column: "todo", tag: "Paint", title: "New name on the stern", text: "She is the Maud, not the Mud.", who: { name: "Ines Duarte" } },
+  { id: "2", column: "todo", tag: "Rigging", title: "Splice the spare line", who: { name: "Tom Okafor" } },
+  { id: "3", column: "todo", tag: "Engine", title: "Order a water pump" },
+  { id: "4", column: "doing", tag: "Hull", title: "Scrape and seal below the line", text: "Dry weather until Thursday.", who: { name: "Bea Lindqvist" } },
+  { id: "5", column: "doing", tag: "Electrics", title: "Mend the mast light", who: { name: "Wen Li" } },
+  { id: "6", column: "done", tag: "Engine", title: "Change the oil", who: { name: "Tom Okafor" } },
+];
+
 const TRIPS = ["Great Orra, 14 June", "North Holm, 2 July", "The Calf, 19 July"];
 function UndoDemo() {
   const undoable = useUndo();
@@ -559,6 +619,15 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   "side-nav": SideNavDemo,
   "cta-bar": () => <div className="phone-demo"><img {...PHOTOS.winter} /><CtaBar inline note="Open until 18:00" quick={[{ label: "Call", href: "#call", icon: "phone" }, { label: "Message", href: "#message", icon: "message" }]} primary={{ label: "Book a visit", href: "#book" }} /></div>,
   "footer-reveal": () => <Scroller label="Reveal footer preview"><div className="scroll-page"><p className="big-word">Keep going</p></div><Block block="footer-reveal" props={sample("footer-reveal")!} /></Scroller>,
+  chart: WindDemo,
+  "line-chart": () => <LineChart title="Passengers" text="Both boats, by month" labels={MONTHS} series={[{ name: "This year", values: [820, 910, 1340, 2210, 3050, 4120, 5380, 5610, 3720, 2480, 1290, 1060] }, { name: "Last year", values: [760, 880, 1190, 1870, 2640, 3480, 4310, 4650, 3150, 1940, 1120, 940] }]} />,
+  "bar-chart": () => <div className="stack wide charts-demo"><BarChart title="Tickets sold" text="Last week, all crossings" labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]} series={[{ name: "Tickets", values: [120, 98, 134, 160, 310, 480, 420] }]} highlight="Sat" target={{ label: "Break even", value: 150 }} /><BarChart layout="rows" title="Where people get off" labels={["Great Orra", "North Holm", "The Calf", "Little Skerry, when the tide allows"]} series={[{ name: "People", values: [5210, 2380, 1140, 260] }]} /></div>,
+  sparkline: () => <ul className="demo-list spark-demo"><li><span>Great Orra</span><Sparkline values={[40, 44, 41, 52, 58, 62]} label="Up from 40 to 62" /><b>62</b></li><li><span>North Holm</span><Sparkline values={[31, 29, 33, 30, 32, 31]} label="Level at about 31" /><b>31</b></li><li><span>The Calf</span><Sparkline values={[22, 24, 19, 17, 12, 9]} label="Down from 22 to 9" colour="var(--novara-color-danger)" /><b>9</b></li></ul>,
+  "stat-card": () => <div className="stats-demo"><StatCard label="Takings" value={48210} was={43900} versus="last month" format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }} trend={[31, 34, 33, 38, 43.9, 48.21]} href="#takings" /><StatCard label="Average wait" value={11} was={14} versus="last month" lowerIsBetter format={{ style: "unit", unit: "minute" }} trend={[16, 15, 17, 15, 14, 11]} /><StatCard label="Boats cancelled" value={4} was={2} versus="last month" lowerIsBetter trend={[1, 0, 3, 1, 2, 4]} /></div>,
+  "share-bar": () => <ShareBar title="Where the money goes" format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }} parts={[{ label: "Fuel", value: 41200 }, { label: "Crew", value: 36800 }, { label: "Repairs", value: 17500 }, { label: "Harbour dues", value: 9100 }, { label: "Soup", value: 2300 }]} />,
+  "calendar-heat": () => <CalendarHeat title="Bookings" text="Every day of 2027" unit={["booking", "bookings"]} days={BOOKINGS} />,
+  "activity-feed": FeedDemo,
+  board: () => <Board label="Boatyard jobs" columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "On the slip", limit: 2 }, { id: "done", title: "In the water" }]} cards={JOBS} />,
   sheet: SheetDemo,
   menu: MenuDemo,
   progress: ProgressDemo,

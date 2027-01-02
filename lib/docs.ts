@@ -820,4 +820,70 @@ run("harbour.jpg", async ({ report, signal }) => {
     location.assign("/account");
   }}
 />`, notes: ["It only collects the details. Checking them is a job for your server.", "Say that the pair did not match, never which half was wrong.", "Password managers recognise both fields."] },
+  chart: { usage: `const scale = chartScale(0, 40);
+
+<Chart title="Wind at the pier" text="Knots" table={{ head: ["", "Gusts"], rows: [["06:00", "18"], ["12:00", "34"]] }}>
+  <ChartPlot name="Wind at the pier" labels={["06:00", "12:00"]} scale={scale} side={String} read={(at) => [{ name: "knots", value: String([18, 34][at]), colour: chartColour(0) }]}>
+    {(at) => [18, 34].map((value, index) => <i key={index} className="gust" style={{ top: \`\${scale.place(value)}%\`, left: \`\${index * 100}%\` }} />)}
+  </ChartPlot>
+</Chart>`, notes: ["Line chart and Bar chart are made from this. Reach for it when neither is the right shape.", "chartColour gives five colours in an order that stays clear for people who do not see every colour. They come from --novara-chart-1 to 5 in the theme.", "Set --nv-plot-height to make the plot taller or shorter."] },
+  "line-chart": { usage: `<LineChart
+  title="Passengers"
+  text="Both boats, by month"
+  labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
+  series={[
+    { name: "This year", values: [820, 910, 1340, 2210, 3050, 4120] },
+    { name: "Last year", values: [760, 880, 1190, 1870, 2640, 3480] },
+  ]}
+/>`, notes: ["Two or three lines. With more, people stop being able to follow any of them, so draw several small charts instead.", "The side starts at zero unless you say otherwise.", "The curve never swings past a point, so it cannot show a high or a low that did not happen."] },
+  "bar-chart": { usage: `<BarChart
+  title="Tickets sold"
+  labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
+  series={[{ name: "Tickets", values: [120, 98, 134, 160, 310, 480, 420] }]}
+  highlight="Sat"
+/>
+
+// Long names read better lying down
+<BarChart layout="rows" title="Where people get off" labels={["Great Orra", "North Holm"]} series={[{ name: "People", values: [5210, 2380] }]} />`, notes: ["Bars always start at zero, because their length is what people compare.", "Sort rows by size unless the order means something, such as days of the week.", "Use stacked when the total is the point. It is hard to compare anything but the bottom piece."] },
+  sparkline: { usage: `<Sparkline values={[40, 44, 41, 52, 58, 62]} label="Up from 40 to 62 since January" />`, notes: ["It has no side and no numbers, so use it beside a figure, never instead of one.", "Each line fits itself to its own figures. Two of them side by side cannot be compared for height."] },
+  "stat-card": { usage: `<StatCard label="Crossings on time" value={0.964} was={0.941} versus="last month" format={{ style: "percent", maximumFractionDigits: 1 }} trend={[0.91, 0.93, 0.92, 0.94, 0.941, 0.964]} />
+
+// Down is good news here
+<StatCard label="Average wait" value={11} was={14} lowerIsBetter format={{ style: "unit", unit: "minute" }} />`, notes: ["The change is worked out from was, so it can never disagree with the number.", "Good and bad are shown by an arrow and a sign as well as a colour."] },
+  "share-bar": { usage: `<ShareBar
+  title="Where the money goes"
+  format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }}
+  parts={[
+    { label: "Fuel", value: 41200 },
+    { label: "Crew", value: 36800 },
+    { label: "Repairs", value: 17500 },
+    { label: "Soup", value: 4300 },
+  ]}
+/>`, notes: ["Put the biggest first. Past five pieces the rest are added together.", "A piece too thin for its number leaves it out. Every number is in the list underneath."] },
+  "calendar-heat": { usage: `<CalendarHeat
+  title="Bookings this year"
+  unit={["booking", "bookings"]}
+  days={[
+    { date: "2027-06-12", value: 14 },
+    { date: "2027-06-13", value: 31 },
+  ]}
+/>`, notes: ["On a phone it scrolls sideways and starts at the newest week.", "The arrow keys move a day or a week at a time, and each one is read out."] },
+  goal: { notes: ["Going past the target is fine. The water simply rises over the line.", "Keep the marks at least a tenth of the way apart, or their words will touch.", "It is drawn from the numbers you give it, so update them when they change."] },
+  "activity-feed": { usage: `<ActivityFeed
+  entries={[
+    { id: "1", who: "Bea Lindqvist", did: "moved", what: { label: "the Maud", href: "/boats/maud" }, at: "2027-06-14T09:30:00Z", icon: "boat" },
+    { id: "2", who: "Tom Okafor", did: "left a note on", what: { label: "Berth 4" }, at: "2027-06-14T08:10:00Z", note: "The ring is loose again." },
+  ]}
+/>`, notes: ["Add an entry to the list and it slides in at the top.", "Times are shown in the visitor's own time zone once the page has loaded."] },
+  board: { usage: `const [jobs, setJobs] = useState(firstJobs);
+
+<Board
+  label="Boatyard jobs"
+  columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "On the slip", limit: 2 }, { id: "done", title: "Back in the water" }]}
+  cards={jobs}
+  onChange={(next) => {
+    setJobs(next);
+    save(next);
+  }}
+/>`, notes: ["On a phone, rest a finger on a card to pick it up, or drag it by the handle straight away.", "A tap on the handle, or Enter on it, gives arrow buttons. Nobody has to drag to use it.", "limit only says so when a column is too full. It does not stop anyone."] },
 };

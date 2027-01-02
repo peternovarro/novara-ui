@@ -1,6 +1,6 @@
 # Novara UI
 
-127 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+137 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -36,7 +36,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | Carousels | Carousel, Coverflow, Card stack, Stories, Wheel carousel, Film strip, Drift carousel, Blinds, Carousel ring |
 | Galleries | Lightbox, Image accordion, Compare, Loupe |
 | Testimonials and logos | Quote spotlight, Quote wall, Logo wall, Review summary |
-| Numbers and people | Stat band, Team grid |
+| Numbers and people | Stat band, Team grid, Goal |
 | Pricing | Pricing, Price list, Estimate, Plan table |
 | Shop | Product grid, Product, Basket |
 | Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry, Areas covered |
@@ -54,7 +54,8 @@ npx shadcn@latest list peternovarro/novara-ui
 | Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop |
 | Toasts and notifications | Toast, Toast stack, Toast island, Undo toast, Receipt toast, Task tray, Notification bell |
 | Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
-| Tabs, tables and badges | Tabs, Table, Badge |
+| Tables, tabs and boards | Tabs, Table, Badge, Activity feed, Board |
+| Charts and figures | Chart frame, Line chart, Bar chart, Sparkline, Stat card, Share bar, Calendar heat |
 | Loading | Progress, Skeleton, Tide loader |
 | Theme and layout | Theme, Section, Icon |
 

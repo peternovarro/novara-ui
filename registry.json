@@ -850,6 +850,26 @@
       ]
     },
     {
+      "name": "goal",
+      "type": "registry:ui",
+      "title": "Goal",
+      "categories": [
+        "about"
+      ],
+      "description": "Money raised, miles walked or seats sold, as a tide coming in. The boat floats up with it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/goal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/goal.tsx"
+        }
+      ]
+    },
+    {
       "name": "pricing",
       "type": "registry:block",
       "title": "Pricing",
@@ -2062,6 +2082,183 @@
           "path": "src/components/badge.tsx",
           "type": "registry:ui",
           "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity feed",
+      "categories": [
+        "data"
+      ],
+      "description": "Who did what and when, newest first and gathered into days.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/activity-feed.tsx",
+          "type": "registry:ui",
+          "target": "@ui/activity-feed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "board",
+      "type": "registry:ui",
+      "title": "Board",
+      "categories": [
+        "data"
+      ],
+      "description": "Jobs in columns, to drag from one to the next with a mouse, a finger or the keyboard.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/board.tsx",
+          "type": "registry:ui",
+          "target": "@ui/board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart frame",
+      "categories": [
+        "charts"
+      ],
+      "description": "A title, a legend, a table to swap to and a plot that answers to touch and the arrow keys, ready for marks of your own.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "categories": [
+        "charts"
+      ],
+      "description": "How something has changed over time. Point, drag a finger or use the arrow keys to read any moment of it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "categories": [
+        "charts"
+      ],
+      "description": "How much of each, standing up for short names or lying down for long ones, side by side or piled up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "categories": [
+        "charts"
+      ],
+      "description": "A line the size of a word, to sit beside a number and show which way it has been going.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat card",
+      "categories": [
+        "charts"
+      ],
+      "description": "One number, whether it is going the right way, and the shape of how it got there.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "src/components/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share bar",
+      "categories": [
+        "charts"
+      ],
+      "description": "What a whole is made of, as one bar cut into pieces. Easier to read than a pie, and it fits on a phone.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/share-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/share-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-heat",
+      "type": "registry:ui",
+      "title": "Calendar heat",
+      "categories": [
+        "charts"
+      ],
+      "description": "A year of days at a glance, so busy weeks and quiet ones show themselves.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar-heat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar-heat.tsx"
         }
       ]
     },
