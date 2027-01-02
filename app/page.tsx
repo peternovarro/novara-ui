@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { COUNT, FAMILIES, GROUPS, inFamily, ITEMS } from "../lib/catalogue";
 import { FONTS, face } from "../lib/fonts";
@@ -22,6 +23,11 @@ const WIDE = ["split-flap", "image-accordion", "coverflow", "quote-spotlight", "
 
 /** A few names that look good shouting over each other. */
 const WALL = ["fraunces", "anton", "caveat", "unbounded", "bodoni-moda", "chomsky", "bagel-fat-one", "instrument-serif", "pixelify-sans", "shrikhand", "syne", "limelight", "ortica-linear", "rye"];
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 export default function HomePage() {
   return (
