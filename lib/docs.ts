@@ -760,4 +760,64 @@ run("harbour.jpg", async ({ report, signal }) => {
   drift: { notes: ["Pictures are shown wider than their frame, so choose ones with room at the sides.", "Use three to six. Each one is nearly a whole screen."] },
   blinds: { notes: ["It waits to be asked. Set every to have it turn by itself, and it gains a pause button.", "Use more slats for a wide banner and fewer for a card.", "With reduced motion the pictures fade instead."] },
   "carousel-ring": { notes: ["A short list goes round more than once, so the ring is always full.", "Set drift to 0 and it only moves when it is pushed."] },
+  icon: { usage: `<Icon name="calendar" />
+
+// On its own it needs a label
+<Icon name="heart" label="Saved" size={28} />
+
+// Or bring your own, drawn on a 24 by 24 grid
+<Icon name="M4 12h16" />`, notes: ["It takes its size and colour from the text around it unless you say otherwise.", "ICONS lists every name, for a picker."] },
+  "tab-bar": { usage: `<TabBar
+  current="/trips"
+  items={[
+    { label: "Home", href: "/", icon: "home" },
+    { label: "Trips", href: "/trips", icon: "boat", badge: 2 },
+    { label: "Map", href: "/map", icon: "map" },
+    { label: "You", href: "/account", icon: "user" },
+  ]}
+/>`, notes: ["Three to five places. A sixth belongs on one of the pages.", "It covers the bottom of the screen, so give the page 5rem of padding down there on phones.", "Hidden from tablets upwards unless you set always."] },
+  "side-nav": { usage: `<div style={{ display: "flex", height: "100dvh" }}>
+  <SideNav
+    brand="Harbour office"
+    current="/berths"
+    groups={[
+      { items: [{ label: "Today", href: "/", icon: "home" }, { label: "Berths", href: "/berths", icon: "boat", badge: 4 }] },
+      { title: "Money", items: [{ label: "Invoices", href: "/invoices", icon: "file" }] },
+    ]}
+  />
+  <main>…</main>
+</div>`, notes: ["It remembers being folded. Give each app its own storageKey.", "Folded, a name appears beside its icon when they point at it or reach it by keyboard."] },
+  "hero-letters": { notes: ["Every line is stretched to the full width, so a short word comes out taller than a long one.", "Heavy fonts show more of the picture. It asks for the boldest weight the heading font has.", "Choose a picture with plenty of colour all over. A pale sky makes letters disappear on a light page."] },
+  "hero-mosaic": { notes: ["Nine pictures fill it without repeats showing. Six is the least that looks good.", "It has a pause button, because anything that moves for more than five seconds needs one."] },
+  "hero-form": { usage: `<HeroForm
+  headline="A plumber by teatime"
+  image={{ src: "/van.webp", alt: "Our van outside a terraced house" }}
+  fields={[
+    { name: "job", label: "What is wrong?", kind: "select", options: ["A leak", "No hot water", "Something else"] },
+    { name: "postcode", label: "Postcode", placeholder: "BT7 1AA", autoComplete: "postal-code" },
+  ]}
+  submitLabel="See times"
+  action="/book"
+/>`, notes: ["With action the answers go into the address of the next page, so it works before any JavaScript has loaded.", "Ask for the least you can. One field is often enough."] },
+  "cta-bar": { usage: `<CtaBar
+  note="Open until 18:00"
+  quick={[
+    { label: "Call", href: "tel:+441632960104", icon: "phone" },
+    { label: "Message", href: "https://wa.me/441632960104", icon: "message" },
+  ]}
+  primary={{ label: "Book a visit", href: "/book" }}
+/>`, notes: ["It waits until they have scrolled a little. Change after to have it sooner or later.", "Use it or Tab bar, not both. They live in the same place."] },
+  "footer-reveal": { notes: ["If it is taller than the screen it moves only a little, so nothing is ever hidden.", "Leave the picture out for a plain dark footer."] },
+  "review-summary": { notes: ["The average is worked out from the counts, so the two can never disagree.", "Only show real reviews, and link to where they can be read in full."] },
+  areas: { notes: ["The check compares the first half of the postcode with your list. Nothing is sent anywhere.", "Give a place a link only if it has a page with something to say."] },
+  "plan-table": { notes: ["true is a tick, false is a dash, and anything in words is shown as it is.", "With a fixed header on the page, set --nv-plans-top to its height so the names stop underneath it."] },
+  "not-found": { notes: ["In Next.js, return it from app/not-found.tsx.", "Three to six links. Put the likeliest first."] },
+  "sign-in": { usage: `<SignIn
+  headline="Welcome back"
+  onSignIn={async ({ email, password }) => {
+    const reply = await fetch("/api/session", { method: "POST", body: JSON.stringify({ email, password }) });
+    if (!reply.ok) throw new Error("That email and password do not match.");
+    location.assign("/account");
+  }}
+/>`, notes: ["It only collects the details. Checking them is a job for your server.", "Say that the pair did not match, never which half was wrong.", "Password managers recognise both fields."] },
 };

@@ -31,6 +31,7 @@ export const FAMILIES: Family[] = [
   { slug: "faqs", label: "FAQs", group: "sections", about: "Answers for six questions or sixty." },
   { slug: "calls-to-action", label: "Calls to action", group: "sections", about: "The last push before the footer." },
   { slug: "footers", label: "Footers", group: "sections", about: "How the page ends." },
+  { slug: "pages", label: "Whole pages", group: "sections", about: "The pages every site needs and nobody enjoys making." },
   { slug: "buttons", label: "Buttons", group: "components", about: "From an everyday button to ones that need holding or sliding." },
   { slug: "cards", label: "Cards", group: "components", about: "Surfaces that lean, turn over and tear." },
   { slug: "forms", label: "Forms", group: "components", about: "Fields with labels, help text and errors already wired up." },

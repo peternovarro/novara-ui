@@ -330,6 +330,53 @@ export const SAMPLES = {
       { ...PHOTOS.winter, title: "High Cabins" }, { ...PHOTOS.bay, title: "Calf Sands" }, { ...PHOTOS.lighthouse, title: "The Old Light" }, { ...PHOTOS.dusk, title: "The ridge" }, { ...PHOTOS.storm, title: "Open water" },
     ],
   } satisfies UI.CarouselRingProps,
+  "hero-letters": { as: "h2", lines: ["Somewhere", "by the sea"], image: PHOTOS.bay, sub: "Three islands, four boats a day, and nobody in a hurry.", primary: { label: "Plan a crossing", href: "#book" }, secondary: { label: "See the islands", href: "#islands" } } satisfies UI.HeroLettersProps,
+  "hero-mosaic": { as: "h2", headline: "Pack light. Stay longer.", sub: "Cabins, coves and one very good bakery, all a boat ride from the mainland.", primary: { label: "Find a cabin", href: "#cabins" }, secondary: { label: "Meet the islands", href: "#islands" }, images: [PHOTOS.harbour, PHOTOS.lighthouse, PHOTOS.bay, PHOTOS.stack, PHOTOS.pines, PHOTOS.ferry, PHOTOS.winter, PHOTOS.storm, PHOTOS.dusk] } satisfies UI.HeroMosaicProps,
+  "hero-form": {
+    as: "h2",
+    headline: "Which way are you going?",
+    sub: "Tell us the day and we will find you a boat.",
+    image: PHOTOS.stack,
+    fields: [
+      { name: "to", label: "Going to", kind: "select", options: ["Great Orra", "North Holm", "The Calf"] },
+      { name: "day", label: "Day", kind: "date" },
+      { name: "people", label: "People", kind: "number", placeholder: "2" },
+    ],
+    submitLabel: "Find a boat",
+    action: "#timetable",
+    note: "Free to change until the ramp lifts.",
+  } satisfies UI.HeroFormProps,
+  "footer-reveal": { brand: "Orra Ferries", headline: "Come aboard. The kettle is on.", contact: { label: "01632 960 104", href: "tel:+441632960104" }, columns: COLUMNS, image: PHOTOS.ferry, legal: "The Pier, Great Orra" } satisfies UI.FooterRevealProps,
+  "review-summary": {
+    counts: [261, 41, 9, 4, 3],
+    source: { label: "Read them all", href: "#reviews" },
+    mentions: [{ label: "Friendly crew", count: 142 }, { label: "On time", count: 97 }, { label: "Hot soup", count: 64 }, { label: "Good with dogs", count: 38 }, { label: "Easy to change", count: 31 }],
+    quote: { text: "We missed the boat by a minute and they rang the next one to save us two seats.", name: "Wen Li", when: "last August" },
+  } satisfies UI.ReviewSummaryProps,
+  areas: {
+    headline: "Where we deliver",
+    intro: "Parcels, prams and the odd piano, from the pier to your door.",
+    places: [{ name: "Great Orra", note: "Every day", href: "#great-orra" }, { name: "North Holm", note: "Monday to Saturday", href: "#north-holm" }, { name: "The Calf", note: "Tuesday and Friday", href: "#the-calf" }, { name: "Little Skerry", note: "When the tide allows" }],
+    postcodes: ["OR1", "OR2", "OR3", "OR7"],
+    cta: { label: "Ring the office", href: "tel:+441632960104" },
+  } satisfies UI.AreasProps,
+  "plan-table": {
+    plans: [{ name: "Day", price: "£22", cta: { label: "Buy", href: "#day" } }, { name: "Season", price: "£140", cta: { label: "Buy", href: "#season" }, featured: true }, { name: "Crew", price: "£290", cta: { label: "Buy", href: "#crew" } }],
+    groups: [
+      { title: "Getting across", rows: [{ label: "Crossings", values: ["Until midnight", "No limit", "No limit"] }, { label: "Bring a bike", values: [true, true, true] }, { label: "Bring a car", note: "Book from May to September.", values: [false, "Six a year", "No limit"] }] },
+      { title: "On board", rows: [{ label: "Upper deck", values: [true, true, true] }, { label: "Hot drinks", values: [false, true, true] }, { label: "A word with the skipper", note: "Weather allowing.", values: [false, false, true] }] },
+    ],
+  } satisfies UI.PlanTableProps,
+  "not-found": { as: "h2", links: [{ label: "Home", href: "#home" }, { label: "Timetable", href: "#timetable" }, { label: "Book a boat", href: "#book" }, { label: "Islands", href: "#islands" }, { label: "Contact", href: "#contact" }] } satisfies UI.NotFoundProps,
+  "sign-in": {
+    as: "h2",
+    headline: "Welcome aboard",
+    text: "Sign in to see your trips.",
+    others: [{ label: "Use a work account", href: "#work" }],
+    forgot: { label: "Forgotten it?", href: "#forgot" },
+    join: { text: "First time?", label: "Make an account", href: "#join" },
+    image: PHOTOS.lighthouse,
+  } satisfies UI.SignInProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -360,6 +407,9 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   drift: { bleed: true },
   blinds: {},
   "carousel-ring": { headline: "Postcards from the crew", bleed: true },
+  "review-summary": { headline: "What passengers say" },
+  areas: {},
+  "plan-table": { headline: "Which ticket is yours?" },
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

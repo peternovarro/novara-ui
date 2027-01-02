@@ -165,6 +165,15 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .demo-list { width: 100%; margin: 0; padding: 0; list-style: none; }
 .demo-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; border-bottom: 1px solid var(--novara-color-border); }
 .bell-demo { align-self: start; min-height: 24rem; justify-content: start; }
+.phone-demo { display: flex; flex-direction: column; width: min(24rem, 100%); overflow: hidden; border: 1px solid var(--novara-color-borderStrong); border-radius: 1.5rem; background: var(--novara-color-bg); }
+.phone-demo > img { display: block; width: 100%; height: 17rem; object-fit: cover; }
+.app-demo { display: flex; width: 100%; height: 30rem; background: var(--novara-color-bg); }
+.app-demo > p { display: grid; flex: 1; place-items: center; margin: 0; }
+@media (max-width: 47.99rem) { .app-demo { flex-direction: column; } }
+.icon-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 1.5rem 0.5rem; width: 100%; margin: 0; padding: 0.5rem 0; list-style: none; }
+.icon-demo li { display: grid; justify-items: center; gap: 0.5rem; }
+.icon-demo span { color: var(--novara-color-textMuted); font-size: 0.8125rem; font-weight: 500; }
+.scroll-page { display: grid; place-items: center; height: 32rem; background: var(--novara-color-bg); }
 .code-chip { padding: 0.75rem 1.25rem; border: 1px dashed var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); font-size: 1.375rem; letter-spacing: 0.08em; }
 .slide-demo { width: min(21rem, 100%); }
 .slide-demo > :first-child { width: 100%; }

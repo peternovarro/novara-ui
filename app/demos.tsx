@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import {
-  Badge, BasketButton, BasketProvider, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, Contents, ContourField, CopyButton, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton,
+  Badge, BasketButton, BasketProvider, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, Contents, ContourField, CopyButton, CtaBar, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton, Icon, ICONS,
   InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, NotificationBell, type Notice, Odometer, OfflineNotice, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, ReceiptProvider, Redact,
-  Scramble, ScrollHighlight, Section, Select, Sheet, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
+  Scramble, ScrollHighlight, Section, Select, Sheet, SideNav, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, TabBar, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
   TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
 } from "../src";
 import { FRAMES, PHOTOS, sample, SAMPLES } from "../lib/samples";
@@ -379,6 +379,29 @@ function ProductDemo() {
   return <Section><Product {...print} onAdd={async ({ name, choices, price, image }) => { await wait(500); add({ name, price, image, detail: Object.values(choices).join(", ") }); }} /></Section>;
 }
 
+function TabBarDemo() {
+  const [at, setAt] = React.useState("#trips");
+  return (
+    <div className="phone-demo">
+      <img {...PHOTOS.harbour} />
+      <TabBar inline current={at} onSelect={setAt} items={[{ label: "Home", href: "#home", icon: "home" }, { label: "Trips", href: "#trips", icon: "boat", badge: 2 }, { label: "Map", href: "#map", icon: "map" }, { label: "Saved", href: "#saved", icon: "heart" }, { label: "You", href: "#you", icon: "user" }]} />
+    </div>
+  );
+}
+
+function SideNavDemo() {
+  const [at, setAt] = React.useState("#berths");
+  return (
+    <div className="app-demo">
+      <SideNav brand="Harbour office" storageKey="demo-side" current={at} onSelect={setAt} groups={[
+        { items: [{ label: "Today", href: "#today", icon: "sun" }, { label: "Berths", href: "#berths", icon: "boat", badge: 4 }, { label: "Calendar", href: "#calendar", icon: "calendar" }] },
+        { title: "Money", items: [{ label: "Invoices", href: "#invoices", icon: "file" }, { label: "Reports", href: "#reports", icon: "chart" }] },
+      ]} foot={{ label: "Bea Lindqvist", text: "Harbour master", href: "#account" }} />
+      <p className="big-word">{at.slice(1, 2).toUpperCase() + at.slice(2)}</p>
+    </div>
+  );
+}
+
 const TRIPS = ["Great Orra, 14 June", "North Holm, 2 July", "The Calf, 19 July"];
 function UndoDemo() {
   const undoable = useUndo();
@@ -531,6 +554,11 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   "task-tray": () => <TaskTrayProvider><TaskButtons /></TaskTrayProvider>,
   "notification-bell": BellDemo,
   "offline-notice": OfflineDemo,
+  icon: () => <ul className="icon-demo">{ICONS.map((name) => <li key={name}><Icon name={name} size={26} /><span>{name}</span></li>)}</ul>,
+  "tab-bar": TabBarDemo,
+  "side-nav": SideNavDemo,
+  "cta-bar": () => <div className="phone-demo"><img {...PHOTOS.winter} /><CtaBar inline note="Open until 18:00" quick={[{ label: "Call", href: "#call", icon: "phone" }, { label: "Message", href: "#message", icon: "message" }]} primary={{ label: "Book a visit", href: "#book" }} /></div>,
+  "footer-reveal": () => <Scroller label="Reveal footer preview"><div className="scroll-page"><p className="big-word">Keep going</p></div><Block block="footer-reveal" props={sample("footer-reveal")!} /></Scroller>,
   sheet: SheetDemo,
   menu: MenuDemo,
   progress: ProgressDemo,
@@ -559,7 +587,7 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
 
 /** Demos that keep some space around them. Everything else that is a section, or listed here as full, runs to the edges. */
 const PADDED = new Set(["stories", "consent", "pagination", "dock", "loupe"]);
-const FULL = new Set(["lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
+const FULL = new Set(["side-nav", "lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
 /** Navigation is shown over a page, because that is where it lives. */
 const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
 /** These hold a drawing context, and phones allow only a few, so they are taken down again when they are far away. */

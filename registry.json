@@ -156,6 +156,46 @@
       ]
     },
     {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "categories": [
+        "navigation"
+      ],
+      "description": "The bar at the bottom of a phone, under the thumb. The mark slides to wherever they go.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-nav",
+      "type": "registry:ui",
+      "title": "Side nav",
+      "categories": [
+        "navigation"
+      ],
+      "description": "A side menu for apps. It folds down to its icons when they want the room, and becomes a drop-down on a phone.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/side-nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/side-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "announcement",
       "type": "registry:ui",
       "title": "Announcement bar",
@@ -309,6 +349,65 @@
           "path": "src/components/hero-aperture.tsx",
           "type": "registry:ui",
           "target": "@ui/hero-aperture.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-letters",
+      "type": "registry:ui",
+      "title": "Letters hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "A few big words with a photograph behind them, seen only through the letters.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-letters.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-letters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-mosaic",
+      "type": "registry:ui",
+      "title": "Mosaic hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "Words beside a leaning wall of photographs that never stops rolling past.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-mosaic.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-mosaic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-form",
+      "type": "registry:ui",
+      "title": "Form hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "A photograph, a promise and the first question, so people start straight away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-form.tsx"
         }
       ]
     },
@@ -693,6 +792,25 @@
       ]
     },
     {
+      "name": "review-summary",
+      "type": "registry:ui",
+      "title": "Review summary",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "The score, how it breaks down, what people mention most, and one review worth reading.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/review-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/review-summary.tsx"
+        }
+      ]
+    },
+    {
       "name": "stat-band",
       "type": "registry:ui",
       "title": "Stat band",
@@ -788,6 +906,25 @@
           "path": "src/components/estimate.tsx",
           "type": "registry:ui",
           "target": "@ui/estimate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-table",
+      "type": "registry:ui",
+      "title": "Plan table",
+      "categories": [
+        "pricing"
+      ],
+      "description": "Every plan side by side, feature by feature. The names stay in view as the list goes by.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/plan-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/plan-table.tsx"
         }
       ]
     },
@@ -958,6 +1095,25 @@
       ]
     },
     {
+      "name": "areas",
+      "type": "registry:ui",
+      "title": "Areas covered",
+      "categories": [
+        "contact"
+      ],
+      "description": "Where you work, with a quick check for anyone who only wants to know about their own street.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/areas.tsx",
+          "type": "registry:ui",
+          "target": "@ui/areas.tsx"
+        }
+      ]
+    },
+    {
       "name": "event-list",
       "type": "registry:ui",
       "title": "Event list",
@@ -1113,6 +1269,26 @@
       ]
     },
     {
+      "name": "cta-bar",
+      "type": "registry:ui",
+      "title": "Call bar",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "Call, message or book, always under the thumb. It gets out of the way of the footer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "footer",
       "type": "registry:block",
       "title": "Footer",
@@ -1147,6 +1323,64 @@
           "path": "src/components/footer-giant.tsx",
           "type": "registry:ui",
           "target": "@ui/footer-giant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-reveal",
+      "type": "registry:ui",
+      "title": "Reveal footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "The page lifts like a curtain and the footer is already there behind it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer-reveal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:ui",
+      "title": "Not found",
+      "categories": [
+        "pages"
+      ],
+      "description": "For the page that is not there. A radar goes looking, and everywhere they might have meant turns up on it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/not-found.tsx",
+          "type": "registry:ui",
+          "target": "@ui/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:ui",
+      "title": "Sign in",
+      "categories": [
+        "pages"
+      ],
+      "description": "Email, password and nothing in the way. Mistakes are explained, and the password can be shown.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/sign-in.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sign-in.tsx"
         }
       ]
     },
@@ -2229,6 +2463,25 @@
           "path": "src/components/section.tsx",
           "type": "registry:ui",
           "target": "@ui/section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "categories": [
+        "foundation"
+      ],
+      "description": "More than fifty line icons drawn to sit together, asked for by name so data can use them too.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icon.tsx"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # Novara UI
 
-114 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+127 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -29,22 +29,23 @@ npx shadcn@latest list peternovarro/novara-ui
 
 | Website sections | |
 | --- | --- |
-| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents |
+| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents, Tab bar, Side nav |
 | Banners and notices | Announcement bar, Cookie consent, Marquee, Offline notice |
-| Heroes | Hero, Split hero, Reel hero, Aperture hero |
+| Heroes | Hero, Split hero, Reel hero, Aperture hero, Letters hero, Mosaic hero, Form hero |
 | Features | Bento grid, Scrolling story, Timeline, Route steps |
 | Carousels | Carousel, Coverflow, Card stack, Stories, Wheel carousel, Film strip, Drift carousel, Blinds, Carousel ring |
 | Galleries | Lightbox, Image accordion, Compare, Loupe |
-| Testimonials and logos | Quote spotlight, Quote wall, Logo wall |
+| Testimonials and logos | Quote spotlight, Quote wall, Logo wall, Review summary |
 | Numbers and people | Stat band, Team grid |
-| Pricing | Pricing, Price list, Estimate |
+| Pricing | Pricing, Price list, Estimate, Plan table |
 | Shop | Product grid, Product, Basket |
-| Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry |
+| Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry, Areas covered |
 | Events and dates | Event list, Countdown |
 | News and articles | Journal, Article |
 | FAQs | FAQ, Searchable FAQ |
-| Calls to action | Lighthouse call to action, Photo call to action |
-| Footers | Footer, Giant footer |
+| Calls to action | Lighthouse call to action, Photo call to action, Call bar |
+| Footers | Footer, Giant footer, Reveal footer |
+| Whole pages | Not found, Sign in |
 
 | Components | |
 | --- | --- |
@@ -55,7 +56,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
 | Tabs, tables and badges | Tabs, Table, Badge |
 | Loading | Progress, Skeleton, Tide loader |
-| Theme and layout | Theme, Section |
+| Theme and layout | Theme, Section, Icon |
 
 | Effects | |
 | --- | --- |
