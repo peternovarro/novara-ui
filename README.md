@@ -1,6 +1,6 @@
 # Novara UI
 
-137 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+149 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -51,9 +51,9 @@ npx shadcn@latest list peternovarro/novara-ui
 | --- | --- |
 | Buttons | Button, Hold button, Slide to confirm, Ink button, Copy button |
 | Cards | Card, Tilt card, Flip card, Tear-off ticket |
-| Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop |
+| Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop, Calendar, Date picker, Date range, Combobox, Tags input, Segmented control, Password field, Slider, Swatches, Signature, Inline edit |
 | Toasts and notifications | Toast, Toast stack, Toast island, Undo toast, Receipt toast, Task tray, Notification bell |
-| Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
+| Overlays | Dialog, Sheet, Menu, Command menu, Tooltip, Popover |
 | Tables, tabs and boards | Tabs, Table, Badge, Activity feed, Board |
 | Charts and figures | Chart frame, Line chart, Bar chart, Sparkline, Stat card, Share bar, Calendar heat |
 | Loading | Progress, Skeleton, Tide loader |

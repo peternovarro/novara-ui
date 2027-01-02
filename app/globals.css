@@ -117,6 +117,17 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .marquee-word { font: var(--novara-weight-display, 300) 2.5rem/1.2 var(--novara-font-display); white-space: nowrap; }
 .marquee-word.outline { color: var(--novara-color-accent); font-size: 1.5rem; }
 .form { width: min(22rem, 100%); }
+.calendar-demo { width: min(23rem, 100%); }
+.calendar-demo .quiet { margin: 0.75rem 0 0; text-align: center; }
+.gallery .calendar-demo .quiet { display: none; }
+.gallery .stage[data-demo="calendar"] { align-items: start; }
+.fields-demo { display: grid; gap: 1.5rem; }
+.fields-demo > * { min-width: 0; }
+.popover-demo { display: grid; gap: 1rem; min-width: 14rem; }
+.sign-demo { display: grid; justify-items: start; gap: 0.5rem; width: min(30rem, 100%); }
+.edit-demo { width: min(28rem, 100%); }
+.edit-demo h3 { margin: 0 0 1rem; font: var(--novara-weight-display) 2.5rem/1.15 var(--novara-font-display); }
+.edit-demo > div { font-size: var(--novara-text-lg); font-weight: 500; line-height: 1.55; }
 .tabs-demo { width: min(24rem, 100%); min-height: 9rem; }
 .table-demo { width: min(34rem, 100%); }
 .stage .card-demo { width: 17rem; }

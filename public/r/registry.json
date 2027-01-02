@@ -1801,6 +1801,240 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "categories": [
+        "forms"
+      ],
+      "description": "A month of days to choose from. Swipe it, use the arrow keys, or jump straight to a far-off year.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "categories": [
+        "forms"
+      ],
+      "description": "A date to type or to pick. It understands 14/6, 14 June and tomorrow.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/calendar",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:ui",
+      "title": "Date range",
+      "categories": [
+        "forms"
+      ],
+      "description": "Arrive and leave. It counts the nights and will not book across one that is taken.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/calendar",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/date-range.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "categories": [
+        "forms"
+      ],
+      "description": "A list you can type into, for when there are too many choices to scroll through.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags input",
+      "categories": [
+        "forms"
+      ],
+      "description": "Several short answers in one box, such as names, skills or email addresses. Paste a whole list and it splits itself up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tags-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tags-input.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "categories": [
+        "forms"
+      ],
+      "description": "Two to five short choices side by side, with a marker that slides between them.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/segmented.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "categories": [
+        "forms"
+      ],
+      "description": "A password box that can be read back, with plain advice on making it harder to guess and a padlock that shuts when it is good enough.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "categories": [
+        "forms"
+      ],
+      "description": "One number on a bar big enough to hold its own words, for a thumb rather than a pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:ui",
+      "title": "Swatches",
+      "categories": [
+        "forms"
+      ],
+      "description": "Colours and materials to choose between, with the name always written out.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/swatches.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swatches.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:ui",
+      "title": "Signature",
+      "categories": [
+        "forms"
+      ],
+      "description": "Sign with a finger, a pen or a mouse, in ink that thins as you speed up. Anyone who cannot draw can type instead.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/signature.tsx",
+          "type": "registry:ui",
+          "target": "@ui/signature.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "categories": [
+        "forms"
+      ],
+      "description": "Words that turn into a box when pressed, in the same place and the same type.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -2025,6 +2259,25 @@
           "path": "src/components/tooltip.tsx",
           "type": "registry:ui",
           "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A small panel beside the button that opened it, for a few settings or a bit more detail.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
         }
       ]
     },

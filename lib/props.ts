@@ -43,6 +43,7 @@ const PLAIN: Record<string, string> = {
   onValueChange: "Runs on every change.",
   description: "Help text.",
   error: "Marks it invalid and shows the message.",
+  required: "Must be filled in before the form is sent.",
   length: "Number of digits.",
   min: "Lowest value.",
   max: "Highest value.",

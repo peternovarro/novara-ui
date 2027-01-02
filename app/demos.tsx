@@ -6,6 +6,7 @@ import {
   InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, NotificationBell, type Notice, Odometer, OfflineNotice, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, ReceiptProvider, Redact,
   Scramble, ScrollHighlight, Section, Select, Sheet, SideNav, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, TabBar, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
   TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
+  Calendar, Combobox, DatePicker, DateRange, dayWords, InlineEdit, PasswordField, Popover, Segmented, Signature, type SignatureValue, Slider, Swatches, TagsInput,
   ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
   type ActivityEntry, type BoardCard,
 } from "../src";
@@ -406,6 +407,96 @@ function SideNavDemo() {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const GUSTS = [12, 18, 15, 24, 34, 29, 21, 16];
+/** The same made-up timetable every time: no boats on a Tuesday, dearer at the weekend. */
+const weekday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
+const fare = (date: string) => [34, 22, 0, 22, 24, 29, 34][weekday(date)]!;
+const taken = (date: string) => [11, 12, 23].includes(Number(date.slice(8)));
+const HARBOURS = [
+  { value: "orra", label: "Great Orra", text: "North pier, by the lighthouse", group: "Islands" },
+  { value: "holm", label: "North Holm", text: "The stone jetty", group: "Islands" },
+  { value: "calf", label: "The Calf", text: "Landing by small boat only", group: "Islands" },
+  { value: "skarv", label: "Skarvøy", text: "East quay", group: "Islands" },
+  { value: "merrin", label: "Little Merrin", text: "Closed until April", group: "Islands", disabled: true },
+  { value: "dunmore", label: "Dunmore", text: "Beside the railway station", group: "Mainland", keywords: "train car park" },
+  { value: "tarrow", label: "Port Tarrow", text: "Car ferry terminal", group: "Mainland", keywords: "car vehicle" },
+  { value: "eglise", label: "Saint-Église", text: "The old fishing harbour", group: "Mainland" },
+  { value: "kell", label: "Kellness", text: "Market pier", group: "Mainland" },
+];
+
+function CalendarDemo() {
+  const [day, setDay] = React.useState<string | null>(null);
+  return (
+    <div className="calendar-demo">
+      <Calendar label="Day of the crossing" min="today" isFree={(date) => fare(date) > 0} note={(date) => (fare(date) ? `£${fare(date)}` : undefined)} onValueChange={setDay} />
+      <p className="quiet" role="status">{day ? `${dayWords(day)}, £${fare(day)} each` : "No boats on a Tuesday."}</p>
+    </div>
+  );
+}
+
+function PopoverDemo() {
+  const [adults, setAdults] = React.useState(2);
+  const [children, setChildren] = React.useState(1);
+  return (
+    <Popover trigger={`${adults + children} ${adults + children === 1 ? "passenger" : "passengers"}`}>
+      {(close) => (
+        <div className="popover-demo">
+          <Stepper label="Adults" min={1} max={8} value={adults} onValueChange={setAdults} />
+          <Stepper label="Children" min={0} max={8} value={children} onValueChange={setChildren} />
+          <Button size="sm" onClick={close}>Done</Button>
+        </div>
+      )}
+    </Popover>
+  );
+}
+
+function SegmentedDemo() {
+  const [kind, setKind] = React.useState("return");
+  const words: Record<string, string> = { single: "£14. One crossing, any boat today.", return: "£24. Come back whenever you like this month.", day: "£22. Hop on and off until midnight." };
+  return (
+    <div className="form fields-demo">
+      <Segmented legend="Ticket" value={kind} onValueChange={setKind} options={[{ value: "single", label: "Single" }, { value: "return", label: "Return" }, { value: "day", label: "Day" }]} />
+      <p className="quiet">{words[kind]}</p>
+    </div>
+  );
+}
+
+function SliderDemo() {
+  return (
+    <div className="form fields-demo">
+      <Slider label="Cabin heating" min={5} max={25} defaultValue={18} format={(value) => `${value}°`} marks={[{ at: 5, label: "Frost" }, { at: 12, label: "Away" }, { at: 18, label: "Cosy" }, { at: 25, label: "Sauna" }]} />
+      <Slider label="Lamp" defaultValue={40} step={5} format={(value) => (value ? `${value}%` : "Off")} />
+    </div>
+  );
+}
+
+function SignatureDemo() {
+  const [signed, setSigned] = React.useState<SignatureValue | null>(null);
+  return (
+    <div className="sign-demo">
+      <Signature label="Sign for the keys to High Cabins" hint="Bea Lindqvist" onValueChange={setSigned} />
+      <Button size="sm" disabled={!signed}>Hand over the keys</Button>
+    </div>
+  );
+}
+
+function InlineEditDemo() {
+  return (
+    <div className="edit-demo">
+      <h3><InlineEdit label="Name of the boat" defaultValue="The Maud" onSave={(next) => new Promise((done, fail) => setTimeout(() => (/titanic/i.test(next) ? fail(new Error("The harbour master will not allow that one.")) : done()), 500))} /></h3>
+      <div><InlineEdit label="Notes" multiline optional placeholder="Add a note" defaultValue="Carried the post from 1962 until the bridge opened. Starts on the second pull." /></div>
+    </div>
+  );
+}
+
+function SwatchesDemo() {
+  return (
+    <div className="form fields-demo">
+      <Swatches legend="Colour" defaultValue="harbour" options={[{ value: "harbour", label: "Harbour blue", colour: "#2f5d7c" }, { value: "oilskin", label: "Oilskin", colour: "#d9a21b" }, { value: "deckchair", label: "Deckchair", colour: ["#f1ead9", "#b4442f"] }, { value: "moss", label: "Moss", colour: "#5c6b3c", soldOut: true }, { value: "soot", label: "Soot", colour: "#22252a" }, { value: "bone", label: "Bone", colour: "#eee6d6" }]} />
+      <Swatches legend="Lining" options={[{ value: "sea", label: "Evening sea", image: PHOTOS.dusk.src }, { value: "snow", label: "Snowfield", image: PHOTOS.winter.src }, { value: "light", label: "Lighthouse", image: PHOTOS.lighthouse.src }]} />
+    </div>
+  );
+}
+
 function WindDemo() {
   const scale = chartScale(0, 40);
   const labels = GUSTS.map((_, index) => `${String(index * 3).padStart(2, "0")}:00`);
@@ -605,6 +696,18 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   "otp-input": OtpDemo,
   "range-slider": RangeDemo,
   stepper: StepperDemo,
+  calendar: CalendarDemo,
+  "date-picker": () => <div className="form fields-demo"><DatePicker id="demo-sailing" label="When are you sailing?" description="Type it or pick it. No boats on a Tuesday." min="today" isFree={(date) => fare(date) > 0} quick={[{ label: "Tomorrow", in: 1 }, { label: "In a week", in: 7 }, { label: "In a month", in: 30 }]} /><DatePicker id="demo-born" label="Date of birth" max="today" placeholder="14 June 1984" /></div>,
+  "date-range": () => <div className="form"><DateRange legend="Your stay at High Cabins" shortest={2} isFree={(night) => !taken(night)} note={(night) => (taken(night) ? undefined : `£${fare(night) + 60}`)} summary={(from, _to, nights) => `£${Array.from({ length: nights }, (_, at) => fare(new Date(Date.parse(from) + at * 864e5).toISOString().slice(0, 10)) + 60).reduce((sum, price) => sum + price, 0)} for the cabin`} /></div>,
+  combobox: () => <div className="form fields-demo"><Combobox id="demo-from" label="Where from?" options={HARBOURS} defaultValue="dunmore" /><Combobox id="demo-to" label="Where to?" placeholder="Try typing eglise" options={HARBOURS} /></div>,
+  "tags-input": () => <div className="form fields-demo"><TagsInput id="demo-interests" label="What do you like?" defaultValue={["Lighthouses", "Wild swimming"]} suggestions={["Lighthouses", "Wild swimming", "Seabirds", "Long walks", "Old boats", "Cake", "Photography"]} most={6} /><TagsInput id="demo-guests" label="Who should get a ticket?" placeholder="name@example.com" check={(tag) => (/^\S+@\S+\.\S+$/.test(tag) ? undefined : `${tag} is not an email address.`)} /></div>,
+  segmented: SegmentedDemo,
+  "password-field": () => <div className="form"><PasswordField id="demo-password" label="Choose a password" avoid={["Bea Lindqvist"]} /></div>,
+  slider: SliderDemo,
+  swatches: SwatchesDemo,
+  signature: SignatureDemo,
+  "inline-edit": InlineEditDemo,
+  popover: PopoverDemo,
   rating: RatingDemo,
   "file-drop": () => <FileDrop label="Drop photos of the lost item" hint="Or tap to choose. Pictures up to 10 MB." accept="image/*" />,
   "toast-stack": () => <ToastStackProvider><StackToastButtons /></ToastStackProvider>,

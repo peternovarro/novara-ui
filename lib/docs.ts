@@ -886,4 +886,76 @@ run("harbour.jpg", async ({ report, signal }) => {
     save(next);
   }}
 />`, notes: ["On a phone, rest a finger on a card to pick it up, or drag it by the handle straight away.", "A tap on the handle, or Enter on it, gives arrow buttons. Nobody has to drag to use it.", "limit only says so when a column is too full. It does not stop anyone."] },
+  calendar: { usage: `<Calendar
+  label="Day of the crossing"
+  min="today"
+  isFree={(date) => !full.includes(date)}
+  note={(date) => prices[date]}
+  onValueChange={(date) => setDay(date)}
+/>`, notes: ["Days go in and out as YYYY-MM-DD, so a time zone can never move one by accident.", "Press the month or the year to change it. On a phone that opens the usual wheel.", "shiftDay, shiftMonth and dayWords come with it, for working with those days yourself."] },
+  "date-picker": { usage: `<DatePicker id="sailing" label="When are you sailing?" name="sailing" min="today" quick={[{ label: "Tomorrow", in: 1 }, { label: "In a week", in: 7 }]} />
+
+// A birthday: type it, or choose the year first
+<DatePicker id="born" label="Date of birth" max="today" />`, notes: ["On a phone it opens the calendar and leaves the keyboard away, so nothing is covered.", "The day and month are read in the order the locale writes them, so 6/7 is right in London and in New York.", "The form gets YYYY-MM-DD however it was typed."] },
+  "date-range": { usage: `<DateRange
+  legend="Your stay"
+  names={["arrive", "leave"]}
+  shortest={2}
+  isFree={(night) => !taken.includes(night)}
+  note={(night) => \`£\${rate(night)}\`}
+  summary={(from, to, nights) => \`£\${total(from, to)} for the cabin\`}
+/>
+
+// Hiring something by the day
+<DateRange legend="Boat hire" labels={["First day", "Last day"]} unit={["day", "days"]} inclusive />`, notes: ["A day when somebody else arrives can still be the day you leave.", "Two months side by side on a wide screen, one on a phone.", "Check the dates again on your server. Somebody else may have been quicker."] },
+  combobox: { usage: `<Combobox
+  id="port"
+  label="Where from?"
+  name="port"
+  options={[
+    { value: "orr", label: "Great Orra", text: "North pier", group: "Islands" },
+    { value: "dun", label: "Dunmore", group: "Mainland", keywords: "car park station" },
+  ]}
+/>`, notes: ["Accents do not matter: typing cafe finds Café.", "It gets shorter to stay clear of a phone keyboard and never covers what is being typed.", "With onCreate it offers to add whatever was typed."] },
+  "tags-input": { usage: `<TagsInput
+  id="guests"
+  label="Who should we send tickets to?"
+  name="guests"
+  check={(tag) => (/^\\S+@\\S+\\.\\S+$/.test(tag) ? undefined : \`\${tag} is not an email address.\`)}
+/>`, notes: ["Enter or a comma adds one. Anything that cannot be added stays in the box to be put right.", "Backspace picks out the last one first and removes it second, so nothing goes by accident."] },
+  segmented: { usage: `<Segmented legend="Ticket" name="ticket" options={[{ value: "single", label: "Single" }, { value: "return", label: "Return" }, { value: "day", label: "Day" }]} />`, notes: ["It changes something straight away. To switch between panels of content use Tabs.", "They are native radio buttons, so arrow keys and forms work as usual."] },
+  "password-field": { usage: `<PasswordField id="password" name="password" label="Choose a password" avoid={[name, email]} />
+
+// Signing in with one they already have
+<PasswordField id="password" name="password" label="Password" strength={false} />`, notes: ["It asks for length, not for a capital, a number and a symbol. That is what security advice now says too.", "The score is a guide for the person typing. Check the password again on your server, against a list of leaked ones if you can.", "Nothing typed here is sent or kept anywhere by the component."] },
+  slider: { usage: `<Slider label="Cabin heating" min={5} max={25} defaultValue={18} format={(value) => \`\${value}°\`} marks={[{ at: 5, label: "Frost" }, { at: 18, label: "Cosy" }]} onValueCommit={save} />`, notes: ["A finger pushes it along from where it was, so it never leaps. A tap goes straight there.", "Scrolling the page over it does not change it.", "Save from onValueCommit, which runs once, when it is let go."] },
+  swatches: { usage: `<Swatches
+  legend="Colour"
+  name="colour"
+  options={[
+    { value: "harbour", label: "Harbour blue", colour: "#2f5d7c" },
+    { value: "stripe", label: "Deckchair", colour: ["#f1ead9", "#b4442f"] },
+    { value: "moss", label: "Moss", colour: "#5c6b3c", soldOut: true },
+  ]}
+/>`, notes: ["Use image for a photograph of the cloth or the wood.", "Names matter: some people cannot tell the circles apart."] },
+  signature: { usage: `<Signature
+  label="Sign for the keys"
+  name="signature"
+  hint="Bea Lindqvist"
+  onValueChange={(signature) => setSigned(signature !== null)}
+/>`, notes: ["A drawn one comes out as SVG, sharp at any size. A typed one comes out as the name.", "Whether a signature like this is binding depends on the country and the document. Ask someone who knows."] },
+  "inline-edit": { usage: `<h2>
+  <InlineEdit label="Name of the boat" value={name} onSave={async (next) => {
+    await rename(next); // throw an Error and its message is shown
+    setName(next);
+  }} />
+</h2>`, notes: ["It takes its size and weight from whatever it sits in.", "Enter saves and Escape puts it back. If saving fails the words are kept."] },
+  popover: { usage: `<Popover trigger="2 passengers">
+  {(close) => (
+    <>
+      <Stepper label="Adults" />
+      <Button onClick={close}>Done</Button>
+    </>
+  )}
+</Popover>`, notes: ["It opens upwards when there is no room below, and nothing can cut it off.", "PopPanel is the floating part by itself. Date picker and Combobox are built on it.", "For a list of actions use Menu, and for anything that must be answered use Dialog."] },
 };
