@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Read at build time to make the props tables. It never reaches the browser.
   serverExternalPackages: ["typescript"],
+  // Where somebody lands who shortens the address of a component.
+  async redirects() {
+    return [{ source: "/components", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {

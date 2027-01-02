@@ -12,13 +12,13 @@ import { Headline } from "./headline";
 /** One from most families, in rows that fill the grid. */
 const PICKS = [
   "split-flap", "rain-glass",
-  "tear-ticket", "image-accordion",
+  "tear-ticket", "night-sky",
   "coverflow", "toast-stack",
-  "slide-confirm", "weight-wave", "caustics",
-  "card-stack", "quote-spotlight",
-  "marker", "range-slider",
+  "scratch-card", "slide-confirm", "weight-wave",
+  "wait-steps", "image-accordion",
+  "quote-spotlight", "range-slider",
 ];
-const WIDE = ["split-flap", "image-accordion", "coverflow", "quote-spotlight", "marker"];
+const WIDE = ["split-flap", "night-sky", "coverflow", "image-accordion", "quote-spotlight"];
 
 /** A few names that look good shouting over each other. */
 const WALL = ["fraunces", "anton", "caveat", "unbounded", "bodoni-moda", "chomsky", "bagel-fat-one", "instrument-serif", "pixelify-sans", "shrikhand", "syne", "limelight", "ortica-linear", "rye"];
