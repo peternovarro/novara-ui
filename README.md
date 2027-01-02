@@ -1,6 +1,6 @@
 # Novara UI
 
-176 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+187 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -30,7 +30,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | Website sections | |
 | --- | --- |
 | Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents, Tab bar, Side nav |
-| Banners and notices | Announcement bar, Cookie consent, Marquee, Offline notice |
+| Banners and notices | Announcement bar, Cookie consent, Marquee, Offline notice, Offer bar, Service status |
 | Heroes | Hero, Split hero, Reel hero, Aperture hero, Letters hero, Mosaic hero, Form hero |
 | Features | Bento grid, Scrolling story, Timeline, Route steps, Feature accordion |
 | Carousels | Carousel, Coverflow, Card stack, Stories, Wheel carousel, Film strip, Drift carousel, Blinds, Carousel ring |
@@ -40,9 +40,9 @@ npx shadcn@latest list peternovarro/novara-ui
 | Pricing | Pricing, Price list, Estimate, Plan table |
 | Shop | Product grid, Product, Basket, Shop the picture |
 | Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry, Areas covered |
-| Events and dates | Event list, Countdown, Schedule |
-| News and articles | Journal, Article, Front page |
-| FAQs | FAQ, Searchable FAQ, FAQ chat |
+| Events and dates | Event list, Countdown, Schedule, Month of events, Seat picker |
+| News and articles | Journal, Article, Front page, Read aloud, Archive |
+| FAQs | FAQ, Searchable FAQ, FAQ chat, Question pane, Was it helpful? |
 | Calls to action | Lighthouse call to action, Photo call to action, Call bar, Moving words |
 | Footers | Footer, Giant footer, Reveal footer, Horizon footer |
 | Whole pages | Not found, Sign in, Coming soon, Policy page |
@@ -56,7 +56,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | Overlays | Dialog, Sheet, Menu, Command menu, Tooltip, Popover, Hover card, Guided tour |
 | Tables, tabs and boards | Tabs, Table, Badge, Activity feed, Board |
 | Charts and figures | Chart frame, Line chart, Bar chart, Sparkline, Stat card, Share bar, Calendar heat |
-| Loading | Progress, Skeleton, Tide loader, Picture |
+| Loading | Progress, Skeleton, Tide loader, Picture, Wait steps, Page progress, Load more |
 | Theme and layout | Theme, Section, Icon |
 
 | Effects | |

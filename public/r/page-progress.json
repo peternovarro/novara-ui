@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-progress",
+  "type": "registry:ui",
+  "title": "Page progress",
+  "categories": [
+    "loading"
+  ],
+  "description": "A line along the top while the next page is on its way. Never shown for anything quick.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/page-progress.tsx",
+      "type": "registry:ui",
+      "target": "@ui/page-progress.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface PageProgressProps {\n  /** Something is loading. */\n  active: boolean;\n  /** How far it has got, from 0 to 1, if you know. Without it the bar moves quickly at first and then slows down, and never claims to be finished. */\n  value?: number;\n  /** Milliseconds to wait before showing anything, so a quick change does not flash. */\n  delay?: number;\n  /** Along the top of the window, or of whatever positioned element it is in. */\n  within?: \"window\" | \"parent\";\n  label?: string;\n}\n\nconst css = `\n.nv-pagebar { position: fixed; z-index: 90; inset: 0 0 auto; height: 3px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 260ms 240ms; }\n.nv-pagebar[data-within=\"parent\"] { position: absolute; }\n.nv-pagebar[data-phase=\"run\"] { opacity: 1; transition: opacity 120ms; }\n.nv-pagebar i { position: absolute; inset: 0; background: var(--novara-color-accent); transform: scaleX(0); transform-origin: 0 50%; }\n.nv-pagebar[data-phase=\"run\"] i { animation: nv-pagebar-run 14s cubic-bezier(0.05, 0.75, 0.2, 1) forwards; }\n.nv-pagebar[data-phase=\"run\"][data-known] i { animation: none; transform: scaleX(var(--done)); transition: transform 320ms ease-out; }\n/* Carries on from wherever it had got to. */\n.nv-pagebar[data-phase=\"end\"] i { transform: none; transition: transform 240ms ease-out; }\n@keyframes nv-pagebar-run { from { transform: scaleX(0); } to { transform: scaleX(0.94); } }\n@media (prefers-reduced-motion: reduce) { .nv-pagebar i { animation-timing-function: steps(6) !important; transition: none !important; } }`;\n\n/** A line along the top while the next page or a long request is on its way. */\nexport function PageProgress({ active, value, delay = 140, within = \"window\", label = \"Loading\" }: PageProgressProps) {\n  const [phase, setPhase] = React.useState<\"rest\" | \"run\" | \"end\">(\"rest\");\n  const bar = React.useRef<HTMLElement>(null);\n  const running = React.useRef(false);\n  React.useEffect(() => {\n    if (active) {\n      const timer = window.setTimeout(() => {\n        running.current = true;\n        setPhase(\"run\");\n      }, delay);\n      return () => window.clearTimeout(timer);\n    }\n    if (!running.current) return;\n    running.current = false;\n    // Held where it is for a moment, so finishing carries on from there and not from nothing.\n    const line = bar.current!;\n    line.style.transform = getComputedStyle(line).transform;\n    setPhase(\"end\");\n    const frame = requestAnimationFrame(() => requestAnimationFrame(() => (line.style.transform = \"\")));\n    const timer = window.setTimeout(() => setPhase(\"rest\"), 620);\n    return () => {\n      cancelAnimationFrame(frame);\n      window.clearTimeout(timer);\n      line.style.transform = \"\";\n    };\n  }, [active, delay]);\n  return (\n    <div\n      className=\"nv-pagebar\"\n      data-phase={phase}\n      data-within={within}\n      data-known={value === undefined ? undefined : true}\n      role={phase === \"run\" ? \"progressbar\" : undefined}\n      aria-label={phase === \"run\" ? label : undefined}\n      aria-valuenow={phase === \"run\" && value !== undefined ? Math.round(value * 100) : undefined}\n      style={{ \"--done\": value } as React.CSSProperties}\n    >\n      <style href=\"nv-page-progress\" precedence=\"novara\">{css}</style>\n      <i ref={bar} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

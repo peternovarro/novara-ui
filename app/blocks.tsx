@@ -16,7 +16,7 @@ const refuse = async () => {
   await pretend();
   throw new Error("This is only a preview, so there is nobody to let you in.");
 };
-const PRETEND: Record<string, Record<string, unknown>> = { "contact-form": { onSend: pretend }, newsletter: { onSubscribe: pretend }, "coming-soon": { onNotify: pretend }, booking: { onBook: pretend }, enquiry: { onSend: pretend }, "hero-form": { onSearch: () => undefined }, "sign-in": { onSignIn: refuse } };
+const PRETEND: Record<string, Record<string, unknown>> = { "contact-form": { onSend: pretend }, newsletter: { onSubscribe: pretend }, "coming-soon": { onNotify: pretend }, booking: { onBook: pretend }, "seat-picker": { onBook: pretend }, enquiry: { onSend: pretend }, "hero-form": { onSearch: () => undefined }, "sign-in": { onSignIn: refuse } };
 
 export function Block({ block, props, section }: Part) {
   if (!isBlock(block)) return null;

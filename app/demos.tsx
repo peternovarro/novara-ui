@@ -9,6 +9,7 @@ import {
   Calendar, Combobox, DatePicker, DateRange, dayWords, InlineEdit, PasswordField, Popover, Segmented, Signature, type SignatureValue, Slider, Swatches, TagsInput,
   HoverCard, Picture, Tour,
   Drafting, Halftone, Meadow, NightSky, Reflection, ScratchCard, Snow,
+  Helpful, LoadMore, PageProgress, WaitSteps,
   ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
   type ActivityEntry, type BoardCard,
 } from "../src";
@@ -348,13 +349,15 @@ function Scroller({ children, label }: { children: React.ReactNode; label: strin
 /** Room above and below, so a scroll effect has somewhere to go. */
 const Room = ({ children }: { children: React.ReactNode }) => <div className="scroll-room">{children}</div>;
 
-/** Sample dates are far away so they never go stale. Previews bring them to the coming year, once the visitor's clock can be asked. */
+/** Sample dates are far away so they never go stale. Previews bring them to the coming year, once the visitor's clock can be asked, by a whole number of weeks so that a weekend is still a weekend. */
 function Soon({ block }: { block: string }) {
   const [props, setProps] = React.useState<Record<string, unknown> | null>(null);
   React.useEffect(() => {
     const now = new Date();
     const year = now.getFullYear() + (now.getMonth() > 2 ? 1 : 0);
-    setProps(JSON.parse(JSON.stringify(sample(block)).replaceAll("2031-", `${year}-`)) as Record<string, unknown>);
+    const weeks = Math.round((Date.UTC(year, 5) - Date.UTC(2031, 5)) / 6048e5);
+    const near = (date: string) => new Date(Date.parse(date) + weeks * 6048e5).toISOString().slice(0, 10);
+    setProps(JSON.parse(JSON.stringify(sample(block)).replaceAll(/2031-\d\d-\d\d/g, near).replaceAll("2031-", `${year}-`)) as Record<string, unknown>);
   }, [block]);
   const { headline: _, ...spacing } = FRAMES[block] ?? {};
   return props ? <Block block={block} props={props} section={spacing} /> : null;
@@ -698,6 +701,109 @@ function ScratchDemo() {
   );
 }
 
+/** Goes through its steps, and can be made to go wrong half way. */
+function WaitDemo() {
+  const [at, setAt] = React.useState(1);
+  const [failed, setFailed] = React.useState<string>();
+  const wrong = React.useRef(false);
+  React.useEffect(() => {
+    if (failed || at > 3) return;
+    const timer = window.setTimeout(() => {
+      if (at === 2 && wrong.current) {
+        wrong.current = false;
+        setFailed("Somebody else took those two. We can look again.");
+      } else setAt(at + 1);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [at, failed]);
+  const start = (fails: boolean) => {
+    wrong.current = fails;
+    setFailed(undefined);
+    setAt(0);
+  };
+  return (
+    <div className="stack narrow">
+      <WaitSteps
+        at={at}
+        failed={failed}
+        onRetry={() => setFailed(undefined)}
+        steps={[{ label: "Checking the tides" }, { label: "Finding your seats", note: "Two together, by the window" }, { label: "Holding them for you", note: "For ten minutes" }, { label: "Printing your tickets" }]}
+        done="All set. See you on the quay."
+      />
+      <div className="row"><Button size="sm" variant="secondary" onClick={() => start(false)}>Start again</Button><Button size="sm" variant="secondary" onClick={() => start(true)}>Make it go wrong</Button></div>
+    </div>
+  );
+}
+
+/** A small window with the line along its top edge. */
+function PageProgressDemo() {
+  const pages = [{ name: "The Calf", photo: PHOTOS.bay }, { name: "High Cabins", photo: PHOTOS.winter }, { name: "The Old Light", photo: PHOTOS.lighthouse }];
+  const [at, setAt] = React.useState(0);
+  const [to, setTo] = React.useState<number>();
+  React.useEffect(() => {
+    if (to === undefined) return;
+    const timer = window.setTimeout(() => {
+      setAt(to);
+      setTo(undefined);
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [to]);
+  const page = pages[at]!;
+  return (
+    <div className="stack">
+      <div className="window-demo">
+        <PageProgress active={to !== undefined} within="parent" label="Loading the next page" />
+        <strong>{page.name}</strong>
+        <img {...page.photo} />
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => setTo((at + 1) % pages.length)}>Next page</Button>
+    </div>
+  );
+}
+
+const WALKS = ["Lighthouse loop", "The long beach", "Seal rocks", "Peat road", "High Cabins", "Old harbour", "The two churches", "Gull Stack view", "Post road", "Wreck bay", "The Calf, all round", "North Holm ridge"];
+
+/** The second press fails on purpose, to show what that looks like. */
+function LoadMoreDemo() {
+  const [shown, setShown] = React.useState(4);
+  const presses = React.useRef(0);
+  return (
+    <div className="stack narrow more-demo">
+      <ul className="demo-list">{WALKS.slice(0, shown).map((walk, at) => <li key={walk}><span>{walk}</span><b>{((at * 37) % 90) / 10 + 2} km</b></li>)}</ul>
+      <LoadMore
+        shown={shown}
+        total={WALKS.length}
+        noun="walks"
+        onMore={async () => {
+          presses.current += 1;
+          const fails = presses.current === 2;
+          await new Promise((next) => setTimeout(next, 1100));
+          if (fails) throw new Error("No signal");
+          setShown((now) => Math.min(WALKS.length, now + 4));
+        }}
+      />
+    </div>
+  );
+}
+
+function HelpfulDemo() {
+  return (
+    <Again>{() => (
+      <div className="stack narrow">
+        <p className="lead">Dogs travel free, on a lead, on the outside deck.</p>
+        <Helpful />
+      </div>
+    )}</Again>
+  );
+}
+
+/** Ends the day after tomorrow, whenever that is. */
+function OfferDemo() {
+  const [ends, setEnds] = React.useState<string>();
+  React.useEffect(() => setEnds(new Date(Date.now() + 2.3 * 864e5).toISOString()), []);
+  return ends ? <div className="page-demo"><Block block="offer-bar" props={{ ...sample("offer-bar"), ends }} /><img className="cover" {...PHOTOS.bay} /></div> : null;
+}
+
 export const DEMOS: Record<string, () => React.ReactNode> = {
   section: () => <Section headline="Before you sail" intro="Two things worth knowing, whichever boat you take." split><p className="lead">Boats leave on time. If you can see the ramp lifting, wave, and we will see what we can do.</p></Section>,
   theme: () => <div className="swatches">{SWATCHES.map((name) => <div key={name}><span style={{ background: `var(--novara-color-${name})` }} />{name}</div>)}</div>,
@@ -856,6 +962,12 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   halftone: () => <HalftoneDemo />,
   reflection: () => <Reflection className="fill" {...PHOTOS.winter} waterline={0.64} />,
   "scratch-card": () => <ScratchDemo />,
+  "wait-steps": WaitDemo,
+  "page-progress": PageProgressDemo,
+  "load-more": LoadMoreDemo,
+  helpful: HelpfulDemo,
+  "offer-bar": OfferDemo,
+  "month-events": () => <Soon block="month-events" />,
   "rain-glass": () => <RainGlass className="fill" {...PHOTOS.harbour} />,
 };
 
@@ -863,7 +975,7 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
 const PADDED = new Set(["stories", "consent", "pagination", "dock", "loupe"]);
 const FULL = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "side-nav", "lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
 /** Navigation is shown over a page, because that is where it lives. */
-const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
+const OVER_PAGE = new Set(["service-status", "nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
 /** These hold a drawing context, and phones allow only a few, so they are taken down again when they are far away. */
 const HUNGRY = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
 

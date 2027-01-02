@@ -561,6 +561,86 @@ export const SAMPLES = {
       { value: "Step-free", label: "on every boat and quay" },
     ],
   } satisfies UI.ProofBarProps,
+  "offer-bar": { text: "A fifth off every spring crossing.", ends: "2031-03-31T23:59:00+01:00", code: "GULL20", link: { label: "See the boats", href: "#timetable" } } satisfies UI.OfferBarProps,
+  "service-status": {
+    lines: [
+      { name: "Great Orra", state: "good" },
+      { name: "North Holm", state: "late", note: "About twenty minutes behind. There is fog at the pier." },
+      { name: "The Calf", state: "off", note: "Too much swell to land today. We look again at noon." },
+      { name: "Car deck", state: "good" },
+    ],
+    link: { label: "Text me when it changes", href: "#alerts" },
+  } satisfies UI.ServiceStatusProps,
+  "month-events": {
+    headline: "What is on, and when",
+    month: "2031-05",
+    events: [
+      { title: "Crab supper on deck", start: "2031-04-25T18:30", end: "2031-04-25T22:00", place: "The Margaret Rose", price: "£45", href: "#supper", soldOut: true },
+      { title: "Summer boats begin", start: "2031-05-03", place: "Every pier", href: "#timetable", linkLabel: "Timetable" },
+      { title: "Orra Folk Weekend", start: "2031-05-09", end: "2031-05-11", place: "All over the harbour", price: "Free", href: "#folk", linkLabel: "Who is playing" },
+      { title: "Dawn trip to Gull Stack", start: "2031-05-10T05:10", end: "2031-05-10T08:30", place: "Pier 2, Great Orra", price: "£32", href: "#dawn" },
+      { title: "Learn to splice a rope", start: "2031-05-17T14:00", end: "2031-05-17T16:00", place: "The net loft", price: "£10", href: "#splice" },
+      { title: "Seal count", start: "2031-05-19", end: "2031-05-27", place: "The Calf", price: "Free", href: "#seals", linkLabel: "Join in" },
+      { title: "Lamp room by night", start: "2031-05-23T22:00", end: "2031-05-24T00:30", place: "The Old Light", price: "£12", href: "#lamp" },
+      { title: "Midsummer crossing", start: "2031-06-21T21:30", end: "2031-06-22T04:45", place: "Great Orra", price: "£60", href: "#midsummer" },
+    ],
+  } satisfies UI.MonthEventsProps,
+  "seat-picker": {
+    headline: "Where would you like to sit?",
+    text: "The Maud, 18:20 to North Holm. The left side gets the sunset.",
+    front: "The bow",
+    kinds: { a: { label: "Window", price: 18 }, b: { label: "Middle", price: 14 }, w: { label: "Wheelchair space", price: 14, access: true } },
+    rows: [
+      { name: "A", seats: "a bbbb a" },
+      { name: "B", seats: "aa bbbb aa" },
+      { name: "C", seats: "aa bbbb aa" },
+      { name: "D", seats: "aa bbbb aa" },
+      { name: "E", seats: "ww bbbb aa" },
+      { name: "F", seats: "aa bbbb aa" },
+      { name: "G", seats: "aa bbbb aa" },
+    ],
+    taken: ["A2", "A3", "A4", "B1", "B2", "B5", "B6", "C4", "C7", "C8", "D1", "D6", "E7", "F3", "F4", "G8"],
+    max: 6,
+    actionLabel: "Book these seats",
+  } satisfies UI.SeatPickerProps,
+  "read-aloud": {
+    title: "Why the seals came back",
+    paragraphs: [
+      "Nobody counted them for thirty years. Then, one wet morning in 1994, the post boat was late and the postman had nothing better to do. He counted four.",
+      "The next year there were eleven. By the time the school asked to come and help there were more than two hundred, and the rocks at The Calf had started to smell of it.",
+      "Ask anyone on the quay why, and you will get a different answer. The fishing changed. The water got cleaner. The old bull with the torn ear liked the view.",
+      "The warden has his own idea. He thinks they were always there, and we had stopped looking.",
+    ],
+  } satisfies UI.ReadAloudProps,
+  archive: {
+    headline: "Everything so far",
+    posts: [
+      { title: "The winter we ran on soup and stubbornness", href: "#winter", date: "2027-02-18", topic: "Stories", minutes: 7 },
+      { title: "Where to stand for the best sunset", href: "#sunset", date: "2027-02-02", topic: "Guides", minutes: 3 },
+      { title: "Meet the woman who lights the Old Light", href: "#light", date: "2027-01-21", topic: "People", minutes: 9 },
+      { title: "Why the seals came back", href: "#seals", date: "2026-12-11", topic: "Stories", minutes: 6 },
+      { title: "How to pack for a boat", href: "#pack", date: "2026-09-04", topic: "Guides", minutes: 4 },
+      { title: "The Maud turns fifty", href: "#maud", date: "2026-06-30", topic: "Stories", minutes: 5 },
+      { title: "Bea Lindqvist on thirty years of weather", href: "#bea", date: "2026-03-15", topic: "People", minutes: 11 },
+      { title: "Three walks that end at a café", href: "#walks", date: "2025-10-08", topic: "Guides", minutes: 4 },
+      { title: "A ferry is a kind of village", href: "#village", date: "2025-05-22", topic: "Stories", minutes: 8 },
+      { title: "The baker on the 06:20", href: "#baker", date: "2025-01-19", topic: "People", minutes: 6 },
+    ],
+  } satisfies UI.ArchiveProps,
+  "faq-pane": {
+    headline: "Ask away",
+    groups: [
+      { title: "Before you travel", items: [
+        { question: "How early should I arrive?", answer: "Ten minutes before on foot, and twenty with a car.\n\nThe ramp goes up two minutes before we leave, and once it is up it stays up. We are sorry about that, and we wave.", link: { label: "See the timetable", href: "#timetable" } },
+        { question: "Can I change my ticket?", answer: "Yes, as often as you like until an hour before you sail. It costs nothing, and you can do it from the text we sent you." },
+        { question: "What if the weather turns?", answer: "We decide two hours before each boat and text everybody booked. You can move to any other day or have your money back, whichever suits you." },
+      ] },
+      { title: "On board", items: [
+        { question: "Is there anything to eat?", answer: "The galley does hot food all day. From November to March the soup is free, and it is always leek and potato." },
+        { question: "Will I be seasick?", answer: "Probably not. It is forty minutes and mostly sheltered.\n\nSit low down, near the middle, and look at the land. Ginger biscuits are behind the counter and nobody will ask why." },
+      ] },
+    ],
+  } satisfies UI.FaqPaneProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -607,6 +687,11 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   "guest-book": {},
   "case-study": {},
   "proof-bar": {},
+  "month-events": {},
+  "seat-picker": {},
+  "read-aloud": {},
+  archive: {},
+  "faq-pane": {},
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

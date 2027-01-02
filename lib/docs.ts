@@ -1100,4 +1100,67 @@ run("harbour.jpg", async ({ report, signal }) => {
     { value: "Since 1998", label: "run by the same family" },
   ]}
 />`, notes: ["Only use numbers you could show somebody. Link the ones that have a page behind them.", "Three or four. On a phone they sit two by two."] },
+  "offer-bar": { usage: `<OfferBar
+  text="A fifth off every spring crossing."
+  ends="2027-03-31T23:59:00+01:00"
+  code="GULL20"
+  link={{ label: "See the boats", href: "/timetable" }}
+  storageKey="spring-offer"
+/>`, notes: ["Only use a real end. It takes itself away when the time comes, and there is no setting to start again.", "Until the last fortnight it gives the date. After that it counts days and hours, and seconds only in the last hour.", "Change storageKey for a new offer, or people who closed the last one will not see it."] },
+  "service-status": { usage: `<ServiceStatus
+  updated="2027-01-02T07:10:00Z"
+  lines={[
+    { name: "Great Orra", state: "good" },
+    { name: "North Holm", state: "late", note: "About twenty minutes behind. Fog at the pier." },
+    { name: "The Calf", state: "off", note: "Too much swell to land. We look again at noon." },
+  ]}
+  link={{ label: "Text me when it changes", href: "/alerts" }}
+/>`, notes: ["It unfolds by itself only when something is off.", "Each state has its own shape as well as its own colour.", "Say what is wrong and when you will next know, not only that there is a problem."] },
+  "wait-steps": { usage: `<WaitSteps
+  at={finished}
+  steps={[
+    { label: "Checking the tides" },
+    { label: "Finding your seats", note: "Two together, by the window" },
+    { label: "Holding them for you" },
+  ]}
+  done="All set."
+/>`, notes: ["Only list things that are really happening. Move at along as each one finishes.", "failed stops it at the step being done and says what went wrong.", "Each step is read out as it begins."] },
+  "page-progress": { usage: `// With a router that tells you
+<PageProgress active={isNavigating} />
+
+// With a number you can trust
+<PageProgress active={uploading} value={sent / size} within="parent" />`, notes: ["Without a value it slows down as it goes and never claims to be finished.", "It waits a moment before showing, so a fast page does not flash."] },
+  "load-more": { usage: `<LoadMore
+  shown={posts.length}
+  total={131}
+  noun="walks"
+  onMore={async () => setPosts([...posts, ...(await fetchNext())])}
+  unasked={2}
+/>`, notes: ["unasked loads that many more by itself as people reach the end. After that it waits to be pressed, so they can get to the footer.", "If the promise fails it says so and offers to try again."] },
+  "month-events": { usage: `<MonthEvents headline="What is on" events={events} />`, notes: ["It takes the same list as EventList, so you can offer both.", "It opens on the month of whatever comes next, and the arrows stop where the events do.", "Up to three bars are drawn on a day. Everything is always in the list."] },
+  "seat-picker": { usage: `<SeatPicker
+  headline="Where would you like to sit?"
+  front="The bow"
+  kinds={{ a: { label: "Window", price: 18 }, b: { label: "Middle", price: 14 }, w: { label: "Wheelchair space", price: 14, access: true } }}
+  rows={[
+    { name: "A", seats: "aa bbbb aa" },
+    { name: "B", seats: "aa bbbb aa" },
+    { name: "C", seats: "ww bbbb aa" },
+  ]}
+  taken={["A3", "A4"]}
+  onBook={async (seats, total) => hold(seats, total)}
+/>`, notes: ["Each letter is a seat and each space is a gap to walk through. Seats are numbered from the left.", "It never picks a wheelchair space by itself.", "Check the seats again on your server. Somebody else may have been quicker.", "Arrow keys move about the plan, and every seat says its row, number, kind and price."] },
+  "read-aloud": { usage: `<ReadAloud
+  title="Why the seals came back"
+  paragraphs={["Nobody counted them for thirty years. Then somebody did.", "There were four."]}
+/>`, notes: ["Nothing is sent anywhere. The voice is the one built into the phone or computer, so it differs from one to the next.", "Press any sentence while it is reading to go there.", "If you have a fixed header, set --nv-aloud-top to its height so the bar sits below it.", "Where there is no voice at all, the words are simply shown."] },
+  archive: { usage: `<Archive headline="Everything so far" posts={posts} />`, notes: ["It takes the same posts as Journal. Nothing is fetched, so a few hundred is fine.", "The search looks in titles, summaries, topics and years, and ignores accents.", "The numbers beside the topics follow what has been typed."] },
+  "faq-pane": { usage: `<FaqPane
+  headline="Ask away"
+  groups={[{ title: "Before you travel", items: [{ question: "How early should I arrive?", answer: "Ten minutes on foot, twenty with a car." }] }]}
+/>
+
+// Opens that answer
+<a href="/help#how-early-should-i-arrive">How early should I arrive?</a>`, notes: ["A link ending in the question opens it, so you can send people straight to an answer.", "On a phone the answers unfold under their questions.", "A blank line in an answer starts a new paragraph."] },
+  helpful: { usage: `<Helpful storageKey={pathname} onAnswer={(answer) => fetch("/api/helpful", { method: "POST", body: JSON.stringify(answer) })} />`, notes: ["Put it at the end of an answer or a guide, not in the middle.", "Give it a storageKey and nobody is asked twice about the same page.", "Write the reasons for what people are likely to say about your pages."] },
 };
