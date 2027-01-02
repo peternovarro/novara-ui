@@ -711,4 +711,53 @@ island.show({ text: "Trip removed", action: { label: "Undo", onClick: restore } 
 // Anywhere inside it
 const { add } = useBasket();
 add({ name: "The evening boat", detail: "A3, oak", price: 74, image: "/evening.webp" });`, notes: ["It takes no payments. onCheckout hands the basket to your own checkout.", "Look the prices up again on your server. Anyone can change what their browser sends.", "The basket is kept in the browser and stays in step between tabs."] },
+  "toast-undo": { usage: `<UndoProvider>
+  <App />
+</UndoProvider>
+
+// Anywhere inside it
+const undoable = useUndo();
+
+hide(invoice);
+undoable({
+  message: "Invoice 104 deleted",
+  onUndo: () => show(invoice),
+  onCommit: () => deleteForGood(invoice.id),
+});`, notes: ["Hide the thing at once and do the real deleting in onCommit.", "Ctrl or Command and Z works too, unless they are typing in a field.", "Several in a row are added up, and one undo puts all of them back.", "Pointing at it stops the clock. Leaving the page counts as time up."] },
+  "toast-receipt": { usage: `<ReceiptProvider>
+  <App />
+</ReceiptProvider>
+
+// Anywhere inside it
+const print = useReceipt();
+
+print({
+  title: "Orra Ferries",
+  lines: [{ label: "2 adults", value: "£28" }, { label: "Bike", value: "Free" }],
+  total: { label: "Paid", value: "£28" },
+  note: "We have emailed you a copy.",
+});`, notes: ["Push it upwards to put it away.", "It is a toast, not a record. Email the real receipt too.", "With reduced motion it arrives already printed."] },
+  "task-tray": { usage: `<TaskTrayProvider>
+  <App />
+</TaskTrayProvider>
+
+// Anywhere inside it
+const run = useTask();
+
+run("harbour.jpg", async ({ report, signal }) => {
+  await upload(file, { onProgress: report, signal });
+});`, notes: ["Give it the work itself. That is how it can try the same thing again.", "Throw an error with a message people can act on, because it is shown as it is.", "It tucks itself away when everything has worked, and stays when something has not."] },
+  "notification-bell": { usage: `<NotificationBell
+  items={[
+    { id: "1", title: "Boarding at pier 2", text: "Great Orra, 09:40", at: "2027-01-02T09:25:00Z", href: "/trips/7Q4K" },
+  ]}
+  onRead={(ids) => markAsRead(ids)}
+/>`, notes: ["Put new ones at the front of items. Only something it has not met before rings the bell.", "It remembers what has been read until the page is closed. Use onRead to keep it for longer.", "The panel moves sideways by itself to stay on a narrow screen."] },
+  "offline-notice": { usage: `// Once, near the top of your app
+<OfflineNotice waiting={drafts.length} />`, notes: ["It listens to the browser. Pass online when your own server is the one not answering.", "Only promise to send things later if your app really does keep them."] },
+  wheel: { notes: ["Underneath it is an ordinary scrolling row, so a thumb gets the phone’s own momentum.", "Raise bend for a smaller, rounder wheel.", "A card with a link comes to the top first, and opens on the second press."] },
+  "film-strip": { notes: ["Give each photo a small thumb when there are many, so the strip loads quickly.", "Large pictures are only fetched as the strip gets close to them."] },
+  drift: { notes: ["Pictures are shown wider than their frame, so choose ones with room at the sides.", "Use three to six. Each one is nearly a whole screen."] },
+  blinds: { notes: ["It waits to be asked. Set every to have it turn by itself, and it gains a pause button.", "Use more slats for a wide banner and fewer for a card.", "With reduced motion the pictures fade instead."] },
+  "carousel-ring": { notes: ["A short list goes round more than once, so the ring is always full.", "Set drift to 0 and it only moves when it is pushed."] },
 };

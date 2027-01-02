@@ -3,9 +3,9 @@
 import * as React from "react";
 import {
   Badge, BasketButton, BasketProvider, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, Contents, ContourField, CopyButton, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton,
-  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, Odometer, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, Redact,
+  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, NotificationBell, type Notice, Odometer, OfflineNotice, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, ReceiptProvider, Redact,
   Scramble, ScrollHighlight, Section, Select, Sheet, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
-  TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, useBasket, useToast, useToastIsland, useToastStack, WeightWave,
+  TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
 } from "../src";
 import { FRAMES, PHOTOS, sample, SAMPLES } from "../lib/samples";
 import { Block, isBlock } from "./blocks";
@@ -379,6 +379,63 @@ function ProductDemo() {
   return <Section><Product {...print} onAdd={async ({ name, choices, price, image }) => { await wait(500); add({ name, price, image, detail: Object.values(choices).join(", ") }); }} /></Section>;
 }
 
+const TRIPS = ["Great Orra, 14 June", "North Holm, 2 July", "The Calf, 19 July"];
+function UndoDemo() {
+  const undoable = useUndo();
+  const [trips, setTrips] = React.useState(TRIPS);
+  const remove = (trip: string) => {
+    setTrips((now) => now.filter((other) => other !== trip));
+    undoable({ message: `${trip.split(",")[0]} removed`, onUndo: () => setTrips((now) => TRIPS.filter((other) => other === trip || now.includes(other))) });
+  };
+  return (
+    <div className="stack form">
+      <ul className="demo-list">{trips.map((trip) => <li key={trip}><span>{trip}</span><Button size="sm" variant="ghost" aria-label={`Remove ${trip}`} onClick={() => remove(trip)}>Remove</Button></li>)}</ul>
+      {trips.length ? null : <Button size="sm" variant="secondary" onClick={() => setTrips(TRIPS)}>Start again</Button>}
+    </div>
+  );
+}
+
+function ReceiptButtons() {
+  const print = useReceipt();
+  return <Button onClick={() => print({ title: "Orra Ferries", lines: [{ label: "2 adults, day ticket", value: "£44.00" }, { label: "1 bike", value: "Free" }, { label: "Hot lunch", value: "£11.50" }], total: { label: "Paid", value: "£55.50" }, note: "We have emailed you a copy." })}>Pay £55.50</Button>;
+}
+
+function TaskButtons() {
+  const run = useTask();
+  const next = React.useRef(0);
+  const files = ["harbour-at-dawn.jpg", "gull-stack.jpg", "crew-photo.jpg", "old-light.mov"];
+  const upload = (fails: boolean) => {
+    let tries = 0;
+    run(files[next.current++ % files.length]!, async ({ report, signal }) => {
+      tries += 1;
+      for (let part = 0; part <= 1; part += 0.04 + Math.random() * 0.06) {
+        if (signal.aborted) return;
+        report(part);
+        if (fails && tries === 1 && part > 0.6) throw new Error("The signal dropped at 60%");
+        await wait(170);
+      }
+    });
+  };
+  return <div className="row"><Button size="sm" onClick={() => { upload(false); upload(false); }}>Upload two photos</Button><Button size="sm" variant="secondary" onClick={() => upload(true)}>Upload with a bad signal</Button></div>;
+}
+
+const NEWS = [
+  { title: "Boarding at pier 2", text: "Great Orra, 09:40" }, { title: "Isla sent you a photo", text: "From the top deck", image: PHOTOS.ferry.src },
+  { title: "The 11:05 is running late", text: "Now expected at 11:25" }, { title: "Your ticket is ready", text: "It works without a signal" },
+];
+function BellDemo() {
+  const [items, setItems] = React.useState<Notice[]>([]);
+  const next = React.useRef(0);
+  const add = (minutes: number) => ({ ...NEWS[next.current % NEWS.length]!, id: String(next.current++), at: new Date(Date.now() - minutes * 60000).toISOString() });
+  React.useEffect(() => setItems([add(4), add(52), { ...add(1500), read: true }]), []);
+  return <div className="stack bell-demo"><NotificationBell items={items} /><Button size="sm" variant="secondary" onClick={() => setItems((now) => [add(0), ...now])}>Something happens</Button></div>;
+}
+
+function OfflineDemo() {
+  const [online, setOnline] = React.useState(false);
+  return <div className="stack wide"><OfflineNotice inline online={online} waiting={3} /><Button size="sm" variant="secondary" onClick={() => setOnline(!online)}>{online ? "Lose the signal" : "Get the signal back"}</Button></div>;
+}
+
 const SWATCHES = ["bg", "surface", "borderStrong", "textMuted", "text", "accent", "success", "danger"];
 
 export const DEMOS: Record<string, () => React.ReactNode> = {
@@ -469,6 +526,11 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   "file-drop": () => <FileDrop label="Drop photos of the lost item" hint="Or tap to choose. Pictures up to 10 MB." accept="image/*" />,
   "toast-stack": () => <ToastStackProvider><StackToastButtons /></ToastStackProvider>,
   "toast-island": () => <ToastIslandProvider><IslandButtons /></ToastIslandProvider>,
+  "toast-undo": () => <UndoProvider><UndoDemo /></UndoProvider>,
+  "toast-receipt": () => <ReceiptProvider><ReceiptButtons /></ReceiptProvider>,
+  "task-tray": () => <TaskTrayProvider><TaskButtons /></TaskTrayProvider>,
+  "notification-bell": BellDemo,
+  "offline-notice": OfflineDemo,
   sheet: SheetDemo,
   menu: MenuDemo,
   progress: ProgressDemo,

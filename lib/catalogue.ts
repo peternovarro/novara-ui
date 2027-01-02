@@ -34,7 +34,7 @@ export const FAMILIES: Family[] = [
   { slug: "buttons", label: "Buttons", group: "components", about: "From an everyday button to ones that need holding or sliding." },
   { slug: "cards", label: "Cards", group: "components", about: "Surfaces that lean, turn over and tear." },
   { slug: "forms", label: "Forms", group: "components", about: "Fields with labels, help text and errors already wired up." },
-  { slug: "toasts", label: "Toasts", group: "components", about: "Three ways to say that something happened." },
+  { slug: "toasts", label: "Toasts and notifications", group: "components", about: "Say that something happened, show how it is going, or let them take it back." },
   { slug: "overlays", label: "Overlays", group: "components", about: "Dialogs, sheets, menus and hints, with focus handled." },
   { slug: "data", label: "Tabs, tables and badges", group: "components", about: "For showing records and switching between views of them." },
   { slug: "loading", label: "Loading", group: "components", about: "Something honest to look at while they wait." },

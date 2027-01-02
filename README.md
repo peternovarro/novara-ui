@@ -1,6 +1,6 @@
 # Novara UI
 
-104 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+114 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -30,10 +30,10 @@ npx shadcn@latest list peternovarro/novara-ui
 | Website sections | |
 | --- | --- |
 | Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents |
-| Banners and notices | Announcement bar, Cookie consent, Marquee |
+| Banners and notices | Announcement bar, Cookie consent, Marquee, Offline notice |
 | Heroes | Hero, Split hero, Reel hero, Aperture hero |
 | Features | Bento grid, Scrolling story, Timeline, Route steps |
-| Carousels | Carousel, Coverflow, Card stack, Stories |
+| Carousels | Carousel, Coverflow, Card stack, Stories, Wheel carousel, Film strip, Drift carousel, Blinds, Carousel ring |
 | Galleries | Lightbox, Image accordion, Compare, Loupe |
 | Testimonials and logos | Quote spotlight, Quote wall, Logo wall |
 | Numbers and people | Stat band, Team grid |
@@ -51,7 +51,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | Buttons | Button, Hold button, Slide to confirm, Ink button, Copy button |
 | Cards | Card, Tilt card, Flip card, Tear-off ticket |
 | Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop |
-| Toasts | Toast, Toast stack, Toast island |
+| Toasts and notifications | Toast, Toast stack, Toast island, Undo toast, Receipt toast, Task tray, Notification bell |
 | Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
 | Tabs, tables and badges | Tabs, Table, Badge |
 | Loading | Progress, Skeleton, Tide loader |

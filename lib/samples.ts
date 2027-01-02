@@ -277,6 +277,59 @@ export const SAMPLES = {
     note: "Posted on the next boat. Two to four days on the mainland.",
     buy: { label: "Buy this print", href: "#buy" },
   } satisfies UI.ProductProps,
+  wheel: {
+    label: "Where the boats go",
+    items: [
+      { ...PHOTOS.harbour, title: "Great Orra", text: "Painted houses and the good bakery" },
+      { ...PHOTOS.pines, title: "North Holm", text: "Four miles of forest and no road" },
+      { ...PHOTOS.bay, title: "The Calf", text: "White sand, cold water" },
+      { ...PHOTOS.lighthouse, title: "The Old Light", text: "Friday nights until March" },
+      { ...PHOTOS.stack, title: "Gull Stack", text: "Puffins, if we are lucky" },
+      { ...PHOTOS.winter, title: "High Cabins", text: "Two hours on foot from the pier" },
+      { ...PHOTOS.storm, title: "Open water", text: "For those who like weather" },
+    ],
+  } satisfies UI.WheelProps,
+  "film-strip": {
+    label: "A year on the boats",
+    photos: [
+      { ...PHOTOS.winter, caption: "January. High Cabins, the morning after" },
+      { ...PHOTOS.lighthouse, caption: "February. Night sailing to the Old Light" },
+      { ...PHOTOS.pines, caption: "March. Mist on North Holm" },
+      { ...PHOTOS.harbour, caption: "April. The fleet, freshly painted" },
+      { ...PHOTOS.day, caption: "May. First walk of the season" },
+      { ...PHOTOS.stack, caption: "June. Gull Stack, ten past five" },
+      { ...PHOTOS.bay, caption: "July. Nobody on board looking back" },
+      { ...PHOTOS.ferry, caption: "August. The late boat" },
+      { ...PHOTOS.dusk, caption: "September. Lamps lit early" },
+      { ...PHOTOS.night, caption: "October. Same hill, full moon" },
+      { ...PHOTOS.storm, caption: "November. We stayed in after this one" },
+    ],
+  } satisfies UI.FilmStripProps,
+  drift: {
+    label: "Three ways across",
+    items: [
+      { ...PHOTOS.ferry, title: "The evening boat", text: "Leaves at 19:10, when the light does most of the work.", href: "#evening" },
+      { ...PHOTOS.stack, title: "The dawn boat", text: "Twelve seats, one flask each. Back before breakfast.", href: "#dawn" },
+      { ...PHOTOS.storm, title: "The winter boat", text: "Twice a week, whatever the sea is doing.", href: "#winter" },
+      { ...PHOTOS.lighthouse, title: "The night boat", text: "Out to the Old Light and home by eleven.", href: "#night" },
+    ],
+  } satisfies UI.DriftProps,
+  blinds: {
+    label: "Four seasons on the islands",
+    slides: [
+      { ...PHOTOS.bay, title: "Summer starts at the ramp", text: "Calf Sands is forty minutes out and worth every one." },
+      { ...PHOTOS.pines, title: "Autumn belongs to the walkers", text: "North Holm empties in September. The paths do not mind." },
+      { ...PHOTOS.winter, title: "Winter is for stoves", text: "High Cabins open all year. Bring socks." },
+      { ...PHOTOS.stack, title: "Spring arrives with the birds", text: "Dawn trips from April, twelve seats at a time." },
+    ],
+  } satisfies UI.BlindsProps,
+  "carousel-ring": {
+    label: "Postcards",
+    items: [
+      { ...PHOTOS.harbour, title: "Great Orra" }, { ...PHOTOS.stack, title: "Gull Stack" }, { ...PHOTOS.pines, title: "North Holm" }, { ...PHOTOS.ferry, title: "The evening boat" },
+      { ...PHOTOS.winter, title: "High Cabins" }, { ...PHOTOS.bay, title: "Calf Sands" }, { ...PHOTOS.lighthouse, title: "The Old Light" }, { ...PHOTOS.dusk, title: "The ridge" }, { ...PHOTOS.storm, title: "Open water" },
+    ],
+  } satisfies UI.CarouselRingProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -302,6 +355,11 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   journal: {},
   "product-grid": {},
   product: {},
+  wheel: { headline: "Where the boats go", intro: "Seven stops, all reachable in a day.", bleed: true },
+  "film-strip": { headline: "A year on the boats" },
+  drift: { bleed: true },
+  blinds: {},
+  "carousel-ring": { headline: "Postcards from the crew", bleed: true },
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

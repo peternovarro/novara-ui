@@ -162,6 +162,9 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .contents-demo p { margin: 0 0 1rem; color: var(--novara-color-textMuted); line-height: 1.65; }
 .contents-demo section + section { margin-top: 2.5rem; }
 @media (max-width: 40rem) { .contents-demo { grid-template-columns: 1fr; } .contents-demo > nav { z-index: 1; top: 0; margin: 0 -1.5rem; padding: 1rem 1.5rem; background: var(--novara-color-bg); } }
+.demo-list { width: 100%; margin: 0; padding: 0; list-style: none; }
+.demo-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; border-bottom: 1px solid var(--novara-color-border); }
+.bell-demo { align-self: start; min-height: 24rem; justify-content: start; }
 .code-chip { padding: 0.75rem 1.25rem; border: 1px dashed var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); font-size: 1.375rem; letter-spacing: 0.08em; }
 .slide-demo { width: min(21rem, 100%); }
 .slide-demo > :first-child { width: 100%; }

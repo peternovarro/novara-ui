@@ -215,6 +215,25 @@
       ]
     },
     {
+      "name": "offline-notice",
+      "type": "registry:ui",
+      "title": "Offline notice",
+      "categories": [
+        "banners"
+      ],
+      "description": "Says when the connection drops and when it is back, so nobody types into a page that has stopped listening.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/offline-notice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/offline-notice.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero",
       "type": "registry:block",
       "title": "Hero",
@@ -442,6 +461,101 @@
           "path": "src/components/stories.tsx",
           "type": "registry:ui",
           "target": "@ui/stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wheel",
+      "type": "registry:ui",
+      "title": "Wheel carousel",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Cards on the rim of a wheel far bigger than the screen. Swipe and it rolls, settling with one at the top.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/wheel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "film-strip",
+      "type": "registry:ui",
+      "title": "Film strip",
+      "categories": [
+        "carousels"
+      ],
+      "description": "One large picture with the whole roll underneath. Run a thumb along the strip and the pictures fly by.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/film-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/film-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drift",
+      "type": "registry:ui",
+      "title": "Drift carousel",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Wide frames passing a view that hardly moves, like looking out of a train.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/drift.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drift.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blinds",
+      "type": "registry:ui",
+      "title": "Blinds",
+      "categories": [
+        "carousels"
+      ],
+      "description": "A slideshow cut into slats. Each one turns to show its part of the next picture, in the direction you were going.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blinds.tsx",
+          "type": "registry:ui",
+          "target": "@ui/blinds.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-ring",
+      "type": "registry:ui",
+      "title": "Carousel ring",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Pictures standing in a circle. Give it a push and it spins on, slows down, and stops with one facing you.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/carousel-ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel-ring.tsx"
         }
       ]
     },
@@ -1486,6 +1600,82 @@
           "path": "src/components/toast-island.tsx",
           "type": "registry:ui",
           "target": "@ui/toast-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-undo",
+      "type": "registry:ui",
+      "title": "Undo toast",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Take it back. The edge of the pill drains while there is still time, and nothing is really deleted until it has.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-undo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-undo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-receipt",
+      "type": "registry:ui",
+      "title": "Receipt toast",
+      "categories": [
+        "toasts"
+      ],
+      "description": "A small receipt that prints from the top of the screen, line by line, then tears off.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-receipt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-receipt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-tray",
+      "type": "registry:ui",
+      "title": "Task tray",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Uploads and exports that carry on while they do something else, each with its own progress, cancel and try again.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/task-tray.tsx",
+          "type": "registry:ui",
+          "target": "@ui/task-tray.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-bell",
+      "type": "registry:ui",
+      "title": "Notification bell",
+      "categories": [
+        "toasts"
+      ],
+      "description": "A bell that swings when something new arrives, with everything that happened underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/notification-bell.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notification-bell.tsx"
         }
       ]
     },
