@@ -118,6 +118,44 @@
       ]
     },
     {
+      "name": "nav-bar",
+      "type": "registry:ui",
+      "title": "Nav bar",
+      "categories": [
+        "navigation"
+      ],
+      "description": "The everyday header. It steps aside as you read down and comes back the moment you turn round.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/nav-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/nav-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contents",
+      "type": "registry:ui",
+      "title": "Contents",
+      "categories": [
+        "navigation"
+      ],
+      "description": "Contents that know where you are. The bar stretches over every part that is on screen.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/contents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/contents.tsx"
+        }
+      ]
+    },
+    {
       "name": "announcement",
       "type": "registry:ui",
       "title": "Announcement bar",
@@ -309,6 +347,25 @@
           "path": "src/components/timeline.tsx",
           "type": "registry:ui",
           "target": "@ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-steps",
+      "type": "registry:ui",
+      "title": "Route steps",
+      "categories": [
+        "features"
+      ],
+      "description": "How it works, drawn as a route. The line sails from stop to stop as the page scrolls.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/route-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/route-steps.tsx"
         }
       ]
     },
@@ -601,6 +658,89 @@
       ]
     },
     {
+      "name": "estimate",
+      "type": "registry:ui",
+      "title": "Estimate",
+      "categories": [
+        "pricing"
+      ],
+      "description": "A rough price that adds itself up as they answer, with a receipt that shows how it got there.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/estimate.tsx",
+          "type": "registry:ui",
+          "target": "@ui/estimate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:ui",
+      "title": "Product grid",
+      "categories": [
+        "shop"
+      ],
+      "description": "Things to buy. Swipe a photo on a phone, or point at it, to see the next one.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/product-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/product-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "type": "registry:ui",
+      "title": "Product",
+      "categories": [
+        "shop"
+      ],
+      "description": "One thing to buy: pictures to swipe, options that change the price, and the small print folded away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/product.tsx",
+          "type": "registry:ui",
+          "target": "@ui/product.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basket",
+      "type": "registry:ui",
+      "title": "Basket",
+      "categories": [
+        "shop"
+      ],
+      "description": "A basket that slides in from the side, or up from the bottom of a phone. It is still there when they come back.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/odometer",
+        "peternovarro/novara-ui/sheet",
+        "peternovarro/novara-ui/stepper"
+      ],
+      "files": [
+        {
+          "path": "src/components/basket.tsx",
+          "type": "registry:ui",
+          "target": "@ui/basket.tsx"
+        }
+      ]
+    },
+    {
       "name": "booking",
       "type": "registry:ui",
       "title": "Booking",
@@ -678,6 +818,105 @@
           "path": "src/components/newsletter.tsx",
           "type": "registry:ui",
           "target": "@ui/newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "enquiry",
+      "type": "registry:ui",
+      "title": "Enquiry",
+      "categories": [
+        "contact"
+      ],
+      "description": "One question at a time, then a last look at every answer before it goes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/input",
+        "peternovarro/novara-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/enquiry.tsx",
+          "type": "registry:ui",
+          "target": "@ui/enquiry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-list",
+      "type": "registry:ui",
+      "title": "Event list",
+      "categories": [
+        "events"
+      ],
+      "description": "What is on, by month. Anything that is over drops off by itself, and the rest can go straight into a calendar.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/event-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/event-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "categories": [
+        "events"
+      ],
+      "description": "Days, hours, minutes and seconds to a real date, and something to say when it comes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/countdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/countdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "type": "registry:ui",
+      "title": "Journal",
+      "categories": [
+        "journal"
+      ],
+      "description": "News and articles. The newest gets a picture, and the rest are a list whose pictures follow the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/journal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/journal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article",
+      "type": "registry:ui",
+      "title": "Article",
+      "categories": [
+        "journal"
+      ],
+      "description": "A whole article from plain data. On a wide screen the contents keep pace beside it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/contents"
+      ],
+      "files": [
+        {
+          "path": "src/components/article.tsx",
+          "type": "registry:ui",
+          "target": "@ui/article.tsx"
         }
       ]
     },

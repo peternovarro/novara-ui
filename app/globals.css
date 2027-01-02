@@ -156,6 +156,12 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .huge-word { margin: 0; font: var(--novara-weight-display, 300) clamp(3.25rem, 6.5vw, 6rem)/1.1 var(--novara-font-display); white-space: nowrap; }
 .type-demo { width: 100%; }
 .marker-demo { max-width: 26ch; margin: 0; font: var(--novara-weight-display, 300) clamp(1.5rem, 2.8vw, 2.125rem)/1.65 var(--novara-font-display); }
+.contents-demo { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding: 1.5rem 1.5rem 14rem; }
+.contents-demo > nav { position: sticky; top: 1.5rem; align-self: start; }
+.contents-demo h3 { margin: 0 0 0.5rem; font: var(--novara-weight-title, 400) 1.5rem/1.2 var(--novara-font-display); }
+.contents-demo p { margin: 0 0 1rem; color: var(--novara-color-textMuted); line-height: 1.65; }
+.contents-demo section + section { margin-top: 2.5rem; }
+@media (max-width: 40rem) { .contents-demo { grid-template-columns: 1fr; } .contents-demo > nav { z-index: 1; top: 0; margin: 0 -1.5rem; padding: 1rem 1.5rem; background: var(--novara-color-bg); } }
 .code-chip { padding: 0.75rem 1.25rem; border: 1px dashed var(--novara-color-borderStrong); border-radius: var(--novara-radius-md); font-size: 1.375rem; letter-spacing: 0.08em; }
 .slide-demo { width: min(21rem, 100%); }
 .slide-demo > :first-child { width: 100%; }

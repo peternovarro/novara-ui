@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import {
-  Badge, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, ContourField, CopyButton, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton,
-  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, Odometer, OtpInput, Pagination, Progress, RadioCards, RainGlass, RangeSlider, Rating, Redact,
+  Badge, BasketButton, BasketProvider, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, Contents, ContourField, CopyButton, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton,
+  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, Odometer, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, Redact,
   Scramble, ScrollHighlight, Section, Select, Sheet, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
-  TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, useToast, useToastIsland, useToastStack, WeightWave,
+  TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, useBasket, useToast, useToastIsland, useToastStack, WeightWave,
 } from "../src";
 import { FRAMES, PHOTOS, sample, SAMPLES } from "../lib/samples";
 import { Block, isBlock } from "./blocks";
@@ -343,6 +343,42 @@ function Scroller({ children, label }: { children: React.ReactNode; label: strin
 /** Room above and below, so a scroll effect has somewhere to go. */
 const Room = ({ children }: { children: React.ReactNode }) => <div className="scroll-room">{children}</div>;
 
+/** Sample dates are far away so they never go stale. Previews bring them to the coming year, once the visitor's clock can be asked. */
+function Soon({ block }: { block: string }) {
+  const [props, setProps] = React.useState<Record<string, unknown> | null>(null);
+  React.useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear() + (now.getMonth() > 2 ? 1 : 0);
+    setProps(JSON.parse(JSON.stringify(sample(block)).replaceAll("2031-", `${year}-`)) as Record<string, unknown>);
+  }, [block]);
+  const { headline: _, ...spacing } = FRAMES[block] ?? {};
+  return props ? <Block block={block} props={props} section={spacing} /> : null;
+}
+
+function ContentsDemo() {
+  const parts = [["packing", "What to pack"], ["boots", "Boots"], ["route", "The long way round"], ["cafe", "The café"]] as const;
+  return (
+    <Scroller label="Contents preview">
+      <div className="contents-demo">
+        <Contents items={parts.map(([id, label], index) => ({ id: `demo-${id}`, label, sub: index === 1 }))} />
+        <div>{parts.map(([id, label]) => <section key={id} id={`demo-${id}`}><h3>{label}</h3><p>Turn left at the pier, not right. Everyone turns right. The left path climbs through pines for an hour and comes out above the whole sound.</p><p>Bring water, a proper coat and something to sit on. There is no shop.</p></section>)}</div>
+      </div>
+    </Scroller>
+  );
+}
+
+const shop = { freeFrom: 60, note: "Delivery is £4, or free over £60.", onCheckout: () => wait(1200) };
+function BasketButtons() {
+  const { add } = useBasket();
+  const prints = [{ name: "The evening boat", detail: "A3, oak frame", price: 74, image: PHOTOS.ferry.src }, { name: "Calf Sands", detail: "A4, no frame", price: 24, image: PHOTOS.bay.src }];
+  return <div className="row middle">{prints.map((print) => <Button key={print.name} size="sm" variant="secondary" onClick={() => add(print)}>Add {print.name}</Button>)}<BasketButton /></div>;
+}
+function ProductDemo() {
+  const { add } = useBasket();
+  const { buy: _, ...print } = SAMPLES.product;
+  return <Section><Product {...print} onAdd={async ({ name, choices, price, image }) => { await wait(500); add({ name, price, image, detail: Object.values(choices).join(", ") }); }} /></Section>;
+}
+
 const SWATCHES = ["bg", "surface", "borderStrong", "textMuted", "text", "accent", "success", "danger"];
 
 export const DEMOS: Record<string, () => React.ReactNode> = {
@@ -450,6 +486,12 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   scramble: ScrambleDemo,
   caustics: () => <div className="fill"><Caustics /></div>,
   "dot-field": () => <div className="fill accent"><DotField /></div>,
+  "route-steps": () => <Scroller label="Route steps preview"><Block block="route-steps" props={sample("route-steps")!} section={{}} /><div className="scroll-gap" /></Scroller>,
+  "event-list": () => <Soon block="event-list" />,
+  countdown: () => <Soon block="countdown" />,
+  contents: ContentsDemo,
+  product: () => <BasketProvider storageKey="demo-basket" {...shop}><ProductDemo /></BasketProvider>,
+  basket: () => <BasketProvider storageKey="demo-basket" {...shop}><BasketButtons /></BasketProvider>,
   "rain-glass": () => <RainGlass className="fill" {...PHOTOS.harbour} />,
 };
 
@@ -457,7 +499,7 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
 const PADDED = new Set(["stories", "consent", "pagination", "dock", "loupe"]);
 const FULL = new Set(["lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
 /** Navigation is shown over a page, because that is where it lives. */
-const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega"]);
+const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
 /** These hold a drawing context, and phones allow only a few, so they are taken down again when they are far away. */
 const HUNGRY = new Set(["mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
 

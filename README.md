@@ -1,6 +1,6 @@
 # Novara UI
 
-92 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+104 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -29,16 +29,19 @@ npx shadcn@latest list peternovarro/novara-ui
 
 | Website sections | |
 | --- | --- |
-| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination |
+| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents |
 | Banners and notices | Announcement bar, Cookie consent, Marquee |
 | Heroes | Hero, Split hero, Reel hero, Aperture hero |
-| Features | Bento grid, Scrolling story, Timeline |
+| Features | Bento grid, Scrolling story, Timeline, Route steps |
 | Carousels | Carousel, Coverflow, Card stack, Stories |
 | Galleries | Lightbox, Image accordion, Compare, Loupe |
 | Testimonials and logos | Quote spotlight, Quote wall, Logo wall |
 | Numbers and people | Stat band, Team grid |
-| Pricing | Pricing, Price list |
-| Contact and booking | Booking, Contact form, Opening hours, Newsletter |
+| Pricing | Pricing, Price list, Estimate |
+| Shop | Product grid, Product, Basket |
+| Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry |
+| Events and dates | Event list, Countdown |
+| News and articles | Journal, Article |
 | FAQs | FAQ, Searchable FAQ |
 | Calls to action | Lighthouse call to action, Photo call to action |
 | Footers | Footer, Giant footer |
@@ -58,6 +61,7 @@ npx shadcn@latest list peternovarro/novara-ui
 | --- | --- |
 | Text | Split flap, Odometer, Text reveal, Weight wave, Marker, Scroll highlight, Typewriter, Scramble, Redact |
 | Backgrounds | Contour field, Caustics, Dot field, Mist |
+| Photographs | Rain on glass, Develop, Lantern |
 | Photos | Rain on glass, Develop, Lantern |
 
 Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library. They work with a finger and from the keyboard, and calm down when the visitor asks for reduced motion.

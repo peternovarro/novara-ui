@@ -652,4 +652,63 @@ island.show({ text: "Trip removed", action: { label: "Undo", onClick: restore } 
 
 /* It fills its box, so give it a size. */
 .photo { aspect-ratio: 4 / 3; }`, notes: ["Wipe the mist with the pointer or a finger. It slowly comes back.", "Without WebGL the plain photo shows. With reduced motion the rain holds still but the glass still wipes.", "The image must come from your own site, or one that sends CORS headers."] },
+  "nav-bar": { notes: ["With over it starts see-through and fills in once the page moves, so put a photograph straight after it.", "Give it a phone number and a phone gets a call button, and a wide screen gets the number itself.", "It never hides while something inside it has focus."] },
+  "route-steps": { notes: ["On a phone the route runs down the side. With room it runs across.", "With reduced motion the whole line is already drawn."] },
+  estimate: { notes: ["Every question and price is plain data, so it works for a bathroom, a wedding or a moving van.", "Use spread when the real price depends on seeing the job. 0.15 shows 15% either side.", "If the link is a mailto address, the whole sum is written into the message.", "Say what the figure leaves out in note. A rough price should not surprise anyone later."] },
+  enquiry: { usage: `<Enquiry
+  headline="Plan a trip"
+  questions={[
+    { name: "trip", question: "What are you planning?", choices: ["A day out", "A wedding", "Something else"] },
+    { name: "details", question: "Tell us a little more", kind: "long", optional: true },
+    { name: "email", question: "Where should we reply?", kind: "email" },
+  ]}
+  onSend={async (answers) => {
+    await fetch("/api/enquiries", { method: "POST", body: JSON.stringify(answers) });
+  }}
+/>`, notes: ["Tapping a choice moves on by itself. Going back keeps every answer.", "Changing one answer at the end comes straight back to the end.", "Without onSend or action it says that nothing was sent. It never pretends."] },
+  "event-list": { notes: ["Write times as they are on the wall where it happens, such as 2027-06-14T19:30. The calendar entry is worked out for visitors abroad.", "A date without a time is an all-day event.", "Without an end, an event counts as over two hours after it starts."] },
+  countdown: { notes: ["Give it a real date. A clock that starts again for every visitor is a lie, and people notice.", "The count is for the eye only. Screen readers get the date in words.", "With reduced motion the digits change without moving."] },
+  journal: { notes: ["On a touch screen the pictures sit beside each title.", "Give two or more posts a topic and a filter appears."] },
+  article: { notes: ["Write links as [words](/address) and bold as **words**. Nothing else is turned into HTML, so text from a CMS is safe to pass in.", "Contents appear on a wide screen once there are three headings.", "Change contentsFrom to ask for more, or pass 0 to leave them out."] },
+  contents: { usage: `<Contents items={[
+  { id: "packing", label: "What to pack" },
+  { id: "boots", label: "Boots", sub: true },
+  { id: "route", label: "The route" },
+]} />
+
+// Each id belongs to a heading on the page.
+<h2 id="packing">What to pack</h2>`, notes: ["Keep it beside the text with position: sticky.", "Article uses it, so an article needs nothing extra."] },
+  "product-grid": { notes: ["The name is the link. Pressing anywhere else on the card follows it too.", "Only show was when it really did cost that."] },
+  product: { usage: `const basket = useBasket();
+
+<Product
+  name="The evening boat"
+  price={32}
+  images={photos}
+  options={[{ label: "Size", choices: [{ label: "A4" }, { label: "A2", extra: 22 }] }]}
+  onAdd={({ name, choices, price, image }) =>
+    basket.add({ name, price, image, detail: Object.values(choices).join(", ") })}
+/>
+
+// No basket? Link to a payment page instead.
+<Product {...print} buy={{ label: "Buy this print", href: "https://buy.stripe.com/..." }} />`, notes: ["A choice can add to the price, show a colour, bring a picture forward or be sold out.", "Give it onAdd for a basket, or buy for a link to pay on. With neither there is no button."] },
+  basket: { usage: `// Once, around your shop
+<BasketProvider
+  freeFrom={60}
+  note="Delivery is £4, or free over £60."
+  onCheckout={async (lines) => {
+    const reply = await fetch("/api/checkout", { method: "POST", body: JSON.stringify(lines) });
+    if (!reply.ok) throw new Error("checkout");
+    window.location.href = (await reply.json()).url;
+  }}
+>
+  {children}
+</BasketProvider>
+
+// In the header
+<BasketButton />
+
+// Anywhere inside it
+const { add } = useBasket();
+add({ name: "The evening boat", detail: "A3, oak", price: 74, image: "/evening.webp" });`, notes: ["It takes no payments. onCheckout hands the basket to your own checkout.", "Look the prices up again on your server. Anyone can change what their browser sends.", "The basket is kept in the browser and stays in step between tabs."] },
 };

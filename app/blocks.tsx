@@ -12,7 +12,7 @@ export const isBlock = (name: string) => name in SAMPLES && pascal(name) in libr
 
 /** Stand-ins for a server, so forms can be tried in a preview without sending anything anywhere. */
 const pretend = () => new Promise<void>((done) => window.setTimeout(done, 900));
-const PRETEND: Record<string, Record<string, unknown>> = { "contact-form": { onSend: pretend }, newsletter: { onSubscribe: pretend }, booking: { onBook: pretend } };
+const PRETEND: Record<string, Record<string, unknown>> = { "contact-form": { onSend: pretend }, newsletter: { onSubscribe: pretend }, booking: { onBook: pretend }, enquiry: { onSend: pretend } };
 
 export function Block({ block, props, section }: Part) {
   if (!isBlock(block)) return null;

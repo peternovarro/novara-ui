@@ -180,6 +180,103 @@ export const SAMPLES = {
   "cta-photo": { headline: "See it before the crowds do.", text: "Dawn trips to Gull Stack run from April, twelve seats at a time.", primary: { label: "Choose a morning", href: "#book" }, image: PHOTOS.stack } satisfies UI.CtaPhotoProps,
   footer: { brand: "Orra Ferries", tagline: "Four sailings a day, weather allowing.", legal: "An imaginary company, for this preview.", columns: COLUMNS.slice(0, 2) } satisfies UI.FooterProps,
   "footer-giant": { brand: "Orra Ferries", legal: "An imaginary company, for this preview.", columns: COLUMNS } satisfies UI.FooterGiantProps,
+  "nav-bar": { brand: "Orra Ferries", links: LINKS, current: "#timetable", phone: "01632 960 104", cta: { label: "Book", href: "#book" } } satisfies UI.NavBarProps,
+  "route-steps": {
+    headline: "From your door to the island",
+    steps: [
+      { title: "Pick a boat", text: "Four a day, and you can change your mind for free until the ramp lifts.", note: "Two minutes" },
+      { title: "Walk on", text: "Show the ticket on your phone, or just tell us your name.", note: "Ten minutes before" },
+      { title: "Look out of the window", text: "Seals on the left, usually. The galley opens once we clear the harbour.", note: "Forty minutes" },
+      { title: "Step off", text: "Level ramp, bikes first. The bus waits for every boat.", note: "Straight away" },
+    ],
+  } satisfies UI.RouteStepsProps,
+  estimate: {
+    headline: "What would a private boat cost?",
+    intro: "Four questions, no phone call. Change anything and watch the price.",
+    base: { label: "Skipper and boat", price: 180 },
+    questions: [
+      { label: "Where to?", choices: [{ label: "Round the harbour", price: 0, note: "About an hour" }, { label: "Calf Sands", price: 90, note: "Half a day" }, { label: "Gull Stack", price: 160, note: "Leaves at dawn" }] },
+      { label: "How many of you?", amount: { unit: "people", price: 12, min: 2, max: 24, start: 8 } },
+      { label: "Anything else?", many: true, choices: [{ label: "Hot lunch", price: 95, note: "Soup, crab rolls, cake" }, { label: "Blankets and flasks", price: 20 }, { label: "A guide who knows the birds", price: 70 }] },
+    ],
+    spread: 0.1,
+    note: "A guide, not a quote. Weather and tides can move the price by a little either way.",
+    cta: { label: "Send this to the harbour office", href: "mailto:hello@example.com?subject=Private%20boat" },
+  } satisfies UI.EstimateProps,
+  enquiry: {
+    headline: "Plan a trip with us",
+    questions: [
+      { name: "trip", question: "What are you planning?", choices: ["A day out", "A wedding", "A school trip", "Something odd"] },
+      { name: "people", question: "Roughly how many of you?", help: "A guess is fine. It tells us which boat.", choices: ["Up to 12", "13 to 40", "More than 40"] },
+      { name: "details", question: "Anything we should know?", help: "Dates, wheelchairs, a cake that must stay level.", kind: "long", optional: true },
+      { name: "email", question: "Where should we reply?", kind: "email" },
+    ],
+    submitLabel: "Send to the harbour office",
+    action: "/api/enquiries",
+  } satisfies UI.EnquiryProps,
+  "event-list": {
+    headline: "On and off the boats",
+    events: [
+      { title: "Dawn trip to Gull Stack", start: "2031-04-12T05:10", end: "2031-04-12T08:30", place: "Pier 2, Great Orra", text: "Twelve seats, one flask each. Puffins if we are lucky.", price: "£32", href: "#dawn" },
+      { title: "Crab supper on deck", start: "2031-04-25T18:30", end: "2031-04-25T22:00", place: "The Margaret Rose", text: "Three courses and the long way home.", price: "£45", href: "#supper", soldOut: true },
+      { title: "Orra Folk Weekend", start: "2031-05-09", end: "2031-05-11", place: "All over the harbour", text: "Forty players, four pubs. Late boats on both nights.", price: "Free", href: "#folk", linkLabel: "See who is playing" },
+      { title: "Learn to splice a rope", start: "2031-05-17T14:00", end: "2031-05-17T16:00", place: "The net loft", price: "£10", href: "#splice" },
+    ],
+  } satisfies UI.EventListProps,
+  countdown: { headline: "The summer boats start again", to: "2031-05-01T06:20", done: "They are running.", cta: { label: "Book the first one", href: "#book" } } satisfies UI.CountdownProps,
+  journal: {
+    headline: "From the logbook",
+    posts: [
+      { title: "The winter we ran on soup and stubbornness", href: "#winter", date: "2027-02-18", topic: "Stories", minutes: 7, text: "Nineteen gales, one frozen ramp and the longest January anyone could remember.", image: PHOTOS.storm },
+      { title: "Where to stand for the best sunset", href: "#sunset", date: "2027-02-02", topic: "Guides", minutes: 3, image: PHOTOS.ferry },
+      { title: "Meet the man who lights the Old Light", href: "#light", date: "2027-01-21", topic: "People", minutes: 9, image: PHOTOS.lighthouse },
+      { title: "A slow day on North Holm", href: "#holm", date: "2027-01-08", topic: "Guides", minutes: 5, image: PHOTOS.pines },
+      { title: "Why the seals came back", href: "#seals", date: "2026-12-11", topic: "Stories", minutes: 6, image: PHOTOS.bay },
+    ],
+  } satisfies UI.JournalProps,
+  article: {
+    as: "h2",
+    title: "A slow day on North Holm",
+    intro: "Four miles of forest, no road, and a café that opens when the kettle is on.",
+    author: { name: "Bea Lindqvist", role: "Mate" },
+    date: "2027-01-08",
+    image: PHOTOS.pines,
+    body: [
+      { text: "Most people give North Holm two hours, between the morning boat and the noon one. **Give it the whole day.** The island gets better once the other passengers have gone." },
+      { heading: "Before the boat leaves" },
+      { text: "Bring water, a proper coat and something to sit on. There is no shop. The [timetable](#timetable) has the last boat home, and it does not wait." },
+      { list: ["Boots, because the path floods at the second gate", "Cash for the honesty box", "A book, for the bench"] },
+      { heading: "The long way round" },
+      { text: "Turn left at the pier, not right. Everyone turns right. The left path climbs through pines for an hour and comes out above the whole sound." },
+      { quote: "You can hear the ferry turn before you can see it.", by: "Aled Price, who lives there" },
+      { image: PHOTOS.stack, by: "Gull Stack from the north path, a little after six" },
+      { heading: "If the café is open" },
+      { text: "You will smell it first. Order whatever is in the oven and take it to the wall at the back, where the wind cannot find you." },
+    ],
+  } satisfies UI.ArticleProps,
+  "product-grid": {
+    headline: "Prints from the boats",
+    products: [
+      { name: "The evening boat", price: 32, href: "#evening", text: "Giclée print, three sizes", tag: "New", images: [PHOTOS.ferry, PHOTOS.stack], colours: [{ label: "Oak frame", value: "#b98d5b" }, { label: "Black frame", value: "#1b1d20" }, { label: "White frame", value: "#f1efea" }] },
+      { name: "Old Light, January", price: 32, href: "#light", text: "Giclée print, three sizes", images: [PHOTOS.lighthouse, PHOTOS.night], colours: [{ label: "Oak frame", value: "#b98d5b" }, { label: "Black frame", value: "#1b1d20" }] },
+      { name: "Calf Sands", price: 24, was: 32, href: "#calf", text: "Last of the summer run", images: [PHOTOS.bay, PHOTOS.harbour] },
+      { name: "October", price: 38, href: "#october", text: "Signed, edition of fifty", images: [PHOTOS.storm], soldOut: true },
+    ],
+  } satisfies UI.ProductGridProps,
+  product: {
+    as: "h2",
+    name: "The evening boat",
+    price: 32,
+    text: "Taken from the stern of the 19:10, the one night in June the sea went completely flat. Printed on the island, on cotton paper.",
+    images: [PHOTOS.ferry, PHOTOS.stack, PHOTOS.harbour],
+    options: [
+      { label: "Size", choices: [{ label: "A4" }, { label: "A3", extra: 14 }, { label: "A2", extra: 36 }, { label: "A1", extra: 70, soldOut: true }] },
+      { label: "Frame", choices: [{ label: "Oak", colour: "#b98d5b", extra: 28 }, { label: "Black", colour: "#1b1d20", extra: 28 }, { label: "White", colour: "#f1efea", extra: 28 }] },
+    ],
+    details: [{ title: "Paper and ink", text: "310 gsm cotton rag and pigment inks. It should outlast the wall." }, { title: "Sending it back", text: "Thirty days, for any reason. We pay if it arrives bent." }],
+    note: "Posted on the next boat. Two to four days on the mainland.",
+    buy: { label: "Buy this print", href: "#buy" },
+  } satisfies UI.ProductProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -197,6 +294,14 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   "quote-wall": { headline: "Heard on the pier" },
   pricing: { headline: "Moorings by the month" },
   faq: { headline: "Before you ask", split: true },
+  "route-steps": {},
+  estimate: {},
+  enquiry: {},
+  "event-list": {},
+  countdown: { tinted: true },
+  journal: {},
+  "product-grid": {},
+  product: {},
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */
