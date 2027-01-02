@@ -118,6 +118,84 @@
       ]
     },
     {
+      "name": "nav-bar",
+      "type": "registry:ui",
+      "title": "Nav bar",
+      "categories": [
+        "navigation"
+      ],
+      "description": "The everyday header. It steps aside as you read down and comes back the moment you turn round.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/nav-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/nav-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contents",
+      "type": "registry:ui",
+      "title": "Contents",
+      "categories": [
+        "navigation"
+      ],
+      "description": "Contents that know where you are. The bar stretches over every part that is on screen.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/contents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/contents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "categories": [
+        "navigation"
+      ],
+      "description": "The bar at the bottom of a phone, under the thumb. The mark slides to wherever they go.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-nav",
+      "type": "registry:ui",
+      "title": "Side nav",
+      "categories": [
+        "navigation"
+      ],
+      "description": "A side menu for apps. It folds down to its icons when they want the room, and becomes a drop-down on a phone.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/side-nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/side-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "announcement",
       "type": "registry:ui",
       "title": "Announcement bar",
@@ -173,6 +251,63 @@
           "path": "src/components/marquee.tsx",
           "type": "registry:ui",
           "target": "@ui/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "offline-notice",
+      "type": "registry:ui",
+      "title": "Offline notice",
+      "categories": [
+        "banners"
+      ],
+      "description": "Says when the connection drops and when it is back, so nobody types into a page that has stopped listening.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/offline-notice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/offline-notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "offer-bar",
+      "type": "registry:ui",
+      "title": "Offer bar",
+      "categories": [
+        "banners"
+      ],
+      "description": "An offer with a real end to it: how long is left, a code to copy, and a way to put it away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/offer-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/offer-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "service-status",
+      "type": "registry:ui",
+      "title": "Service status",
+      "categories": [
+        "banners"
+      ],
+      "description": "One line that says whether everything is running, and unfolds to say what is not.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/service-status.tsx",
+          "type": "registry:ui",
+          "target": "@ui/service-status.tsx"
         }
       ]
     },
@@ -256,6 +391,65 @@
       ]
     },
     {
+      "name": "hero-letters",
+      "type": "registry:ui",
+      "title": "Letters hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "A few big words with a photograph behind them, seen only through the letters.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-letters.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-letters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-mosaic",
+      "type": "registry:ui",
+      "title": "Mosaic hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "Words beside a leaning wall of photographs that never stops rolling past.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-mosaic.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-mosaic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-form",
+      "type": "registry:ui",
+      "title": "Form hero",
+      "categories": [
+        "heroes"
+      ],
+      "description": "A photograph, a promise and the first question, so people start straight away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/hero-form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hero-form.tsx"
+        }
+      ]
+    },
+    {
       "name": "bento",
       "type": "registry:ui",
       "title": "Bento grid",
@@ -309,6 +503,44 @@
           "path": "src/components/timeline.tsx",
           "type": "registry:ui",
           "target": "@ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-steps",
+      "type": "registry:ui",
+      "title": "Route steps",
+      "categories": [
+        "features"
+      ],
+      "description": "How it works, drawn as a route. The line sails from stop to stop as the page scrolls.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/route-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/route-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-accordion",
+      "type": "registry:ui",
+      "title": "Feature accordion",
+      "categories": [
+        "features"
+      ],
+      "description": "Three to five points that open one at a time, each bringing its own picture with it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/feature-accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/feature-accordion.tsx"
         }
       ]
     },
@@ -389,6 +621,101 @@
       ]
     },
     {
+      "name": "wheel",
+      "type": "registry:ui",
+      "title": "Wheel carousel",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Cards on the rim of a wheel far bigger than the screen. Swipe and it rolls, settling with one at the top.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/wheel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "film-strip",
+      "type": "registry:ui",
+      "title": "Film strip",
+      "categories": [
+        "carousels"
+      ],
+      "description": "One large picture with the whole roll underneath. Run a thumb along the strip and the pictures fly by.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/film-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/film-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drift",
+      "type": "registry:ui",
+      "title": "Drift carousel",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Wide frames passing a view that hardly moves, like looking out of a train.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/drift.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drift.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blinds",
+      "type": "registry:ui",
+      "title": "Blinds",
+      "categories": [
+        "carousels"
+      ],
+      "description": "A slideshow cut into slats. Each one turns to show its part of the next picture, in the direction you were going.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blinds.tsx",
+          "type": "registry:ui",
+          "target": "@ui/blinds.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-ring",
+      "type": "registry:ui",
+      "title": "Carousel ring",
+      "categories": [
+        "carousels"
+      ],
+      "description": "Pictures standing in a circle. Give it a push and it spins on, slows down, and stops with one facing you.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/carousel-ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel-ring.tsx"
+        }
+      ]
+    },
+    {
       "name": "lightbox",
       "type": "registry:ui",
       "title": "Lightbox",
@@ -465,6 +792,83 @@
       ]
     },
     {
+      "name": "view-hours",
+      "type": "registry:ui",
+      "title": "View through the day",
+      "categories": [
+        "galleries"
+      ],
+      "description": "One view from morning to night. Drag across it and the light changes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/view-hours.tsx",
+          "type": "registry:ui",
+          "target": "@ui/view-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-rows",
+      "type": "registry:ui",
+      "title": "Photo rows",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A wall of photographs in full rows, each one its own shape and none of them cropped.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/lightbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/photo-rows.tsx",
+          "type": "registry:ui",
+          "target": "@ui/photo-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panorama",
+      "type": "registry:ui",
+      "title": "Panorama",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A wide view to look along, with the names of what you can see and a small map of where you are in it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/panorama.tsx",
+          "type": "registry:ui",
+          "target": "@ui/panorama.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-table",
+      "type": "registry:ui",
+      "title": "Photo table",
+      "categories": [
+        "galleries"
+      ],
+      "description": "Prints scattered on a table, to push about and pick up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/photo-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/photo-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "quote-spotlight",
       "type": "registry:ui",
       "title": "Quote spotlight",
@@ -522,6 +926,82 @@
       ]
     },
     {
+      "name": "review-summary",
+      "type": "registry:ui",
+      "title": "Review summary",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "The score, how it breaks down, what people mention most, and one review worth reading.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/review-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/review-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "guest-book",
+      "type": "registry:ui",
+      "title": "Guest book",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "Reviews in a visitors’ book, in handwriting, with pages that turn.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/guest-book.tsx",
+          "type": "registry:ui",
+          "target": "@ui/guest-book.tsx"
+        }
+      ]
+    },
+    {
+      "name": "case-study",
+      "type": "registry:ui",
+      "title": "Case studies",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "Work you have done for people, told through what it changed: a picture, a few numbers and what they said.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/case-study.tsx",
+          "type": "registry:ui",
+          "target": "@ui/case-study.tsx"
+        }
+      ]
+    },
+    {
+      "name": "proof-bar",
+      "type": "registry:ui",
+      "title": "Proof bar",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "One quiet line of reasons to trust you, to go straight under a hero.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/proof-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/proof-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "stat-band",
       "type": "registry:ui",
       "title": "Stat band",
@@ -557,6 +1037,45 @@
           "path": "src/components/team-grid.tsx",
           "type": "registry:ui",
           "target": "@ui/team-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "goal",
+      "type": "registry:ui",
+      "title": "Goal",
+      "categories": [
+        "about"
+      ],
+      "description": "Money raised, miles walked or seats sold, as a tide coming in. The boat floats up with it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/goal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/goal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "letter",
+      "type": "registry:ui",
+      "title": "Letter",
+      "categories": [
+        "about"
+      ],
+      "description": "A note from the person behind it, on paper, with their picture clipped on. It is signed as it comes into view.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/letter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/letter.tsx"
         }
       ]
     },
@@ -597,6 +1116,127 @@
           "path": "src/components/price-list.tsx",
           "type": "registry:ui",
           "target": "@ui/price-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "estimate",
+      "type": "registry:ui",
+      "title": "Estimate",
+      "categories": [
+        "pricing"
+      ],
+      "description": "A rough price that adds itself up as they answer, with a receipt that shows how it got there.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/estimate.tsx",
+          "type": "registry:ui",
+          "target": "@ui/estimate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-table",
+      "type": "registry:ui",
+      "title": "Plan table",
+      "categories": [
+        "pricing"
+      ],
+      "description": "Every plan side by side, feature by feature. The names stay in view as the list goes by.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/plan-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/plan-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:ui",
+      "title": "Product grid",
+      "categories": [
+        "shop"
+      ],
+      "description": "Things to buy. Swipe a photo on a phone, or point at it, to see the next one.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/product-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/product-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "type": "registry:ui",
+      "title": "Product",
+      "categories": [
+        "shop"
+      ],
+      "description": "One thing to buy: pictures to swipe, options that change the price, and the small print folded away.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/odometer"
+      ],
+      "files": [
+        {
+          "path": "src/components/product.tsx",
+          "type": "registry:ui",
+          "target": "@ui/product.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basket",
+      "type": "registry:ui",
+      "title": "Basket",
+      "categories": [
+        "shop"
+      ],
+      "description": "A basket that slides in from the side, or up from the bottom of a phone. It is still there when they come back.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/odometer",
+        "peternovarro/novara-ui/sheet",
+        "peternovarro/novara-ui/stepper"
+      ],
+      "files": [
+        {
+          "path": "src/components/basket.tsx",
+          "type": "registry:ui",
+          "target": "@ui/basket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-look",
+      "type": "registry:ui",
+      "title": "Shop the picture",
+      "categories": [
+        "shop"
+      ],
+      "description": "One picture with everything in it for sale. Press a pin to see what it is, or point at the list to see where.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/shop-look.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shop-look.tsx"
         }
       ]
     },
@@ -682,6 +1322,241 @@
       ]
     },
     {
+      "name": "enquiry",
+      "type": "registry:ui",
+      "title": "Enquiry",
+      "categories": [
+        "contact"
+      ],
+      "description": "One question at a time, then a last look at every answer before it goes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/button",
+        "peternovarro/novara-ui/input",
+        "peternovarro/novara-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/enquiry.tsx",
+          "type": "registry:ui",
+          "target": "@ui/enquiry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "areas",
+      "type": "registry:ui",
+      "title": "Areas covered",
+      "categories": [
+        "contact"
+      ],
+      "description": "Where you work, with a quick check for anyone who only wants to know about their own street.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/areas.tsx",
+          "type": "registry:ui",
+          "target": "@ui/areas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-list",
+      "type": "registry:ui",
+      "title": "Event list",
+      "categories": [
+        "events"
+      ],
+      "description": "What is on, by month. Anything that is over drops off by itself, and the rest can go straight into a calendar.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/event-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/event-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "categories": [
+        "events"
+      ],
+      "description": "Days, hours, minutes and seconds to a real date, and something to say when it comes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/countdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/countdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "type": "registry:ui",
+      "title": "Schedule",
+      "categories": [
+        "events"
+      ],
+      "description": "What is on, when and where, across a day or several. People can pick what they want and see where two things clash.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/schedule.tsx",
+          "type": "registry:ui",
+          "target": "@ui/schedule.tsx"
+        }
+      ]
+    },
+    {
+      "name": "month-events",
+      "type": "registry:ui",
+      "title": "Month of events",
+      "categories": [
+        "events"
+      ],
+      "description": "What is on, as a month to look at. Bars run across the days things last, and a day can be pressed to see only that one.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/calendar",
+        "peternovarro/novara-ui/event-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/month-events.tsx",
+          "type": "registry:ui",
+          "target": "@ui/month-events.tsx"
+        }
+      ]
+    },
+    {
+      "name": "seat-picker",
+      "type": "registry:ui",
+      "title": "Seat picker",
+      "categories": [
+        "events"
+      ],
+      "description": "A plan of the room to choose seats from, with a button that finds the best ones together.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/seat-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/seat-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "type": "registry:ui",
+      "title": "Journal",
+      "categories": [
+        "journal"
+      ],
+      "description": "News and articles. The newest gets a picture, and the rest are a list whose pictures follow the pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/journal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/journal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article",
+      "type": "registry:ui",
+      "title": "Article",
+      "categories": [
+        "journal"
+      ],
+      "description": "A whole article from plain data. On a wide screen the contents keep pace beside it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/contents"
+      ],
+      "files": [
+        {
+          "path": "src/components/article.tsx",
+          "type": "registry:ui",
+          "target": "@ui/article.tsx"
+        }
+      ]
+    },
+    {
+      "name": "front-page",
+      "type": "registry:ui",
+      "title": "Front page",
+      "categories": [
+        "journal"
+      ],
+      "description": "Your writing laid out like a newspaper, with one story leading and the rest finding their size.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/front-page.tsx",
+          "type": "registry:ui",
+          "target": "@ui/front-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "read-aloud",
+      "type": "registry:ui",
+      "title": "Read aloud",
+      "categories": [
+        "journal"
+      ],
+      "description": "Reads an article out with the voice the device already has, marking each sentence as it goes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/read-aloud.tsx",
+          "type": "registry:ui",
+          "target": "@ui/read-aloud.tsx"
+        }
+      ]
+    },
+    {
+      "name": "archive",
+      "type": "registry:ui",
+      "title": "Archive",
+      "categories": [
+        "journal"
+      ],
+      "description": "Everything you have ever written, by year, with a box to search it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/journal"
+      ],
+      "files": [
+        {
+          "path": "src/components/archive.tsx",
+          "type": "registry:ui",
+          "target": "@ui/archive.tsx"
+        }
+      ]
+    },
+    {
       "name": "faq",
       "type": "registry:block",
       "title": "FAQ",
@@ -716,6 +1591,63 @@
           "path": "src/components/faq-search.tsx",
           "type": "registry:ui",
           "target": "@ui/faq-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-chat",
+      "type": "registry:ui",
+      "title": "FAQ chat",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Common questions as a conversation. People press one and the answer comes back, in words you wrote.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/faq-chat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-pane",
+      "type": "registry:ui",
+      "title": "Question pane",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Questions on one side and the answer, large, on the other. Each answer has an address of its own.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/faq-pane.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq-pane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "helpful",
+      "type": "registry:ui",
+      "title": "Was it helpful?",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Did this help? Yes is one press. No asks why, and lets them say.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/helpful.tsx",
+          "type": "registry:ui",
+          "target": "@ui/helpful.tsx"
         }
       ]
     },
@@ -760,6 +1692,45 @@
       ]
     },
     {
+      "name": "cta-bar",
+      "type": "registry:ui",
+      "title": "Call bar",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "Call, message or book, always under the thumb. It gets out of the way of the footer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-words",
+      "type": "registry:ui",
+      "title": "Moving words",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "One thing to do, said very large, running across the whole page. All of it is the link.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-words.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-words.tsx"
+        }
+      ]
+    },
+    {
       "name": "footer",
       "type": "registry:block",
       "title": "Footer",
@@ -794,6 +1765,123 @@
           "path": "src/components/footer-giant.tsx",
           "type": "registry:ui",
           "target": "@ui/footer-giant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-reveal",
+      "type": "registry:ui",
+      "title": "Reveal footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "The page lifts like a curtain and the footer is already there behind it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer-reveal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-horizon",
+      "type": "registry:ui",
+      "title": "Horizon footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "Ends the page on a view of the hills, at whatever time it is where the visitor is. The windows light up after dark.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer-horizon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer-horizon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:ui",
+      "title": "Not found",
+      "categories": [
+        "pages"
+      ],
+      "description": "For the page that is not there. A radar goes looking, and everywhere they might have meant turns up on it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/not-found.tsx",
+          "type": "registry:ui",
+          "target": "@ui/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:ui",
+      "title": "Sign in",
+      "categories": [
+        "pages"
+      ],
+      "description": "Email, password and nothing in the way. Mistakes are explained, and the password can be shown.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/sign-in.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coming-soon",
+      "type": "registry:ui",
+      "title": "Coming soon",
+      "categories": [
+        "pages"
+      ],
+      "description": "For before you open. A lighthouse beam goes round and shows the picture a slice at a time.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/coming-soon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/coming-soon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "policy",
+      "type": "registry:ui",
+      "title": "Policy page",
+      "categories": [
+        "pages"
+      ],
+      "description": "Privacy, terms or returns, with what each part means said plainly beside the full wording.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/article",
+        "peternovarro/novara-ui/contents"
+      ],
+      "files": [
+        {
+          "path": "src/components/policy.tsx",
+          "type": "registry:ui",
+          "target": "@ui/policy.tsx"
         }
       ]
     },
@@ -965,6 +2053,25 @@
           "path": "src/components/tear-ticket.tsx",
           "type": "registry:ui",
           "target": "@ui/tear-ticket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch card",
+      "categories": [
+        "cards"
+      ],
+      "description": "Foil to scratch away with a finger, and anything you like underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/scratch-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scratch-card.tsx"
         }
       ]
     },
@@ -1194,6 +2301,240 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "categories": [
+        "forms"
+      ],
+      "description": "A month of days to choose from. Swipe it, use the arrow keys, or jump straight to a far-off year.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "categories": [
+        "forms"
+      ],
+      "description": "A date to type or to pick. It understands 14/6, 14 June and tomorrow.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/calendar",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:ui",
+      "title": "Date range",
+      "categories": [
+        "forms"
+      ],
+      "description": "Arrive and leave. It counts the nights and will not book across one that is taken.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/calendar",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/date-range.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "categories": [
+        "forms"
+      ],
+      "description": "A list you can type into, for when there are too many choices to scroll through.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags input",
+      "categories": [
+        "forms"
+      ],
+      "description": "Several short answers in one box, such as names, skills or email addresses. Paste a whole list and it splits itself up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tags-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tags-input.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "categories": [
+        "forms"
+      ],
+      "description": "Two to five short choices side by side, with a marker that slides between them.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/segmented.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "categories": [
+        "forms"
+      ],
+      "description": "A password box that can be read back, with plain advice on making it harder to guess and a padlock that shuts when it is good enough.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field.tsx"
+        },
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "categories": [
+        "forms"
+      ],
+      "description": "One number on a bar big enough to hold its own words, for a thumb rather than a pointer.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:ui",
+      "title": "Swatches",
+      "categories": [
+        "forms"
+      ],
+      "description": "Colours and materials to choose between, with the name always written out.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/swatches.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swatches.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:ui",
+      "title": "Signature",
+      "categories": [
+        "forms"
+      ],
+      "description": "Sign with a finger, a pen or a mouse, in ink that thins as you speed up. Anyone who cannot draw can type instead.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/signature.tsx",
+          "type": "registry:ui",
+          "target": "@ui/signature.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "categories": [
+        "forms"
+      ],
+      "description": "Words that turn into a box when pressed, in the same place and the same type.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -1247,6 +2588,82 @@
           "path": "src/components/toast-island.tsx",
           "type": "registry:ui",
           "target": "@ui/toast-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-undo",
+      "type": "registry:ui",
+      "title": "Undo toast",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Take it back. The edge of the pill drains while there is still time, and nothing is really deleted until it has.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-undo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-undo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-receipt",
+      "type": "registry:ui",
+      "title": "Receipt toast",
+      "categories": [
+        "toasts"
+      ],
+      "description": "A small receipt that prints from the top of the screen, line by line, then tears off.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast-receipt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast-receipt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-tray",
+      "type": "registry:ui",
+      "title": "Task tray",
+      "categories": [
+        "toasts"
+      ],
+      "description": "Uploads and exports that carry on while they do something else, each with its own progress, cancel and try again.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/task-tray.tsx",
+          "type": "registry:ui",
+          "target": "@ui/task-tray.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-bell",
+      "type": "registry:ui",
+      "title": "Notification bell",
+      "categories": [
+        "toasts"
+      ],
+      "description": "A bell that swings when something new arrives, with everything that happened underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/notification-bell.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notification-bell.tsx"
         }
       ]
     },
@@ -1346,6 +2763,64 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A small panel beside the button that opened it, for a few settings or a bit more detail.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A link that shows what is behind it: a picture, a title and a line, without leaving the page.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Guided tour",
+      "categories": [
+        "overlays"
+      ],
+      "description": "Shows somebody round a screen one thing at a time, with a light on what you are talking about.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tour.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tour.tsx"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -1403,6 +2878,183 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity feed",
+      "categories": [
+        "data"
+      ],
+      "description": "Who did what and when, newest first and gathered into days.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/activity-feed.tsx",
+          "type": "registry:ui",
+          "target": "@ui/activity-feed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "board",
+      "type": "registry:ui",
+      "title": "Board",
+      "categories": [
+        "data"
+      ],
+      "description": "Jobs in columns, to drag from one to the next with a mouse, a finger or the keyboard.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/board.tsx",
+          "type": "registry:ui",
+          "target": "@ui/board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart frame",
+      "categories": [
+        "charts"
+      ],
+      "description": "A title, a legend, a table to swap to and a plot that answers to touch and the arrow keys, ready for marks of your own.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "categories": [
+        "charts"
+      ],
+      "description": "How something has changed over time. Point, drag a finger or use the arrow keys to read any moment of it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "categories": [
+        "charts"
+      ],
+      "description": "How much of each, standing up for short names or lying down for long ones, side by side or piled up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "categories": [
+        "charts"
+      ],
+      "description": "A line the size of a word, to sit beside a number and show which way it has been going.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat card",
+      "categories": [
+        "charts"
+      ],
+      "description": "One number, whether it is going the right way, and the shape of how it got there.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "src/components/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share bar",
+      "categories": [
+        "charts"
+      ],
+      "description": "What a whole is made of, as one bar cut into pieces. Easier to read than a pie, and it fits on a phone.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/share-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/share-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-heat",
+      "type": "registry:ui",
+      "title": "Calendar heat",
+      "categories": [
+        "charts"
+      ],
+      "description": "A year of days at a glance, so busy weeks and quiet ones show themselves.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar-heat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar-heat.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -1456,6 +3108,82 @@
           "path": "src/components/tide-loader.tsx",
           "type": "registry:ui",
           "target": "@ui/tide-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture",
+      "type": "registry:ui",
+      "title": "Picture",
+      "categories": [
+        "loading"
+      ],
+      "description": "An image that holds its place, arrives softly and says so if it cannot be had.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/picture.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wait-steps",
+      "type": "registry:ui",
+      "title": "Wait steps",
+      "categories": [
+        "loading"
+      ],
+      "description": "For waits with parts to them: what is being done now, what is finished and what is still to come.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/wait-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/wait-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-progress",
+      "type": "registry:ui",
+      "title": "Page progress",
+      "categories": [
+        "loading"
+      ],
+      "description": "A line along the top while the next page is on its way. Never shown for anything quick.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/page-progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "load-more",
+      "type": "registry:ui",
+      "title": "Load more",
+      "categories": [
+        "loading"
+      ],
+      "description": "The end of a long list: how much they have seen, and a button for some more.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/load-more.tsx",
+          "type": "registry:ui",
+          "target": "@ui/load-more.tsx"
         }
       ]
     },
@@ -1800,6 +3528,169 @@
           "path": "src/components/section.tsx",
           "type": "registry:ui",
           "target": "@ui/section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "categories": [
+        "foundation"
+      ],
+      "description": "More than fifty line icons drawn to sit together, asked for by name so data can use them too.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snow",
+      "type": "registry:ui",
+      "title": "Snow",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Snow that falls, settles on your cards and can be brushed off again.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/snow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/snow.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-sky",
+      "type": "registry:ui",
+      "title": "Night sky",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "The stars that are really over a place at a given moment, with the constellations drawn in as you point.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/night-sky.tsx",
+          "type": "registry:ui",
+          "target": "@ui/night-sky.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meadow",
+      "type": "registry:ui",
+      "title": "Meadow",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Long grass or ripe wheat along the bottom of a section, leaning with the wind and parting round your hand.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/meadow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meadow.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drafting",
+      "type": "registry:ui",
+      "title": "Drafting paper",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Squared paper with rulers and a pair of lines that measure wherever you point.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/drafting.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drafting.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:ui",
+      "title": "Halftone",
+      "categories": [
+        "photos"
+      ],
+      "description": "A photograph printed in dots, the way a newspaper would. Hold over it to see the real thing.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/halftone.tsx",
+          "type": "registry:ui",
+          "target": "@ui/halftone.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reflection",
+      "type": "registry:ui",
+      "title": "Reflection",
+      "categories": [
+        "photos"
+      ],
+      "description": "Puts your photograph at the edge of still water, with the reflection moving underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/reflection.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reflection.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
         }
       ]
     },

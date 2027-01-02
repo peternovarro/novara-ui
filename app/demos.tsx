@@ -2,10 +2,16 @@
 
 import * as React from "react";
 import {
-  Badge, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, ContourField, CopyButton, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton,
-  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, Odometer, OtpInput, Pagination, Progress, RadioCards, RainGlass, RangeSlider, Rating, Redact,
-  Scramble, ScrollHighlight, Section, Select, Sheet, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
-  TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, useToast, useToastIsland, useToastStack, WeightWave,
+  Badge, BasketButton, BasketProvider, Button, Card, Caustics, Checkbox, CommandMenu, Compare, Consent, Contents, ContourField, CopyButton, CtaBar, Develop, Dialog, Dock, DotField, FileDrop, FlipCard, HoldButton, Icon, ICONS,
+  InkButton, Input, Lantern, Loupe, Marker, Marquee, Menu, Mist, NotificationBell, type Notice, Odometer, OfflineNotice, OtpInput, Pagination, Product, Progress, RadioCards, RainGlass, RangeSlider, Rating, ReceiptProvider, Redact,
+  Scramble, ScrollHighlight, Section, Select, Sheet, SideNav, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, TabBar, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
+  TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
+  Calendar, Combobox, DatePicker, DateRange, dayWords, InlineEdit, PasswordField, Popover, Segmented, Signature, type SignatureValue, Slider, Swatches, TagsInput,
+  HoverCard, Picture, Tour,
+  Drafting, Halftone, Meadow, NightSky, Reflection, ScratchCard, Snow,
+  Helpful, LoadMore, PageProgress, WaitSteps,
+  ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
+  type ActivityEntry, type BoardCard,
 } from "../src";
 import { FRAMES, PHOTOS, sample, SAMPLES } from "../lib/samples";
 import { Block, isBlock } from "./blocks";
@@ -343,7 +349,460 @@ function Scroller({ children, label }: { children: React.ReactNode; label: strin
 /** Room above and below, so a scroll effect has somewhere to go. */
 const Room = ({ children }: { children: React.ReactNode }) => <div className="scroll-room">{children}</div>;
 
+/** Sample dates are far away so they never go stale. Previews bring them to the coming year, once the visitor's clock can be asked, by a whole number of weeks so that a weekend is still a weekend. */
+function Soon({ block }: { block: string }) {
+  const [props, setProps] = React.useState<Record<string, unknown> | null>(null);
+  React.useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear() + (now.getMonth() > 2 ? 1 : 0);
+    const weeks = Math.round((Date.UTC(year, 5) - Date.UTC(2031, 5)) / 6048e5);
+    const near = (date: string) => new Date(Date.parse(date) + weeks * 6048e5).toISOString().slice(0, 10);
+    setProps(JSON.parse(JSON.stringify(sample(block)).replaceAll(/2031-\d\d-\d\d/g, near).replaceAll("2031-", `${year}-`)) as Record<string, unknown>);
+  }, [block]);
+  const { headline: _, ...spacing } = FRAMES[block] ?? {};
+  return props ? <Block block={block} props={props} section={spacing} /> : null;
+}
+
+function ContentsDemo() {
+  const parts = [["packing", "What to pack"], ["boots", "Boots"], ["route", "The long way round"], ["cafe", "The café"]] as const;
+  return (
+    <Scroller label="Contents preview">
+      <div className="contents-demo">
+        <Contents items={parts.map(([id, label], index) => ({ id: `demo-${id}`, label, sub: index === 1 }))} />
+        <div>{parts.map(([id, label]) => <section key={id} id={`demo-${id}`}><h3>{label}</h3><p>Turn left at the pier, not right. Everyone turns right. The left path climbs through pines for an hour and comes out above the whole sound.</p><p>Bring water, a proper coat and something to sit on. There is no shop.</p></section>)}</div>
+      </div>
+    </Scroller>
+  );
+}
+
+const shop = { freeFrom: 60, note: "Delivery is £4, or free over £60.", onCheckout: () => wait(1200) };
+function BasketButtons() {
+  const { add } = useBasket();
+  const prints = [{ name: "The evening boat", detail: "A3, oak frame", price: 74, image: PHOTOS.ferry.src }, { name: "Calf Sands", detail: "A4, no frame", price: 24, image: PHOTOS.bay.src }];
+  return <div className="row middle">{prints.map((print) => <Button key={print.name} size="sm" variant="secondary" onClick={() => add(print)}>Add {print.name}</Button>)}<BasketButton /></div>;
+}
+function ProductDemo() {
+  const { add } = useBasket();
+  const { buy: _, ...print } = SAMPLES.product;
+  return <Section><Product {...print} onAdd={async ({ name, choices, price, image }) => { await wait(500); add({ name, price, image, detail: Object.values(choices).join(", ") }); }} /></Section>;
+}
+
+function TabBarDemo() {
+  const [at, setAt] = React.useState("#trips");
+  return (
+    <div className="phone-demo">
+      <img {...PHOTOS.harbour} />
+      <TabBar inline current={at} onSelect={setAt} items={[{ label: "Home", href: "#home", icon: "home" }, { label: "Trips", href: "#trips", icon: "boat", badge: 2 }, { label: "Map", href: "#map", icon: "map" }, { label: "Saved", href: "#saved", icon: "heart" }, { label: "You", href: "#you", icon: "user" }]} />
+    </div>
+  );
+}
+
+function SideNavDemo() {
+  const [at, setAt] = React.useState("#berths");
+  return (
+    <div className="app-demo">
+      <SideNav brand="Harbour office" storageKey="demo-side" current={at} onSelect={setAt} groups={[
+        { items: [{ label: "Today", href: "#today", icon: "sun" }, { label: "Berths", href: "#berths", icon: "boat", badge: 4 }, { label: "Calendar", href: "#calendar", icon: "calendar" }] },
+        { title: "Money", items: [{ label: "Invoices", href: "#invoices", icon: "file" }, { label: "Reports", href: "#reports", icon: "chart" }] },
+      ]} foot={{ label: "Bea Lindqvist", text: "Harbour master", href: "#account" }} />
+      <p className="big-word">{at.slice(1, 2).toUpperCase() + at.slice(2)}</p>
+    </div>
+  );
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const GUSTS = [12, 18, 15, 24, 34, 29, 21, 16];
+/** The same made-up timetable every time: no boats on a Tuesday, dearer at the weekend. */
+const weekday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
+const fare = (date: string) => [34, 22, 0, 22, 24, 29, 34][weekday(date)]!;
+const taken = (date: string) => [11, 12, 23].includes(Number(date.slice(8)));
+const HARBOURS = [
+  { value: "orra", label: "Great Orra", text: "North pier, by the lighthouse", group: "Islands" },
+  { value: "holm", label: "North Holm", text: "The stone jetty", group: "Islands" },
+  { value: "calf", label: "The Calf", text: "Landing by small boat only", group: "Islands" },
+  { value: "skarv", label: "Skarvøy", text: "East quay", group: "Islands" },
+  { value: "merrin", label: "Little Merrin", text: "Closed until April", group: "Islands", disabled: true },
+  { value: "dunmore", label: "Dunmore", text: "Beside the railway station", group: "Mainland", keywords: "train car park" },
+  { value: "tarrow", label: "Port Tarrow", text: "Car ferry terminal", group: "Mainland", keywords: "car vehicle" },
+  { value: "eglise", label: "Saint-Église", text: "The old fishing harbour", group: "Mainland" },
+  { value: "kell", label: "Kellness", text: "Market pier", group: "Mainland" },
+];
+
+function CalendarDemo() {
+  const [day, setDay] = React.useState<string | null>(null);
+  return (
+    <div className="calendar-demo">
+      <Calendar label="Day of the crossing" min="today" isFree={(date) => fare(date) > 0} note={(date) => (fare(date) ? `£${fare(date)}` : undefined)} onValueChange={setDay} />
+      <p className="quiet" role="status">{day ? `${dayWords(day)}, £${fare(day)} each` : "No boats on a Tuesday."}</p>
+    </div>
+  );
+}
+
+function PopoverDemo() {
+  const [adults, setAdults] = React.useState(2);
+  const [children, setChildren] = React.useState(1);
+  return (
+    <Popover trigger={`${adults + children} ${adults + children === 1 ? "passenger" : "passengers"}`}>
+      {(close) => (
+        <div className="popover-demo">
+          <Stepper label="Adults" min={1} max={8} value={adults} onValueChange={setAdults} />
+          <Stepper label="Children" min={0} max={8} value={children} onValueChange={setChildren} />
+          <Button size="sm" onClick={close}>Done</Button>
+        </div>
+      )}
+    </Popover>
+  );
+}
+
+function SegmentedDemo() {
+  const [kind, setKind] = React.useState("return");
+  const words: Record<string, string> = { single: "£14. One crossing, any boat today.", return: "£24. Come back whenever you like this month.", day: "£22. Hop on and off until midnight." };
+  return (
+    <div className="form fields-demo">
+      <Segmented legend="Ticket" value={kind} onValueChange={setKind} options={[{ value: "single", label: "Single" }, { value: "return", label: "Return" }, { value: "day", label: "Day" }]} />
+      <p className="quiet">{words[kind]}</p>
+    </div>
+  );
+}
+
+function SliderDemo() {
+  return (
+    <div className="form fields-demo">
+      <Slider label="Cabin heating" min={5} max={25} defaultValue={18} format={(value) => `${value}°`} marks={[{ at: 5, label: "Frost" }, { at: 12, label: "Away" }, { at: 18, label: "Cosy" }, { at: 25, label: "Sauna" }]} />
+      <Slider label="Lamp" defaultValue={40} step={5} format={(value) => (value ? `${value}%` : "Off")} />
+    </div>
+  );
+}
+
+function SignatureDemo() {
+  const [signed, setSigned] = React.useState<SignatureValue | null>(null);
+  return (
+    <div className="sign-demo">
+      <Signature label="Sign for the keys to High Cabins" hint="Bea Lindqvist" onValueChange={setSigned} />
+      <Button size="sm" disabled={!signed}>Hand over the keys</Button>
+    </div>
+  );
+}
+
+function HoverCardDemo() {
+  return (
+    <p className="link-demo">
+      From the pier it is forty minutes to{" "}
+      <HoverCard href="#great-orra" title="Great Orra" text="Painted houses, one bakery and the best crab sandwich for sixty miles." image={{ ...PHOTOS.harbour, alt: "" }} note="Four boats a day">Great Orra</HoverCard>. Stay on and you come to{" "}
+      <HoverCard href="#the-calf" title="The Calf" text="Nobody lives here but the seals, and they would rather you stayed on the path." image={{ ...PHOTOS.bay, alt: "" }} note="May to September">The Calf</HoverCard>, where the ramp is steep and the beach is empty.
+    </p>
+  );
+}
+
+function TourDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [said, setSaid] = React.useState("");
+  return (
+    <div className="tour-demo">
+      <div className="tour-demo-app">
+        <div id="tour-next"><span>Next boat</span><strong>12:20 to Great Orra</strong></div>
+        <div id="tour-deck"><span>Front deck</span><strong>Dry, a little wind</strong></div>
+        <div id="tour-ticket"><span>Your ticket</span><strong>Two people, one dog</strong></div>
+      </div>
+      <Button onClick={() => { setSaid(""); setOpen(true); }}>Show me round</Button>
+      <p role="status">{said}</p>
+      <Tour
+        open={open}
+        onClose={(finished) => { setOpen(false); setSaid(finished ? "That is everything." : "You can start it again whenever you like."); }}
+        doneLabel="Got it"
+        steps={[
+          { title: "Welcome aboard", text: "Three things, and then you will know your way round." },
+          { target: "#tour-next", title: "Your next boat", text: "This changes by itself if the weather does, so there is no need to keep looking." },
+          { target: "#tour-deck", title: "What it is like out there", text: "The crew write this, standing on the deck." },
+          { target: "#tour-ticket", title: "Your ticket", text: "Show it at the ramp. It works with no signal." },
+        ]}
+      />
+    </div>
+  );
+}
+
+/** A blurred twenty pixel copy of the harbour, small enough to travel inside the page. */
+const TINY = "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoUAA8APtFUo0uoJKMhsAgBABoJQBOmUGPdCWzOMeFo7oCrhxAA/tYP/Qmh68bKMT47QTGBygXojIIQkNnuyP1cV85uWh9VPuAqnADaCqMkISq13C+FRdXRWJElD9058sbqX4Q3hRFxKFvn/vDJ8bwdwU4YL3SDlEAAAA==";
+
+function PictureDemo() {
+  const [turn, setTurn] = React.useState(0);
+  // The preview keeps the real one back for a moment, so there is something to see on a fast connection.
+  const [hold, setHold] = React.useState(true);
+  React.useEffect(() => {
+    setHold(true);
+    const timer = window.setTimeout(() => setHold(false), 1400);
+    return () => window.clearTimeout(timer);
+  }, [turn]);
+  return (
+    <div className="picture-demo" data-hold={hold || undefined}>
+      <div>
+        <Picture {...PHOTOS.harbour} ratio="4 / 3" tiny={TINY} />
+        <Picture src="/demo/not-there.webp" alt="The seals on Calf Sands" ratio="4 / 3" colour="#7f95a3" />
+      </div>
+      <Button size="sm" onClick={() => setTurn(turn + 1)}>Load it again</Button>
+    </div>
+  );
+}
+
+function InlineEditDemo() {
+  return (
+    <div className="edit-demo">
+      <h3><InlineEdit label="Name of the boat" defaultValue="The Maud" onSave={(next) => new Promise((done, fail) => setTimeout(() => (/titanic/i.test(next) ? fail(new Error("The harbour master will not allow that one.")) : done()), 500))} /></h3>
+      <div><InlineEdit label="Notes" multiline optional placeholder="Add a note" defaultValue="Carried the post from 1962 until the bridge opened. Starts on the second pull." /></div>
+    </div>
+  );
+}
+
+function SwatchesDemo() {
+  return (
+    <div className="form fields-demo">
+      <Swatches legend="Colour" defaultValue="harbour" options={[{ value: "harbour", label: "Harbour blue", colour: "#2f5d7c" }, { value: "oilskin", label: "Oilskin", colour: "#d9a21b" }, { value: "deckchair", label: "Deckchair", colour: ["#f1ead9", "#b4442f"] }, { value: "moss", label: "Moss", colour: "#5c6b3c", soldOut: true }, { value: "soot", label: "Soot", colour: "#22252a" }, { value: "bone", label: "Bone", colour: "#eee6d6" }]} />
+      <Swatches legend="Lining" options={[{ value: "sea", label: "Evening sea", image: PHOTOS.dusk.src }, { value: "snow", label: "Snowfield", image: PHOTOS.winter.src }, { value: "light", label: "Lighthouse", image: PHOTOS.lighthouse.src }]} />
+    </div>
+  );
+}
+
+function WindDemo() {
+  const scale = chartScale(0, 40);
+  const labels = GUSTS.map((_, index) => `${String(index * 3).padStart(2, "0")}:00`);
+  return (
+    <Chart title="Gusts at the pier" text="Knots, yesterday. A chart of our own, drawn inside the frame." table={{ head: ["", "Knots"], rows: labels.map((label, index) => [label, String(GUSTS[index])]) }}>
+      <ChartPlot bands name="Gusts at the pier" labels={labels} scale={scale} side={String} read={(at) => [{ name: "knots", value: String(GUSTS[at]), colour: chartColour(0) }]}>
+        {() => GUSTS.map((gust, index) => <svg key={index} className="gust" viewBox="0 0 24 24" aria-hidden="true" style={{ top: `${scale.place(gust)}%`, left: `${((index + 0.5) / GUSTS.length) * 100}%`, color: chartColour(0), rotate: `${index * 23 - 60}deg` }}><path d="M12 3l6 17-6-4-6 4z" fill="currentColor" /></svg>)}
+      </ChartPlot>
+    </Chart>
+  );
+}
+
+/** A year of bookings made up from the day number, so it is the same every time. Busy at weekends and in summer. */
+const BOOKINGS = Array.from({ length: 371 }, (_, index) => {
+  const day = new Date(Date.UTC(2026, 11, 28) + index * 86400000);
+  const summer = Math.max(0, Math.sin(((index - 80) / 365) * Math.PI * 2)) * 16;
+  const weekend = [0, 6].includes(day.getUTCDay()) ? 9 : 0;
+  const chance = Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1;
+  return { date: day.toISOString().slice(0, 10), value: chance < 0.22 ? 0 : Math.round((summer + weekend + 3) * chance) };
+});
+
+const DOINGS: Omit<ActivityEntry, "id" | "at">[] = [
+  { who: "Ines Duarte", did: "sold the last seat on", what: { label: "the 17:30", href: "#boat" }, icon: "tag" },
+  { who: "Tom Okafor", did: "put the kettle on", icon: "check" },
+  { who: "Bea Lindqvist", did: "left a note on", what: { label: "Berth 2" }, icon: "message", note: "Seal asleep on the steps. Use the other ladder." },
+];
+function FeedDemo() {
+  const [entries, setEntries] = React.useState<ActivityEntry[] | null>(null);
+  React.useEffect(() => {
+    const ago = (hours: number) => new Date(Date.now() - hours * 3600000).toISOString();
+    setEntries([
+      { id: "a", who: "Bea Lindqvist", did: "moved", what: { label: "the Maud", href: "#maud" }, at: ago(0.2), icon: "boat" },
+      { id: "b", who: "Tom Okafor", did: "left a note on", what: { label: "Berth 4", href: "#berth" }, at: ago(0.9), icon: "message", note: "The ring is loose again. I have tied her twice." },
+      { id: "c", who: "Ines Duarte", did: "finished", what: { label: "the June timetable" }, at: ago(26), icon: "check" },
+      { id: "d", who: "Wen Li", did: "paid for", what: { label: "a season ticket" }, at: ago(29), icon: "card" },
+    ]);
+  }, []);
+  if (!entries) return null;
+  const more = entries.length - 4;
+  return (
+    <div className="stack wide start feed-demo">
+      <Button size="sm" variant="secondary" disabled={more >= DOINGS.length} onClick={() => setEntries([...entries, { ...DOINGS[more]!, id: `new${more}`, at: new Date().toISOString() }])}>Something happens</Button>
+      <ActivityFeed entries={entries} />
+    </div>
+  );
+}
+
+const JOBS: BoardCard[] = [
+  { id: "1", column: "todo", tag: "Paint", title: "New name on the stern", text: "She is the Maud, not the Mud.", who: { name: "Ines Duarte" } },
+  { id: "2", column: "todo", tag: "Rigging", title: "Splice the spare line", who: { name: "Tom Okafor" } },
+  { id: "3", column: "todo", tag: "Engine", title: "Order a water pump" },
+  { id: "4", column: "doing", tag: "Hull", title: "Scrape and seal below the line", text: "Dry weather until Thursday.", who: { name: "Bea Lindqvist" } },
+  { id: "5", column: "doing", tag: "Electrics", title: "Mend the mast light", who: { name: "Wen Li" } },
+  { id: "6", column: "done", tag: "Engine", title: "Change the oil", who: { name: "Tom Okafor" } },
+];
+
+const TRIPS = ["Great Orra, 14 June", "North Holm, 2 July", "The Calf, 19 July"];
+function UndoDemo() {
+  const undoable = useUndo();
+  const [trips, setTrips] = React.useState(TRIPS);
+  const remove = (trip: string) => {
+    setTrips((now) => now.filter((other) => other !== trip));
+    undoable({ message: `${trip.split(",")[0]} removed`, onUndo: () => setTrips((now) => TRIPS.filter((other) => other === trip || now.includes(other))) });
+  };
+  return (
+    <div className="stack form">
+      <ul className="demo-list">{trips.map((trip) => <li key={trip}><span>{trip}</span><Button size="sm" variant="ghost" aria-label={`Remove ${trip}`} onClick={() => remove(trip)}>Remove</Button></li>)}</ul>
+      {trips.length ? null : <Button size="sm" variant="secondary" onClick={() => setTrips(TRIPS)}>Start again</Button>}
+    </div>
+  );
+}
+
+function ReceiptButtons() {
+  const print = useReceipt();
+  return <Button onClick={() => print({ title: "Orra Ferries", lines: [{ label: "2 adults, day ticket", value: "£44.00" }, { label: "1 bike", value: "Free" }, { label: "Hot lunch", value: "£11.50" }], total: { label: "Paid", value: "£55.50" }, note: "We have emailed you a copy." })}>Pay £55.50</Button>;
+}
+
+function TaskButtons() {
+  const run = useTask();
+  const next = React.useRef(0);
+  const files = ["harbour-at-dawn.jpg", "gull-stack.jpg", "crew-photo.jpg", "old-light.mov"];
+  const upload = (fails: boolean) => {
+    let tries = 0;
+    run(files[next.current++ % files.length]!, async ({ report, signal }) => {
+      tries += 1;
+      for (let part = 0; part <= 1; part += 0.04 + Math.random() * 0.06) {
+        if (signal.aborted) return;
+        report(part);
+        if (fails && tries === 1 && part > 0.6) throw new Error("The signal dropped at 60%");
+        await wait(170);
+      }
+    });
+  };
+  return <div className="row"><Button size="sm" onClick={() => { upload(false); upload(false); }}>Upload two photos</Button><Button size="sm" variant="secondary" onClick={() => upload(true)}>Upload with a bad signal</Button></div>;
+}
+
+const NEWS = [
+  { title: "Boarding at pier 2", text: "Great Orra, 09:40" }, { title: "Isla sent you a photo", text: "From the top deck", image: PHOTOS.ferry.src },
+  { title: "The 11:05 is running late", text: "Now expected at 11:25" }, { title: "Your ticket is ready", text: "It works without a signal" },
+];
+function BellDemo() {
+  const [items, setItems] = React.useState<Notice[]>([]);
+  const next = React.useRef(0);
+  const add = (minutes: number) => ({ ...NEWS[next.current % NEWS.length]!, id: String(next.current++), at: new Date(Date.now() - minutes * 60000).toISOString() });
+  React.useEffect(() => setItems([add(4), add(52), { ...add(1500), read: true }]), []);
+  return <div className="stack bell-demo"><NotificationBell items={items} /><Button size="sm" variant="secondary" onClick={() => setItems((now) => [add(0), ...now])}>Something happens</Button></div>;
+}
+
+function OfflineDemo() {
+  const [online, setOnline] = React.useState(false);
+  return <div className="stack wide"><OfflineNotice inline online={online} waiting={3} /><Button size="sm" variant="secondary" onClick={() => setOnline(!online)}>{online ? "Lose the signal" : "Get the signal back"}</Button></div>;
+}
+
 const SWATCHES = ["bg", "surface", "borderStrong", "textMuted", "text", "accent", "success", "danger"];
+
+function HalftoneDemo() {
+  const [inks, setInks] = React.useState<"one" | "four">("four");
+  return (
+    <>
+      <Halftone className="fill" {...PHOTOS.harbour} inks={inks} />
+      <div className="corner"><Button size="sm" variant="secondary" onClick={() => setInks(inks === "one" ? "four" : "one")}>{inks === "one" ? "Print it in colour" : "Print it in one ink"}</Button></div>
+    </>
+  );
+}
+
+/** A new card each time, so it can be scratched more than once. */
+function ScratchDemo() {
+  const [card, setCard] = React.useState(0);
+  const [done, setDone] = React.useState(false);
+  return (
+    <div className="stack scratch-demo">
+      <ScratchCard key={card} onReveal={() => setDone(true)}>
+        <div className="scratch-prize"><p className="quiet">You have won</p><p className="big-number">Soup for two</p><p>Show this at the galley on any winter sailing.</p></div>
+      </ScratchCard>
+      {done ? <Button size="sm" variant="secondary" onClick={() => { setCard(card + 1); setDone(false); }}>Give me another</Button> : null}
+    </div>
+  );
+}
+
+/** Goes through its steps, and can be made to go wrong half way. */
+function WaitDemo() {
+  const [at, setAt] = React.useState(1);
+  const [failed, setFailed] = React.useState<string>();
+  const wrong = React.useRef(false);
+  React.useEffect(() => {
+    if (failed || at > 3) return;
+    const timer = window.setTimeout(() => {
+      if (at === 2 && wrong.current) {
+        wrong.current = false;
+        setFailed("Somebody else took those two. We can look again.");
+      } else setAt(at + 1);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [at, failed]);
+  const start = (fails: boolean) => {
+    wrong.current = fails;
+    setFailed(undefined);
+    setAt(0);
+  };
+  return (
+    <div className="stack narrow">
+      <WaitSteps
+        at={at}
+        failed={failed}
+        onRetry={() => setFailed(undefined)}
+        steps={[{ label: "Checking the tides" }, { label: "Finding your seats", note: "Two together, by the window" }, { label: "Holding them for you", note: "For ten minutes" }, { label: "Printing your tickets" }]}
+        done="All set. See you on the quay."
+      />
+      <div className="row"><Button size="sm" variant="secondary" onClick={() => start(false)}>Start again</Button><Button size="sm" variant="secondary" onClick={() => start(true)}>Make it go wrong</Button></div>
+    </div>
+  );
+}
+
+/** A small window with the line along its top edge. */
+function PageProgressDemo() {
+  const pages = [{ name: "The Calf", photo: PHOTOS.bay }, { name: "High Cabins", photo: PHOTOS.winter }, { name: "The Old Light", photo: PHOTOS.lighthouse }];
+  const [at, setAt] = React.useState(0);
+  const [to, setTo] = React.useState<number>();
+  React.useEffect(() => {
+    if (to === undefined) return;
+    const timer = window.setTimeout(() => {
+      setAt(to);
+      setTo(undefined);
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [to]);
+  const page = pages[at]!;
+  return (
+    <div className="stack">
+      <div className="window-demo">
+        <PageProgress active={to !== undefined} within="parent" label="Loading the next page" />
+        <strong>{page.name}</strong>
+        <img {...page.photo} />
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => setTo((at + 1) % pages.length)}>Next page</Button>
+    </div>
+  );
+}
+
+const WALKS = ["Lighthouse loop", "The long beach", "Seal rocks", "Peat road", "High Cabins", "Old harbour", "The two churches", "Gull Stack view", "Post road", "Wreck bay", "The Calf, all round", "North Holm ridge"];
+
+/** The second press fails on purpose, to show what that looks like. */
+function LoadMoreDemo() {
+  const [shown, setShown] = React.useState(4);
+  const presses = React.useRef(0);
+  return (
+    <div className="stack narrow more-demo">
+      <ul className="demo-list">{WALKS.slice(0, shown).map((walk, at) => <li key={walk}><span>{walk}</span><b>{((at * 37) % 90) / 10 + 2} km</b></li>)}</ul>
+      <LoadMore
+        shown={shown}
+        total={WALKS.length}
+        noun="walks"
+        onMore={async () => {
+          presses.current += 1;
+          const fails = presses.current === 2;
+          await new Promise((next) => setTimeout(next, 1100));
+          if (fails) throw new Error("No signal");
+          setShown((now) => Math.min(WALKS.length, now + 4));
+        }}
+      />
+    </div>
+  );
+}
+
+function HelpfulDemo() {
+  return (
+    <Again>{() => (
+      <div className="stack narrow">
+        <p className="lead">Dogs travel free, on a lead, on the outside deck.</p>
+        <Helpful />
+      </div>
+    )}</Again>
+  );
+}
+
+/** Ends the day after tomorrow, whenever that is. */
+function OfferDemo() {
+  const [ends, setEnds] = React.useState<string>();
+  React.useEffect(() => setEnds(new Date(Date.now() + 2.3 * 864e5).toISOString()), []);
+  return ends ? <div className="page-demo"><Block block="offer-bar" props={{ ...sample("offer-bar"), ends }} /><img className="cover" {...PHOTOS.bay} /></div> : null;
+}
 
 export const DEMOS: Record<string, () => React.ReactNode> = {
   section: () => <Section headline="Before you sail" intro="Two things worth knowing, whichever boat you take." split><p className="lead">Boats leave on time. If you can see the ramp lifting, wave, and we will see what we can do.</p></Section>,
@@ -429,10 +888,44 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   "otp-input": OtpDemo,
   "range-slider": RangeDemo,
   stepper: StepperDemo,
+  calendar: CalendarDemo,
+  "date-picker": () => <div className="form fields-demo"><DatePicker id="demo-sailing" label="When are you sailing?" description="Type it or pick it. No boats on a Tuesday." min="today" isFree={(date) => fare(date) > 0} quick={[{ label: "Tomorrow", in: 1 }, { label: "In a week", in: 7 }, { label: "In a month", in: 30 }]} /><DatePicker id="demo-born" label="Date of birth" max="today" placeholder="14 June 1984" /></div>,
+  "date-range": () => <div className="form"><DateRange legend="Your stay at High Cabins" shortest={2} isFree={(night) => !taken(night)} note={(night) => (taken(night) ? undefined : `£${fare(night) + 60}`)} summary={(from, _to, nights) => `£${Array.from({ length: nights }, (_, at) => fare(new Date(Date.parse(from) + at * 864e5).toISOString().slice(0, 10)) + 60).reduce((sum, price) => sum + price, 0)} for the cabin`} /></div>,
+  combobox: () => <div className="form fields-demo"><Combobox id="demo-from" label="Where from?" options={HARBOURS} defaultValue="dunmore" /><Combobox id="demo-to" label="Where to?" placeholder="Try typing eglise" options={HARBOURS} /></div>,
+  "tags-input": () => <div className="form fields-demo"><TagsInput id="demo-interests" label="What do you like?" defaultValue={["Lighthouses", "Wild swimming"]} suggestions={["Lighthouses", "Wild swimming", "Seabirds", "Long walks", "Old boats", "Cake", "Photography"]} most={6} /><TagsInput id="demo-guests" label="Who should get a ticket?" placeholder="name@example.com" check={(tag) => (/^\S+@\S+\.\S+$/.test(tag) ? undefined : `${tag} is not an email address.`)} /></div>,
+  segmented: SegmentedDemo,
+  "password-field": () => <div className="form"><PasswordField id="demo-password" label="Choose a password" avoid={["Bea Lindqvist"]} /></div>,
+  slider: SliderDemo,
+  swatches: SwatchesDemo,
+  signature: SignatureDemo,
+  "hover-card": HoverCardDemo,
+  tour: TourDemo,
+  picture: PictureDemo,
+  "inline-edit": InlineEditDemo,
+  popover: PopoverDemo,
   rating: RatingDemo,
   "file-drop": () => <FileDrop label="Drop photos of the lost item" hint="Or tap to choose. Pictures up to 10 MB." accept="image/*" />,
   "toast-stack": () => <ToastStackProvider><StackToastButtons /></ToastStackProvider>,
   "toast-island": () => <ToastIslandProvider><IslandButtons /></ToastIslandProvider>,
+  "toast-undo": () => <UndoProvider><UndoDemo /></UndoProvider>,
+  "toast-receipt": () => <ReceiptProvider><ReceiptButtons /></ReceiptProvider>,
+  "task-tray": () => <TaskTrayProvider><TaskButtons /></TaskTrayProvider>,
+  "notification-bell": BellDemo,
+  "offline-notice": OfflineDemo,
+  icon: () => <ul className="icon-demo">{ICONS.map((name) => <li key={name}><Icon name={name} size={26} /><span>{name}</span></li>)}</ul>,
+  "tab-bar": TabBarDemo,
+  "side-nav": SideNavDemo,
+  "cta-bar": () => <div className="phone-demo"><img {...PHOTOS.winter} /><CtaBar inline note="Open until 18:00" quick={[{ label: "Call", href: "#call", icon: "phone" }, { label: "Message", href: "#message", icon: "message" }]} primary={{ label: "Book a visit", href: "#book" }} /></div>,
+  "footer-reveal": () => <Scroller label="Reveal footer preview"><div className="scroll-page"><p className="big-word">Keep going</p></div><Block block="footer-reveal" props={sample("footer-reveal")!} /></Scroller>,
+  chart: WindDemo,
+  "line-chart": () => <LineChart title="Passengers" text="Both boats, by month" labels={MONTHS} series={[{ name: "This year", values: [820, 910, 1340, 2210, 3050, 4120, 5380, 5610, 3720, 2480, 1290, 1060] }, { name: "Last year", values: [760, 880, 1190, 1870, 2640, 3480, 4310, 4650, 3150, 1940, 1120, 940] }]} />,
+  "bar-chart": () => <div className="stack wide charts-demo"><BarChart title="Tickets sold" text="Last week, all crossings" labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]} series={[{ name: "Tickets", values: [120, 98, 134, 160, 310, 480, 420] }]} highlight="Sat" target={{ label: "Break even", value: 150 }} /><BarChart layout="rows" title="Where people get off" labels={["Great Orra", "North Holm", "The Calf", "Little Skerry, when the tide allows"]} series={[{ name: "People", values: [5210, 2380, 1140, 260] }]} /></div>,
+  sparkline: () => <ul className="demo-list spark-demo"><li><span>Great Orra</span><Sparkline values={[40, 44, 41, 52, 58, 62]} label="Up from 40 to 62" /><b>62</b></li><li><span>North Holm</span><Sparkline values={[31, 29, 33, 30, 32, 31]} label="Level at about 31" /><b>31</b></li><li><span>The Calf</span><Sparkline values={[22, 24, 19, 17, 12, 9]} label="Down from 22 to 9" colour="var(--novara-color-danger)" /><b>9</b></li></ul>,
+  "stat-card": () => <div className="stats-demo"><StatCard label="Takings" value={48210} was={43900} versus="last month" format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }} trend={[31, 34, 33, 38, 43.9, 48.21]} href="#takings" /><StatCard label="Average wait" value={11} was={14} versus="last month" lowerIsBetter format={{ style: "unit", unit: "minute" }} trend={[16, 15, 17, 15, 14, 11]} /><StatCard label="Boats cancelled" value={4} was={2} versus="last month" lowerIsBetter trend={[1, 0, 3, 1, 2, 4]} /></div>,
+  "share-bar": () => <ShareBar title="Where the money goes" format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }} parts={[{ label: "Fuel", value: 41200 }, { label: "Crew", value: 36800 }, { label: "Repairs", value: 17500 }, { label: "Harbour dues", value: 9100 }, { label: "Soup", value: 2300 }]} />,
+  "calendar-heat": () => <CalendarHeat title="Bookings" text="Every day of 2027" unit={["booking", "bookings"]} days={BOOKINGS} />,
+  "activity-feed": FeedDemo,
+  board: () => <Board label="Boatyard jobs" columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "On the slip", limit: 2 }, { id: "done", title: "In the water" }]} cards={JOBS} />,
   sheet: SheetDemo,
   menu: MenuDemo,
   progress: ProgressDemo,
@@ -450,16 +943,41 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   scramble: ScrambleDemo,
   caustics: () => <div className="fill"><Caustics /></div>,
   "dot-field": () => <div className="fill accent"><DotField /></div>,
+  "route-steps": () => <Scroller label="Route steps preview"><Block block="route-steps" props={sample("route-steps")!} section={{}} /><div className="scroll-gap" /></Scroller>,
+  "event-list": () => <Soon block="event-list" />,
+  countdown: () => <Soon block="countdown" />,
+  contents: ContentsDemo,
+  product: () => <BasketProvider storageKey="demo-basket" {...shop}><ProductDemo /></BasketProvider>,
+  basket: () => <BasketProvider storageKey="demo-basket" {...shop}><BasketButtons /></BasketProvider>,
+  snow: () => (
+    <div className="fill snow-demo">
+      <div className="snow-note"><p className="lead">Winter sailings</p><p className="quiet">Four a day, and soup on all of them.</p></div>
+      <div className="snow-note small"><p>Brush it off</p></div>
+      <Snow density={0.45} settle=".snow-note" />
+    </div>
+  ),
+  "night-sky": () => <NightSky className="fill" place={[57.1, -6.2]} at="2027-01-15T21:00:00Z" facing="south" speed={60} names />,
+  meadow: () => <div className="fill meadow-demo"><Meadow /></div>,
+  drafting: () => <div className="fill accent"><Drafting /></div>,
+  halftone: () => <HalftoneDemo />,
+  reflection: () => <Reflection className="fill" {...PHOTOS.winter} waterline={0.64} />,
+  "scratch-card": () => <ScratchDemo />,
+  "wait-steps": WaitDemo,
+  "page-progress": PageProgressDemo,
+  "load-more": LoadMoreDemo,
+  helpful: HelpfulDemo,
+  "offer-bar": OfferDemo,
+  "month-events": () => <Soon block="month-events" />,
   "rain-glass": () => <RainGlass className="fill" {...PHOTOS.harbour} />,
 };
 
 /** Demos that keep some space around them. Everything else that is a section, or listed here as full, runs to the edges. */
 const PADDED = new Set(["stories", "consent", "pagination", "dock", "loupe"]);
-const FULL = new Set(["lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
+const FULL = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "side-nav", "lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
 /** Navigation is shown over a page, because that is where it lives. */
-const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega"]);
+const OVER_PAGE = new Set(["service-status", "nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
 /** These hold a drawing context, and phones allow only a few, so they are taken down again when they are far away. */
-const HUNGRY = new Set(["mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
+const HUNGRY = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
 
 function Preview({ name }: { name: string }) {
   const Custom = DEMOS[name];

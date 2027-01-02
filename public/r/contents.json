@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contents",
+  "type": "registry:ui",
+  "title": "Contents",
+  "categories": [
+    "navigation"
+  ],
+  "description": "Contents that know where you are. The bar stretches over every part that is on screen.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/contents.tsx",
+      "type": "registry:ui",
+      "target": "@ui/contents.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface ContentsProps {\n  /** Each id is the id of a heading or section on the page. */\n  items: readonly { id: string; label: string; /** Sits under the one before it. */ sub?: boolean }[];\n  label?: string;\n  className?: string;\n}\n\nconst css = `\n.nv-toc { position: relative; color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-toc > p { margin: 0 0 0.5rem; font-size: var(--novara-text-sm); font-weight: 700; }\n.nv-toc ul { position: relative; margin: 0; padding: 0; border-left: 1px solid var(--novara-color-border); list-style: none; }\n.nv-toc a { display: block; padding: 0.4375rem 0 0.4375rem 1rem; color: var(--novara-color-textMuted); font-size: 0.9375rem; font-weight: 500; line-height: 1.35; text-decoration: none; transition: color 220ms; }\n.nv-toc [data-sub] a { padding-left: 2rem; }\n.nv-toc a:hover, .nv-toc a[aria-current] { color: var(--novara-color-text); }\n.nv-toc a:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 1px; }\n.nv-toc ul::after { content: \"\"; position: absolute; top: 0; left: -2px; width: 3px; height: var(--h, 0px); border-radius: 2px; background: var(--novara-color-accent); transform: translateY(var(--y, 0px)); transition: transform 420ms var(--novara-ease), height 420ms var(--novara-ease); }\n@media (prefers-reduced-motion: reduce) { .nv-toc a, .nv-toc ul::after { transition: none; } }`;\n\n/** Contents that know where you are. The bar stretches over every part that is on screen. */\nexport function Contents({ items, label = \"On this page\", className = \"\" }: ContentsProps) {\n  const list = React.useRef<HTMLUListElement>(null);\n  const [span, setSpan] = React.useState<[number, number]>([0, 0]);\n\n  React.useEffect(() => {\n    let queued = 0;\n    const read = () => {\n      queued = 0;\n      const tops = items.map(({ id }) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity);\n      const reading = window.innerHeight * 0.3;\n      let first = 0;\n      tops.forEach((top, index) => { if (top <= reading) first = index; });\n      let last = first;\n      tops.forEach((top, index) => { if (index > first && top < window.innerHeight * 0.75) last = index; });\n      setSpan((now) => (now[0] === first && now[1] === last ? now : [first, last]));\n    };\n    const queue = () => (queued ||= requestAnimationFrame(read));\n    read();\n    window.addEventListener(\"scroll\", queue, { passive: true, capture: true });\n    window.addEventListener(\"resize\", queue);\n    return () => {\n      cancelAnimationFrame(queued);\n      window.removeEventListener(\"scroll\", queue, { capture: true });\n      window.removeEventListener(\"resize\", queue);\n    };\n  }, [items]);\n  React.useEffect(() => {\n    const element = list.current!;\n    const place = () => {\n      const from = element.children[span[0]] as HTMLElement | undefined;\n      const to = element.children[span[1]] as HTMLElement | undefined;\n      if (!from || !to) return;\n      element.style.setProperty(\"--y\", `${from.offsetTop}px`);\n      element.style.setProperty(\"--h\", `${to.offsetTop + to.offsetHeight - from.offsetTop}px`);\n    };\n    place();\n    const resize = new ResizeObserver(place);\n    resize.observe(element);\n    return () => resize.disconnect();\n  }, [span]);\n\n  return (\n    <nav className={`nv-toc ${className}`} aria-label={label}>\n      <style href=\"nv-contents\" precedence=\"novara\">{css}</style>\n      <p aria-hidden=\"true\">{label}</p>\n      <ul ref={list}>\n        {items.map((item, index) => <li key={item.id} data-sub={item.sub || undefined}><a href={`#${item.id}`} aria-current={index === span[0] ? \"location\" : undefined}>{item.label}</a></li>)}\n      </ul>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

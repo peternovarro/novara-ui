@@ -652,4 +652,515 @@ island.show({ text: "Trip removed", action: { label: "Undo", onClick: restore } 
 
 /* It fills its box, so give it a size. */
 .photo { aspect-ratio: 4 / 3; }`, notes: ["Wipe the mist with the pointer or a finger. It slowly comes back.", "Without WebGL the plain photo shows. With reduced motion the rain holds still but the glass still wipes.", "The image must come from your own site, or one that sends CORS headers."] },
+  "nav-bar": { notes: ["With over it starts see-through and fills in once the page moves, so put a photograph straight after it.", "Give it a phone number and a phone gets a call button, and a wide screen gets the number itself.", "It never hides while something inside it has focus."] },
+  "route-steps": { notes: ["On a phone the route runs down the side. With room it runs across.", "With reduced motion the whole line is already drawn."] },
+  estimate: { notes: ["Every question and price is plain data, so it works for a bathroom, a wedding or a moving van.", "Use spread when the real price depends on seeing the job. 0.15 shows 15% either side.", "If the link is a mailto address, the whole sum is written into the message.", "Say what the figure leaves out in note. A rough price should not surprise anyone later."] },
+  enquiry: { usage: `<Enquiry
+  headline="Plan a trip"
+  questions={[
+    { name: "trip", question: "What are you planning?", choices: ["A day out", "A wedding", "Something else"] },
+    { name: "details", question: "Tell us a little more", kind: "long", optional: true },
+    { name: "email", question: "Where should we reply?", kind: "email" },
+  ]}
+  onSend={async (answers) => {
+    await fetch("/api/enquiries", { method: "POST", body: JSON.stringify(answers) });
+  }}
+/>`, notes: ["Tapping a choice moves on by itself. Going back keeps every answer.", "Changing one answer at the end comes straight back to the end.", "Without onSend or action it says that nothing was sent. It never pretends."] },
+  "event-list": { notes: ["Write times as they are on the wall where it happens, such as 2027-06-14T19:30. The calendar entry is worked out for visitors abroad.", "A date without a time is an all-day event.", "Without an end, an event counts as over two hours after it starts."] },
+  countdown: { notes: ["Give it a real date. A clock that starts again for every visitor is a lie, and people notice.", "The count is for the eye only. Screen readers get the date in words.", "With reduced motion the digits change without moving."] },
+  journal: { notes: ["On a touch screen the pictures sit beside each title.", "Give two or more posts a topic and a filter appears."] },
+  article: { notes: ["Write links as [words](/address) and bold as **words**. Nothing else is turned into HTML, so text from a CMS is safe to pass in.", "Contents appear on a wide screen once there are three headings.", "Change contentsFrom to ask for more, or pass 0 to leave them out."] },
+  contents: { usage: `<Contents items={[
+  { id: "packing", label: "What to pack" },
+  { id: "boots", label: "Boots", sub: true },
+  { id: "route", label: "The route" },
+]} />
+
+// Each id belongs to a heading on the page.
+<h2 id="packing">What to pack</h2>`, notes: ["Keep it beside the text with position: sticky.", "Article uses it, so an article needs nothing extra."] },
+  "product-grid": { notes: ["The name is the link. Pressing anywhere else on the card follows it too.", "Only show was when it really did cost that."] },
+  product: { usage: `const basket = useBasket();
+
+<Product
+  name="The evening boat"
+  price={32}
+  images={photos}
+  options={[{ label: "Size", choices: [{ label: "A4" }, { label: "A2", extra: 22 }] }]}
+  onAdd={({ name, choices, price, image }) =>
+    basket.add({ name, price, image, detail: Object.values(choices).join(", ") })}
+/>
+
+// No basket? Link to a payment page instead.
+<Product {...print} buy={{ label: "Buy this print", href: "https://buy.stripe.com/..." }} />`, notes: ["A choice can add to the price, show a colour, bring a picture forward or be sold out.", "Give it onAdd for a basket, or buy for a link to pay on. With neither there is no button."] },
+  basket: { usage: `// Once, around your shop
+<BasketProvider
+  freeFrom={60}
+  note="Delivery is £4, or free over £60."
+  onCheckout={async (lines) => {
+    const reply = await fetch("/api/checkout", { method: "POST", body: JSON.stringify(lines) });
+    if (!reply.ok) throw new Error("checkout");
+    window.location.href = (await reply.json()).url;
+  }}
+>
+  {children}
+</BasketProvider>
+
+// In the header
+<BasketButton />
+
+// Anywhere inside it
+const { add } = useBasket();
+add({ name: "The evening boat", detail: "A3, oak", price: 74, image: "/evening.webp" });`, notes: ["It takes no payments. onCheckout hands the basket to your own checkout.", "Look the prices up again on your server. Anyone can change what their browser sends.", "The basket is kept in the browser and stays in step between tabs."] },
+  "toast-undo": { usage: `<UndoProvider>
+  <App />
+</UndoProvider>
+
+// Anywhere inside it
+const undoable = useUndo();
+
+hide(invoice);
+undoable({
+  message: "Invoice 104 deleted",
+  onUndo: () => show(invoice),
+  onCommit: () => deleteForGood(invoice.id),
+});`, notes: ["Hide the thing at once and do the real deleting in onCommit.", "Ctrl or Command and Z works too, unless they are typing in a field.", "Several in a row are added up, and one undo puts all of them back.", "Pointing at it stops the clock. Leaving the page counts as time up."] },
+  "toast-receipt": { usage: `<ReceiptProvider>
+  <App />
+</ReceiptProvider>
+
+// Anywhere inside it
+const print = useReceipt();
+
+print({
+  title: "Orra Ferries",
+  lines: [{ label: "2 adults", value: "£28" }, { label: "Bike", value: "Free" }],
+  total: { label: "Paid", value: "£28" },
+  note: "We have emailed you a copy.",
+});`, notes: ["Push it upwards to put it away.", "It is a toast, not a record. Email the real receipt too.", "With reduced motion it arrives already printed."] },
+  "task-tray": { usage: `<TaskTrayProvider>
+  <App />
+</TaskTrayProvider>
+
+// Anywhere inside it
+const run = useTask();
+
+run("harbour.jpg", async ({ report, signal }) => {
+  await upload(file, { onProgress: report, signal });
+});`, notes: ["Give it the work itself. That is how it can try the same thing again.", "Throw an error with a message people can act on, because it is shown as it is.", "It tucks itself away when everything has worked, and stays when something has not."] },
+  "notification-bell": { usage: `<NotificationBell
+  items={[
+    { id: "1", title: "Boarding at pier 2", text: "Great Orra, 09:40", at: "2027-01-02T09:25:00Z", href: "/trips/7Q4K" },
+  ]}
+  onRead={(ids) => markAsRead(ids)}
+/>`, notes: ["Put new ones at the front of items. Only something it has not met before rings the bell.", "It remembers what has been read until the page is closed. Use onRead to keep it for longer.", "The panel moves sideways by itself to stay on a narrow screen."] },
+  "offline-notice": { usage: `// Once, near the top of your app
+<OfflineNotice waiting={drafts.length} />`, notes: ["It listens to the browser. Pass online when your own server is the one not answering.", "Only promise to send things later if your app really does keep them."] },
+  wheel: { notes: ["Underneath it is an ordinary scrolling row, so a thumb gets the phone’s own momentum.", "Raise bend for a smaller, rounder wheel.", "A card with a link comes to the top first, and opens on the second press."] },
+  "film-strip": { notes: ["Give each photo a small thumb when there are many, so the strip loads quickly.", "Large pictures are only fetched as the strip gets close to them."] },
+  drift: { notes: ["Pictures are shown wider than their frame, so choose ones with room at the sides.", "Use three to six. Each one is nearly a whole screen."] },
+  blinds: { notes: ["It waits to be asked. Set every to have it turn by itself, and it gains a pause button.", "Use more slats for a wide banner and fewer for a card.", "With reduced motion the pictures fade instead."] },
+  "carousel-ring": { notes: ["A short list goes round more than once, so the ring is always full.", "Set drift to 0 and it only moves when it is pushed."] },
+  icon: { usage: `<Icon name="calendar" />
+
+// On its own it needs a label
+<Icon name="heart" label="Saved" size={28} />
+
+// Or bring your own, drawn on a 24 by 24 grid
+<Icon name="M4 12h16" />`, notes: ["It takes its size and colour from the text around it unless you say otherwise.", "ICONS lists every name, for a picker."] },
+  "tab-bar": { usage: `<TabBar
+  current="/trips"
+  items={[
+    { label: "Home", href: "/", icon: "home" },
+    { label: "Trips", href: "/trips", icon: "boat", badge: 2 },
+    { label: "Map", href: "/map", icon: "map" },
+    { label: "You", href: "/account", icon: "user" },
+  ]}
+/>`, notes: ["Three to five places. A sixth belongs on one of the pages.", "It covers the bottom of the screen, so give the page 5rem of padding down there on phones.", "Hidden from tablets upwards unless you set always."] },
+  "side-nav": { usage: `<div style={{ display: "flex", height: "100dvh" }}>
+  <SideNav
+    brand="Harbour office"
+    current="/berths"
+    groups={[
+      { items: [{ label: "Today", href: "/", icon: "home" }, { label: "Berths", href: "/berths", icon: "boat", badge: 4 }] },
+      { title: "Money", items: [{ label: "Invoices", href: "/invoices", icon: "file" }] },
+    ]}
+  />
+  <main>…</main>
+</div>`, notes: ["It remembers being folded. Give each app its own storageKey.", "Folded, a name appears beside its icon when they point at it or reach it by keyboard."] },
+  "hero-letters": { notes: ["Every line is stretched to the full width, so a short word comes out taller than a long one.", "Heavy fonts show more of the picture. It asks for the boldest weight the heading font has.", "Choose a picture with plenty of colour all over. A pale sky makes letters disappear on a light page."] },
+  "hero-mosaic": { notes: ["Nine pictures fill it without repeats showing. Six is the least that looks good.", "It has a pause button, because anything that moves for more than five seconds needs one."] },
+  "hero-form": { usage: `<HeroForm
+  headline="A plumber by teatime"
+  image={{ src: "/van.webp", alt: "Our van outside a terraced house" }}
+  fields={[
+    { name: "job", label: "What is wrong?", kind: "select", options: ["A leak", "No hot water", "Something else"] },
+    { name: "postcode", label: "Postcode", placeholder: "BT7 1AA", autoComplete: "postal-code" },
+  ]}
+  submitLabel="See times"
+  action="/book"
+/>`, notes: ["With action the answers go into the address of the next page, so it works before any JavaScript has loaded.", "Ask for the least you can. One field is often enough."] },
+  "cta-bar": { usage: `<CtaBar
+  note="Open until 18:00"
+  quick={[
+    { label: "Call", href: "tel:+441632960104", icon: "phone" },
+    { label: "Message", href: "https://wa.me/441632960104", icon: "message" },
+  ]}
+  primary={{ label: "Book a visit", href: "/book" }}
+/>`, notes: ["It waits until they have scrolled a little. Change after to have it sooner or later.", "Use it or Tab bar, not both. They live in the same place."] },
+  "footer-reveal": { notes: ["If it is taller than the screen it moves only a little, so nothing is ever hidden.", "Leave the picture out for a plain dark footer."] },
+  "review-summary": { notes: ["The average is worked out from the counts, so the two can never disagree.", "Only show real reviews, and link to where they can be read in full."] },
+  areas: { notes: ["The check compares the first half of the postcode with your list. Nothing is sent anywhere.", "Give a place a link only if it has a page with something to say."] },
+  "plan-table": { notes: ["true is a tick, false is a dash, and anything in words is shown as it is.", "With a fixed header on the page, set --nv-plans-top to its height so the names stop underneath it."] },
+  "not-found": { notes: ["In Next.js, return it from app/not-found.tsx.", "Three to six links. Put the likeliest first."] },
+  "sign-in": { usage: `<SignIn
+  headline="Welcome back"
+  onSignIn={async ({ email, password }) => {
+    const reply = await fetch("/api/session", { method: "POST", body: JSON.stringify({ email, password }) });
+    if (!reply.ok) throw new Error("That email and password do not match.");
+    location.assign("/account");
+  }}
+/>`, notes: ["It only collects the details. Checking them is a job for your server.", "Say that the pair did not match, never which half was wrong.", "Password managers recognise both fields."] },
+  chart: { usage: `const scale = chartScale(0, 40);
+
+<Chart title="Wind at the pier" text="Knots" table={{ head: ["", "Gusts"], rows: [["06:00", "18"], ["12:00", "34"]] }}>
+  <ChartPlot name="Wind at the pier" labels={["06:00", "12:00"]} scale={scale} side={String} read={(at) => [{ name: "knots", value: String([18, 34][at]), colour: chartColour(0) }]}>
+    {(at) => [18, 34].map((value, index) => <i key={index} className="gust" style={{ top: \`\${scale.place(value)}%\`, left: \`\${index * 100}%\` }} />)}
+  </ChartPlot>
+</Chart>`, notes: ["Line chart and Bar chart are made from this. Reach for it when neither is the right shape.", "chartColour gives five colours in an order that stays clear for people who do not see every colour. They come from --novara-chart-1 to 5 in the theme.", "Set --nv-plot-height to make the plot taller or shorter."] },
+  "line-chart": { usage: `<LineChart
+  title="Passengers"
+  text="Both boats, by month"
+  labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
+  series={[
+    { name: "This year", values: [820, 910, 1340, 2210, 3050, 4120] },
+    { name: "Last year", values: [760, 880, 1190, 1870, 2640, 3480] },
+  ]}
+/>`, notes: ["Two or three lines. With more, people stop being able to follow any of them, so draw several small charts instead.", "The side starts at zero unless you say otherwise.", "The curve never swings past a point, so it cannot show a high or a low that did not happen."] },
+  "bar-chart": { usage: `<BarChart
+  title="Tickets sold"
+  labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
+  series={[{ name: "Tickets", values: [120, 98, 134, 160, 310, 480, 420] }]}
+  highlight="Sat"
+/>
+
+// Long names read better lying down
+<BarChart layout="rows" title="Where people get off" labels={["Great Orra", "North Holm"]} series={[{ name: "People", values: [5210, 2380] }]} />`, notes: ["Bars always start at zero, because their length is what people compare.", "Sort rows by size unless the order means something, such as days of the week.", "Use stacked when the total is the point. It is hard to compare anything but the bottom piece."] },
+  sparkline: { usage: `<Sparkline values={[40, 44, 41, 52, 58, 62]} label="Up from 40 to 62 since January" />`, notes: ["It has no side and no numbers, so use it beside a figure, never instead of one.", "Each line fits itself to its own figures. Two of them side by side cannot be compared for height."] },
+  "stat-card": { usage: `<StatCard label="Crossings on time" value={0.964} was={0.941} versus="last month" format={{ style: "percent", maximumFractionDigits: 1 }} trend={[0.91, 0.93, 0.92, 0.94, 0.941, 0.964]} />
+
+// Down is good news here
+<StatCard label="Average wait" value={11} was={14} lowerIsBetter format={{ style: "unit", unit: "minute" }} />`, notes: ["The change is worked out from was, so it can never disagree with the number.", "Good and bad are shown by an arrow and a sign as well as a colour."] },
+  "share-bar": { usage: `<ShareBar
+  title="Where the money goes"
+  format={{ style: "currency", currency: "GBP", maximumFractionDigits: 0 }}
+  parts={[
+    { label: "Fuel", value: 41200 },
+    { label: "Crew", value: 36800 },
+    { label: "Repairs", value: 17500 },
+    { label: "Soup", value: 4300 },
+  ]}
+/>`, notes: ["Put the biggest first. Past five pieces the rest are added together.", "A piece too thin for its number leaves it out. Every number is in the list underneath."] },
+  "calendar-heat": { usage: `<CalendarHeat
+  title="Bookings this year"
+  unit={["booking", "bookings"]}
+  days={[
+    { date: "2027-06-12", value: 14 },
+    { date: "2027-06-13", value: 31 },
+  ]}
+/>`, notes: ["On a phone it scrolls sideways and starts at the newest week.", "The arrow keys move a day or a week at a time, and each one is read out."] },
+  goal: { notes: ["Going past the target is fine. The water simply rises over the line.", "Keep the marks at least a tenth of the way apart, or their words will touch.", "It is drawn from the numbers you give it, so update them when they change."] },
+  "activity-feed": { usage: `<ActivityFeed
+  entries={[
+    { id: "1", who: "Bea Lindqvist", did: "moved", what: { label: "the Maud", href: "/boats/maud" }, at: "2027-06-14T09:30:00Z", icon: "boat" },
+    { id: "2", who: "Tom Okafor", did: "left a note on", what: { label: "Berth 4" }, at: "2027-06-14T08:10:00Z", note: "The ring is loose again." },
+  ]}
+/>`, notes: ["Add an entry to the list and it slides in at the top.", "Times are shown in the visitor's own time zone once the page has loaded."] },
+  board: { usage: `const [jobs, setJobs] = useState(firstJobs);
+
+<Board
+  label="Boatyard jobs"
+  columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "On the slip", limit: 2 }, { id: "done", title: "Back in the water" }]}
+  cards={jobs}
+  onChange={(next) => {
+    setJobs(next);
+    save(next);
+  }}
+/>`, notes: ["On a phone, rest a finger on a card to pick it up, or drag it by the handle straight away.", "A tap on the handle, or Enter on it, gives arrow buttons. Nobody has to drag to use it.", "limit only says so when a column is too full. It does not stop anyone."] },
+  calendar: { usage: `<Calendar
+  label="Day of the crossing"
+  min="today"
+  isFree={(date) => !full.includes(date)}
+  note={(date) => prices[date]}
+  onValueChange={(date) => setDay(date)}
+/>`, notes: ["Days go in and out as YYYY-MM-DD, so a time zone can never move one by accident.", "Press the month or the year to change it. On a phone that opens the usual wheel.", "shiftDay, shiftMonth and dayWords come with it, for working with those days yourself."] },
+  "date-picker": { usage: `<DatePicker id="sailing" label="When are you sailing?" name="sailing" min="today" quick={[{ label: "Tomorrow", in: 1 }, { label: "In a week", in: 7 }]} />
+
+// A birthday: type it, or choose the year first
+<DatePicker id="born" label="Date of birth" max="today" />`, notes: ["On a phone it opens the calendar and leaves the keyboard away, so nothing is covered.", "The day and month are read in the order the locale writes them, so 6/7 is right in London and in New York.", "The form gets YYYY-MM-DD however it was typed."] },
+  "date-range": { usage: `<DateRange
+  legend="Your stay"
+  names={["arrive", "leave"]}
+  shortest={2}
+  isFree={(night) => !taken.includes(night)}
+  note={(night) => \`£\${rate(night)}\`}
+  summary={(from, to, nights) => \`£\${total(from, to)} for the cabin\`}
+/>
+
+// Hiring something by the day
+<DateRange legend="Boat hire" labels={["First day", "Last day"]} unit={["day", "days"]} inclusive />`, notes: ["A day when somebody else arrives can still be the day you leave.", "Two months side by side on a wide screen, one on a phone.", "Check the dates again on your server. Somebody else may have been quicker."] },
+  combobox: { usage: `<Combobox
+  id="port"
+  label="Where from?"
+  name="port"
+  options={[
+    { value: "orr", label: "Great Orra", text: "North pier", group: "Islands" },
+    { value: "dun", label: "Dunmore", group: "Mainland", keywords: "car park station" },
+  ]}
+/>`, notes: ["Accents do not matter: typing cafe finds Café.", "It gets shorter to stay clear of a phone keyboard and never covers what is being typed.", "With onCreate it offers to add whatever was typed."] },
+  "tags-input": { usage: `<TagsInput
+  id="guests"
+  label="Who should we send tickets to?"
+  name="guests"
+  check={(tag) => (/^\\S+@\\S+\\.\\S+$/.test(tag) ? undefined : \`\${tag} is not an email address.\`)}
+/>`, notes: ["Enter or a comma adds one. Anything that cannot be added stays in the box to be put right.", "Backspace picks out the last one first and removes it second, so nothing goes by accident."] },
+  segmented: { usage: `<Segmented legend="Ticket" name="ticket" options={[{ value: "single", label: "Single" }, { value: "return", label: "Return" }, { value: "day", label: "Day" }]} />`, notes: ["It changes something straight away. To switch between panels of content use Tabs.", "They are native radio buttons, so arrow keys and forms work as usual."] },
+  "password-field": { usage: `<PasswordField id="password" name="password" label="Choose a password" avoid={[name, email]} />
+
+// Signing in with one they already have
+<PasswordField id="password" name="password" label="Password" strength={false} />`, notes: ["It asks for length, not for a capital, a number and a symbol. That is what security advice now says too.", "The score is a guide for the person typing. Check the password again on your server, against a list of leaked ones if you can.", "Nothing typed here is sent or kept anywhere by the component."] },
+  slider: { usage: `<Slider label="Cabin heating" min={5} max={25} defaultValue={18} format={(value) => \`\${value}°\`} marks={[{ at: 5, label: "Frost" }, { at: 18, label: "Cosy" }]} onValueCommit={save} />`, notes: ["A finger pushes it along from where it was, so it never leaps. A tap goes straight there.", "Scrolling the page over it does not change it.", "Save from onValueCommit, which runs once, when it is let go."] },
+  swatches: { usage: `<Swatches
+  legend="Colour"
+  name="colour"
+  options={[
+    { value: "harbour", label: "Harbour blue", colour: "#2f5d7c" },
+    { value: "stripe", label: "Deckchair", colour: ["#f1ead9", "#b4442f"] },
+    { value: "moss", label: "Moss", colour: "#5c6b3c", soldOut: true },
+  ]}
+/>`, notes: ["Use image for a photograph of the cloth or the wood.", "Names matter: some people cannot tell the circles apart."] },
+  signature: { usage: `<Signature
+  label="Sign for the keys"
+  name="signature"
+  hint="Bea Lindqvist"
+  onValueChange={(signature) => setSigned(signature !== null)}
+/>`, notes: ["A drawn one comes out as SVG, sharp at any size. A typed one comes out as the name.", "Whether a signature like this is binding depends on the country and the document. Ask someone who knows."] },
+  "inline-edit": { usage: `<h2>
+  <InlineEdit label="Name of the boat" value={name} onSave={async (next) => {
+    await rename(next); // throw an Error and its message is shown
+    setName(next);
+  }} />
+</h2>`, notes: ["It takes its size and weight from whatever it sits in.", "Enter saves and Escape puts it back. If saving fails the words are kept."] },
+  popover: { usage: `<Popover trigger="2 passengers">
+  {(close) => (
+    <>
+      <Stepper label="Adults" />
+      <Button onClick={close}>Done</Button>
+    </>
+  )}
+</Popover>`, notes: ["It opens upwards when there is no room below, and nothing can cut it off.", "PopPanel is the floating part by itself. Date picker and Combobox are built on it.", "For a list of actions use Menu, and for anything that must be answered use Dialog."] },
+  "hover-card": { usage: `<p>
+  The last stop is <HoverCard href="/the-calf" title="The Calf" text="Nobody lives here but the seals." image={{ src: "/calf.jpg", alt: "" }} note="Twenty minutes away">The Calf</HoverCard>, where the ramp is steep.
+</p>`, notes: ["On a touch screen it is only a link, and one tap goes there. Never put anything in the card that people need.", "The keyboard opens it straight away. Escape puts it away without moving.", "Use Popover when there is something to press inside."] },
+  tour: { usage: `<Tour
+  open={isNew}
+  onClose={(finished) => remember(finished)}
+  steps={[
+    { title: "Welcome aboard", text: "Three things and you will know your way round." },
+    { target: "#next-sailing", title: "Your next boat", text: "It changes by itself if the weather does." },
+    { target: "#ticket", title: "Your ticket", text: "Works with no signal." },
+  ]}
+/>`, notes: ["Show it once, and remember that you did. onClose tells you whether they finished or left.", "Anything not on the page is skipped, so one tour can cover screens that differ a little.", "Left and right arrows move through it and Escape leaves."] },
+  picture: { usage: `<Picture src="/harbour.jpg" alt="Painted houses along the quay" ratio="3 / 2" tiny="data:image/webp;base64,..." />
+
+// No tiny copy? Start from a colour in it
+<Picture src="/harbour.jpg" alt="Painted houses along the quay" colour="#7fb0bd" />`, notes: ["Always give it a ratio close to the picture's own, so the words below do not jump.", "It waits to load until it is nearly in view. For the first picture on a page, pass loading=\"eager\".", "If it fails, the description is shown with a button to try again."] },
+  "feature-accordion": { usage: `<FeatureAccordion headline="What a ticket gets you" items={features} />`, notes: ["It moves on by itself until somebody touches it, and then it stays where they put it.", "It waits while it is off screen, and never moves by itself for people who ask for less motion.", "On a phone the picture opens inside the point it belongs to."] },
+  "front-page": { usage: `<FrontPage masthead={{ title: "The Orra Tide", line: "News from three islands" }} posts={posts} more={{ label: "Every story", href: "/journal" }} />`, notes: ["Put the posts in order of importance, not date. The first is the biggest.", "It needs four or more to look like a paper. With two or three, use Journal.", "Only the first three show their pictures."] },
+  "faq-chat": { usage: `<FaqChat
+  headline="Ask the harbour office"
+  greeting="Morning. What would you like to know?"
+  from={{ name: "Bea" }}
+  items={[{ question: "Can I bring my dog?", answer: "Yes, and they travel free." }]}
+  fallback={{ text: "Something else?", label: "Ring us on 01632 960 144", href: "tel:+441632960144" }}
+/>`, notes: ["There is no computer making things up here. Every answer is one you wrote.", "Write the questions the way people ask them, and keep each answer to two or three sentences.", "Screen readers hear each answer as it arrives."] },
+  schedule: { usage: `<Schedule
+  headline="Three days on the quay"
+  timeZone="Europe/London"
+  saveAs="harbour-festival-2027"
+  sessions={[
+    { title: "Rope making", start: "2027-06-18T10:00", end: "2027-06-18T11:00", place: "Net loft", who: "Aled Price" },
+  ]}
+/>`, notes: ["Times are written as they are at the place itself, with no time zone in them. timeZone is only used to mark what is on now.", "What people pick stays on their own device. Change saveAs for each event, so last year's choices do not come back.", "Leave saveAs out to hide the picking altogether."] },
+  "shop-look": { usage: `<ShopLook
+  headline="The kitchen, as it stands"
+  image={{ src: "/kitchen.jpg", alt: "A small kitchen with a green dresser" }}
+  products={[{ name: "Green dresser", price: 640, href: "/dresser", at: [0.3, 0.5] }]}
+  total
+/>`, notes: ["at is measured from the top left: [0.5, 0.5] is the very middle.", "Keep it to six things, and keep pins a thumb's width apart.", "The list says the same as the pins, so nothing is hidden from anyone who cannot see the picture."] },
+  letter: { usage: `<Letter
+  greeting="Dear whoever is next,"
+  paragraphs={["My grandfather bought the first boat with the money for a house."]}
+  from={{ name: "Bea Lindqvist", role: "Skipper and owner", photo: { src: "/bea.jpg", alt: "Bea at the wheel" } }}
+  signature="/signature.svg"
+/>`, notes: ["Write it the way you talk. Three short paragraphs are read, and eight are not.", "The Signature component saves a real signature as SVG, ready to use here.", "A dark signature is turned light in the dark theme by itself."] },
+  "cta-words": { usage: `<CtaWords words="Come aboard" href="/book" note="The next boat leaves at 12:20." />`, notes: ["Two to four words. They should say what happens when it is pressed.", "Screen readers hear it once, as an ordinary link.", "Use one on a page, near the end."] },
+  "coming-soon": { usage: `<ComingSoon
+  headline="Something is coming in"
+  when="Opening in May"
+  image={{ src: "/lighthouse.jpg", alt: "A lighthouse at night" }}
+  light={[0.66, 0.26]}
+  onNotify={(email) => saveAddress(email)}
+/>`, notes: ["Point light at a lamp, a window or the moon in your own picture. It stays on it at every width.", "With neither onNotify nor action there is no form, so it never pretends to have saved anything.", "The beam stands still for people who ask for less motion."] },
+  policy: { usage: `<Policy
+  title="Privacy"
+  updated="2027-03-14"
+  parts={[
+    {
+      heading: "What we keep",
+      short: "Your name, your email and when you sailed.",
+      body: ["When you book we ask for:", ["your name", "an email address"], "We keep these for **two years**."],
+    },
+  ]}
+  contact={{ text: "Something not clear?", label: "Ask us", href: "/contact" }}
+/>`, notes: ["This is a layout, not legal advice. Have somebody qualified check the words.", "Each part has its own address, so you can send someone straight to it.", "It prints cleanly, without the contents or the buttons."] },
+  "footer-horizon": { usage: `<FooterHorizon brand="Orra Ferries" text="Four sailings a day, weather allowing." columns={columns} legal="© 2027 Orra Ferries" />
+
+// Always dusk
+<FooterHorizon brand="Orra Ferries" hour={19.5} />`, notes: ["The sun and moon are where they would be at that hour, more or less. It goes by the clock and does not know the season or the place.", "It starts at dusk and changes once the visitor's own clock is known.", "The ground stays dark at every hour, so the links are always easy to read."] },
+  snow: { usage: `<section style={{ position: "relative" }}>
+  <div className="card">Christmas sailings are on sale</div>
+  <Snow settle=".card" density={0.4} />
+</section>`, notes: ["Put it last inside something positioned. It lets every press through to what is underneath.", "settle takes any selector. It looks best on things with a flat top and a colour of their own.", "People who ask for less motion get snow that has already landed."] },
+  "night-sky": { usage: `// Over the harbour tonight
+<NightSky place={[57.1, -6.2]} facing="south" />
+
+// The night you met
+<NightSky place={[51.5, -0.12]} at="2019-08-14T23:10:00+01:00" facing="north" names />`, notes: ["It holds 802 stars from the Yale Bright Star Catalogue, which is every one bright enough to see from a town and many that are not.", "The moon and the planets are left out.", "It needs no network. Left without a time, it shows the sky at this minute, even in daylight."] },
+  meadow: { usage: `<footer style={{ position: "relative", minHeight: "24rem" }}>
+  <Meadow kind="wheat" wind={0.4} />
+  <p>See you in the spring.</p>
+</footer>`, notes: ["The colours go from the back to the front. Start near the colour behind it and it will look deep.", "Keep words above the grass, or give them a background."] },
+  drafting: { usage: `<div style={{ position: "relative", color: "#2f5f8f" }}>
+  <Drafting square={16} worth={50} unit="mm" />
+</div>`, notes: ["Everything is drawn in the text colour, so set color on the parent.", "worth and unit are only for show. They change the numbers on the rulers, not the drawing."] },
+  halftone: { usage: `<Halftone src="/harbour.jpg" alt="Painted houses along the quay" />
+
+// One ink on coloured paper
+<Halftone src="/harbour.jpg" alt="Painted houses along the quay" inks="one" ink="#1c2a5e" paper="#f4d9c6" dot={8} />`, notes: ["Pictures with one clear subject print best.", "Give it a height or an aspect ratio. It fills whatever it is given.", "Without WebGL the photograph is shown as it is."] },
+  reflection: { usage: `<Reflection src="/stack.jpg" alt="Gull Stack at sunrise" waterline={0.6} ripple={0.3} deep="#16324a" />`, notes: ["The bottom edge of the picture becomes the edge of the water, so choose one that ends on a beach, a quay or a flat horizon.", "A move or a tap sends out rings."] },
+  "scratch-card": { usage: `<ScratchCard cover="Scratch here" onReveal={() => save("gull20")}>
+  <h3>A fifth off your next crossing</h3>
+  <p>Use GULL20 before the end of March.</p>
+</ScratchCard>`, notes: ["What is underneath is in the page from the start, so do not use it to hide anything that matters. Decide prizes on your server.", "The button underneath does the same job for a keyboard, a screen reader or a tired thumb.", "Screen readers are told what is there once it is uncovered."] },
+  "view-hours": { usage: `<ViewHours
+  headline="The same window, all day"
+  startNow
+  views={[
+    { src: "/day.jpg", alt: "The bay in daylight", label: "Afternoon", hour: 14 },
+    { src: "/dusk.jpg", alt: "The bay at dusk", label: "Dusk", hour: 18.5 },
+    { src: "/night.jpg", alt: "The bay under a moon", label: "Night", hour: 23 },
+  ]}
+/>`, notes: ["Every picture must be taken from exactly the same spot, or the edges will swim.", "Two pictures are enough. Four or five make it feel alive.", "Good for rooms, gardens, rooftops and anything lit after dark."] },
+  "photo-rows": { usage: `<PhotoRows
+  headline="Sent in by passengers"
+  rowHeight={260}
+  photos={[{ src: "/harbour.jpg", thumb: "/harbour-600.jpg", alt: "The quay", width: 1200, height: 900 }]}
+/>`, notes: ["Give each picture its real width and height. That is how the rows are worked out, before anything has loaded, so the page never jumps.", "Mix wide, square and tall pictures. With one shape only, use Gallery.", "Pressing one opens it large, with arrow keys and swiping."] },
+  panorama: { usage: `<Panorama
+  headline="From the top of Kirk Hill"
+  image={{ src: "/view.jpg", alt: "The sound and its islands", width: 3600, height: 900 }}
+  spots={[{ label: "The Old Light", note: "1871", at: [0.13, 0.2] }]}
+  start={0.3}
+/>`, notes: ["A panorama from a phone works as it is. Aim for three or four times as wide as it is tall.", "at is where the line points: across, then down, each from 0 to 1.", "It scrolls like anything else, so a finger, a trackpad and the arrow keys all work. A mouse can drag it."] },
+  "photo-table": { usage: `<PhotoTable headline="Things we kept" photos={[{ src: "/quay.jpg", alt: "The quay", caption: "Opening day, 1998" }]} />`, notes: ["Four to eight prints. More than that and nobody can find the one they saw.", "Press a print to pick it up and press again to put it down. Arrow keys push one about.", "Pictures are cut to a square, so keep the subject in the middle."] },
+  "guest-book": { usage: `<GuestBook
+  headline="From the visitors’ book"
+  entries={[
+    { text: "We came for two nights and stayed for five.", name: "Isla and Rob", place: "Leeds", date: "2026-08-14", hand: "Caveat" },
+    { text: "Saw a whale.", name: "Kofi, aged 8", hand: "Reenie Beanie" },
+  ]}
+/>`, notes: ["Everybody can have handwriting of their own. Caveat, Reenie Beanie and Homemade Apple are free and in the fonts section here. Without one, it uses whatever handwriting the device has.", "Keep each entry under sixty words or so, which is about what fits on a page.", "Swipe or use the two buttons."] },
+  "case-study": { usage: `<CaseStudy
+  headline="What we changed"
+  cases={[
+    {
+      client: "Holm Bakery",
+      result: "Bread on three islands by breakfast.",
+      image: { src: "/bakery.jpg", alt: "The bakery at dawn" },
+      figures: [{ value: "4 years", label: "without a broken loaf" }],
+      quote: { text: "We used to close on Sundays. Now we cannot.", name: "Joss Harker", role: "Owner" },
+      link: { label: "Read the whole story", href: "/work/holm-bakery" },
+    },
+  ]}
+/>`, notes: ["Say what changed for them, not what you did.", "Two to six. All of them are in the page, so search engines read every one.", "Arrow keys move between the clients."] },
+  "proof-bar": { usage: `<ProofBar
+  items={[
+    { value: "4.8", stars: 4.8, label: "from 2,140 reviews", href: "/reviews" },
+    { value: "98.6%", label: "of sailings left on time" },
+    { value: "Since 1998", label: "run by the same family" },
+  ]}
+/>`, notes: ["Only use numbers you could show somebody. Link the ones that have a page behind them.", "Three or four. On a phone they sit two by two."] },
+  "offer-bar": { usage: `<OfferBar
+  text="A fifth off every spring crossing."
+  ends="2027-03-31T23:59:00+01:00"
+  code="GULL20"
+  link={{ label: "See the boats", href: "/timetable" }}
+  storageKey="spring-offer"
+/>`, notes: ["Only use a real end. It takes itself away when the time comes, and there is no setting to start again.", "Until the last fortnight it gives the date. After that it counts days and hours, and seconds only in the last hour.", "Change storageKey for a new offer, or people who closed the last one will not see it."] },
+  "service-status": { usage: `<ServiceStatus
+  updated="2027-01-02T07:10:00Z"
+  lines={[
+    { name: "Great Orra", state: "good" },
+    { name: "North Holm", state: "late", note: "About twenty minutes behind. Fog at the pier." },
+    { name: "The Calf", state: "off", note: "Too much swell to land. We look again at noon." },
+  ]}
+  link={{ label: "Text me when it changes", href: "/alerts" }}
+/>`, notes: ["It unfolds by itself only when something is off.", "Each state has its own shape as well as its own colour.", "Say what is wrong and when you will next know, not only that there is a problem."] },
+  "wait-steps": { usage: `<WaitSteps
+  at={finished}
+  steps={[
+    { label: "Checking the tides" },
+    { label: "Finding your seats", note: "Two together, by the window" },
+    { label: "Holding them for you" },
+  ]}
+  done="All set."
+/>`, notes: ["Only list things that are really happening. Move at along as each one finishes.", "failed stops it at the step being done and says what went wrong.", "Each step is read out as it begins."] },
+  "page-progress": { usage: `// With a router that tells you
+<PageProgress active={isNavigating} />
+
+// With a number you can trust
+<PageProgress active={uploading} value={sent / size} within="parent" />`, notes: ["Without a value it slows down as it goes and never claims to be finished.", "It waits a moment before showing, so a fast page does not flash."] },
+  "load-more": { usage: `<LoadMore
+  shown={posts.length}
+  total={131}
+  noun="walks"
+  onMore={async () => setPosts([...posts, ...(await fetchNext())])}
+  unasked={2}
+/>`, notes: ["unasked loads that many more by itself as people reach the end. After that it waits to be pressed, so they can get to the footer.", "If the promise fails it says so and offers to try again."] },
+  "month-events": { usage: `<MonthEvents headline="What is on" events={events} />`, notes: ["It takes the same list as EventList, so you can offer both.", "It opens on the month of whatever comes next, and the arrows stop where the events do.", "Up to three bars are drawn on a day. Everything is always in the list."] },
+  "seat-picker": { usage: `<SeatPicker
+  headline="Where would you like to sit?"
+  front="The bow"
+  kinds={{ a: { label: "Window", price: 18 }, b: { label: "Middle", price: 14 }, w: { label: "Wheelchair space", price: 14, access: true } }}
+  rows={[
+    { name: "A", seats: "aa bbbb aa" },
+    { name: "B", seats: "aa bbbb aa" },
+    { name: "C", seats: "ww bbbb aa" },
+  ]}
+  taken={["A3", "A4"]}
+  onBook={async (seats, total) => hold(seats, total)}
+/>`, notes: ["Each letter is a seat and each space is a gap to walk through. Seats are numbered from the left.", "It never picks a wheelchair space by itself.", "Check the seats again on your server. Somebody else may have been quicker.", "Arrow keys move about the plan, and every seat says its row, number, kind and price."] },
+  "read-aloud": { usage: `<ReadAloud
+  title="Why the seals came back"
+  paragraphs={["Nobody counted them for thirty years. Then somebody did.", "There were four."]}
+/>`, notes: ["Nothing is sent anywhere. The voice is the one built into the phone or computer, so it differs from one to the next.", "Press any sentence while it is reading to go there.", "If you have a fixed header, set --nv-aloud-top to its height so the bar sits below it.", "Where there is no voice at all, the words are simply shown."] },
+  archive: { usage: `<Archive headline="Everything so far" posts={posts} />`, notes: ["It takes the same posts as Journal. Nothing is fetched, so a few hundred is fine.", "The search looks in titles, summaries, topics and years, and ignores accents.", "The numbers beside the topics follow what has been typed."] },
+  "faq-pane": { usage: `<FaqPane
+  headline="Ask away"
+  groups={[{ title: "Before you travel", items: [{ question: "How early should I arrive?", answer: "Ten minutes on foot, twenty with a car." }] }]}
+/>
+
+// Opens that answer
+<a href="/help#how-early-should-i-arrive">How early should I arrive?</a>`, notes: ["A link ending in the question opens it, so you can send people straight to an answer.", "On a phone the answers unfold under their questions.", "A blank line in an answer starts a new paragraph."] },
+  helpful: { usage: `<Helpful storageKey={pathname} onAnswer={(answer) => fetch("/api/helpful", { method: "POST", body: JSON.stringify(answer) })} />`, notes: ["Put it at the end of an answer or a guide, not in the middle.", "Give it a storageKey and nobody is asked twice about the same page.", "Write the reasons for what people are likely to say about your pages."] },
 };

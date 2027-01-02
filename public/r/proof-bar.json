@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "proof-bar",
+  "type": "registry:ui",
+  "title": "Proof bar",
+  "categories": [
+    "testimonials"
+  ],
+  "description": "One quiet line of reasons to trust you, to go straight under a hero.",
+  "registryDependencies": [
+    "peternovarro/novara-ui/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/proof-bar.tsx",
+      "type": "registry:ui",
+      "target": "@ui/proof-bar.tsx",
+      "content": "import * as React from \"react\";\n\nexport interface ProofBarProps {\n  /** Three or four reasons to believe you. stars draws that many out of five in front of the value. */\n  items: readonly { value: string; label: string; stars?: number; href?: string }[];\n}\n\nconst css = `\n.nv-proof { container-type: inline-size; width: 100%; color: var(--novara-color-text); font-family: var(--novara-font-body); }\n.nv-proof ul { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border-block: 1px solid var(--novara-color-border); list-style: none; }\n.nv-proof li { min-width: 0; padding: 1.125rem 0.75rem 1.125rem 0; }\n.nv-proof li:nth-child(even) { padding: 1.125rem 0 1.125rem 1.125rem; border-left: 1px solid var(--novara-color-border); }\n.nv-proof li:nth-child(n + 3) { border-top: 1px solid var(--novara-color-border); }\n.nv-proof li:last-child:nth-child(odd) { grid-column: 1 / -1; }\n.nv-proof b { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font: var(--novara-weight-title, 400) clamp(1.375rem, 4.4cqw, 1.625rem)/1.25 var(--novara-font-display); font-variant-numeric: lining-nums; }\n.nv-proof svg { flex: none; width: 5.625rem; height: 1.125rem; }\n.nv-proof svg path { fill: color-mix(in oklab, var(--novara-color-text) 22%, transparent); }\n.nv-proof svg g path { fill: hsl(41 96% 48%); }\n.nv-proof span { display: block; margin-top: 0.1875rem; color: var(--novara-color-textMuted); font-weight: 600; line-height: 1.4; text-wrap: balance; }\n.nv-proof a { display: block; color: inherit; text-decoration: none; }\n.nv-proof a span { text-decoration: underline var(--novara-color-accent) 2px; text-underline-offset: 0.25em; }\n.nv-proof a:hover span { color: var(--novara-color-text); }\n.nv-proof a:focus-visible { outline: 2px solid var(--novara-color-accent); outline-offset: 4px; }\n@container (min-width: 48rem) {\n  .nv-proof ul { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: auto; justify-content: space-between; }\n  .nv-proof li, .nv-proof li:nth-child(even) { padding: 1.25rem 0; border: 0; }\n  .nv-proof li + li { padding-left: clamp(1.25rem, 3cqw, 2.5rem); border-left: 1px solid var(--novara-color-border); }\n  .nv-proof li:last-child:nth-child(odd) { grid-column: auto; }\n}`;\n\nconst STAR = \"M12 2l2.95 6.3 6.8.9-5 4.7 1.25 6.8L12 17.4l-6 3.3 1.25-6.8-5-4.7 6.8-.9z\";\n\n/** One quiet line of reasons to trust you, to go straight under a hero. */\nexport function ProofBar({ items }: ProofBarProps) {\n  const id = React.useId();\n  const stars = [0, 1, 2, 3, 4].map((star) => <path key={star} d={STAR} transform={`translate(${star * 24} 0)`} />);\n  return (\n    <section className=\"nv-proof\" aria-label=\"Why people trust us\">\n      <style href=\"nv-proof-bar\" precedence=\"novara\">{css}</style>\n      <ul>\n        {items.map((item, index) => {\n          const inside = (\n            <>\n              <b>\n                {item.stars === undefined ? null : (\n                  <svg viewBox=\"0 0 120 24\" role=\"img\" aria-label={`${item.stars} out of 5 stars`}>\n                    <defs><clipPath id={`${id}-${index}`}><rect width={item.stars * 24} height=\"24\" /></clipPath></defs>\n                    {stars}<g clipPath={`url(#${id}-${index})`}>{stars}</g>\n                  </svg>\n                )}\n                {item.value}\n              </b>\n              <span>{item.label}</span>\n            </>\n          );\n          return <li key={item.label}>{item.href ? <a href={item.href}>{inside}</a> : inside}</li>;\n        })}\n      </ul>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

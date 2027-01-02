@@ -1,6 +1,6 @@
 # Novara UI
 
-92 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
+187 open-source React components, from a single toast to a whole footer. Copy the source into your project. You own the files.
 
 [See them all working](https://ui.novarastudios.co.uk), or [put a page together](https://ui.novarastudios.co.uk/builder) in the browser and take the code. There are [148 free fonts](https://ui.novarastudios.co.uk/fonts) to go with them.
 
@@ -29,36 +29,41 @@ npx shadcn@latest list peternovarro/novara-ui
 
 | Website sections | |
 | --- | --- |
-| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination |
-| Banners and notices | Announcement bar, Cookie consent, Marquee |
-| Heroes | Hero, Split hero, Reel hero, Aperture hero |
-| Features | Bento grid, Scrolling story, Timeline |
-| Carousels | Carousel, Coverflow, Card stack, Stories |
-| Galleries | Lightbox, Image accordion, Compare, Loupe |
-| Testimonials and logos | Quote spotlight, Quote wall, Logo wall |
-| Numbers and people | Stat band, Team grid |
-| Pricing | Pricing, Price list |
-| Contact and booking | Booking, Contact form, Opening hours, Newsletter |
-| FAQs | FAQ, Searchable FAQ |
-| Calls to action | Lighthouse call to action, Photo call to action |
-| Footers | Footer, Giant footer |
+| Navigation | Mega menu, Island nav, Overlay menu, Dock, Breadcrumbs, Pagination, Nav bar, Contents, Tab bar, Side nav |
+| Banners and notices | Announcement bar, Cookie consent, Marquee, Offline notice, Offer bar, Service status |
+| Heroes | Hero, Split hero, Reel hero, Aperture hero, Letters hero, Mosaic hero, Form hero |
+| Features | Bento grid, Scrolling story, Timeline, Route steps, Feature accordion |
+| Carousels | Carousel, Coverflow, Card stack, Stories, Wheel carousel, Film strip, Drift carousel, Blinds, Carousel ring |
+| Galleries | Lightbox, Image accordion, Compare, Loupe, View through the day, Photo rows, Panorama, Photo table |
+| Testimonials and logos | Quote spotlight, Quote wall, Logo wall, Review summary, Guest book, Case studies, Proof bar |
+| Numbers and people | Stat band, Team grid, Goal, Letter |
+| Pricing | Pricing, Price list, Estimate, Plan table |
+| Shop | Product grid, Product, Basket, Shop the picture |
+| Contact and booking | Booking, Contact form, Opening hours, Newsletter, Enquiry, Areas covered |
+| Events and dates | Event list, Countdown, Schedule, Month of events, Seat picker |
+| News and articles | Journal, Article, Front page, Read aloud, Archive |
+| FAQs | FAQ, Searchable FAQ, FAQ chat, Question pane, Was it helpful? |
+| Calls to action | Lighthouse call to action, Photo call to action, Call bar, Moving words |
+| Footers | Footer, Giant footer, Reveal footer, Horizon footer |
+| Whole pages | Not found, Sign in, Coming soon, Policy page |
 
 | Components | |
 | --- | --- |
 | Buttons | Button, Hold button, Slide to confirm, Ink button, Copy button |
-| Cards | Card, Tilt card, Flip card, Tear-off ticket |
-| Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop |
-| Toasts | Toast, Toast stack, Toast island |
-| Overlays | Dialog, Sheet, Menu, Command menu, Tooltip |
-| Tabs, tables and badges | Tabs, Table, Badge |
-| Loading | Progress, Skeleton, Tide loader |
-| Theme and layout | Theme, Section |
+| Cards | Card, Tilt card, Flip card, Tear-off ticket, Scratch card |
+| Forms | Input, Select, Textarea, Switch, Checkbox, Radio cards, One-time code, Range slider, Stepper, Rating, File drop, Calendar, Date picker, Date range, Combobox, Tags input, Segmented control, Password field, Slider, Swatches, Signature, Inline edit |
+| Toasts and notifications | Toast, Toast stack, Toast island, Undo toast, Receipt toast, Task tray, Notification bell |
+| Overlays | Dialog, Sheet, Menu, Command menu, Tooltip, Popover, Hover card, Guided tour |
+| Tables, tabs and boards | Tabs, Table, Badge, Activity feed, Board |
+| Charts and figures | Chart frame, Line chart, Bar chart, Sparkline, Stat card, Share bar, Calendar heat |
+| Loading | Progress, Skeleton, Tide loader, Picture, Wait steps, Page progress, Load more |
+| Theme and layout | Theme, Section, Icon |
 
 | Effects | |
 | --- | --- |
 | Text | Split flap, Odometer, Text reveal, Weight wave, Marker, Scroll highlight, Typewriter, Scramble, Redact |
-| Backgrounds | Contour field, Caustics, Dot field, Mist |
-| Photos | Rain on glass, Develop, Lantern |
+| Backgrounds | Contour field, Caustics, Dot field, Mist, Snow, Night sky, Meadow, Drafting paper |
+| Photos | Rain on glass, Develop, Lantern, Halftone, Reflection |
 
 Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library. They work with a finger and from the keyboard, and calm down when the visitor asks for reduced motion.
 
@@ -137,4 +142,4 @@ npm run build
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The demo pictures in `public/demo` were drawn in code for this project and are covered too. The fonts in `public/fonts` are not ours: each belongs to the people named in `fonts.json`, under the licence in `public/fonts/licences`. The Novara name and logo are not.
+MIT. See [LICENSE](LICENSE). The demo pictures in `public/demo` were drawn in code for this project and are covered too. The fonts in `public/fonts` are not ours: each belongs to the people named in `fonts.json`, under the licence in `public/fonts/licences`. The stars in Night sky are from the Yale Bright Star Catalogue, 5th edition, by Dorrit Hoffleit and Wayne H. Warren Jr. The Novara name and logo are not.
