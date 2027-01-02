@@ -8,6 +8,7 @@ import {
   TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
   Calendar, Combobox, DatePicker, DateRange, dayWords, InlineEdit, PasswordField, Popover, Segmented, Signature, type SignatureValue, Slider, Swatches, TagsInput,
   HoverCard, Picture, Tour,
+  Drafting, Halftone, Meadow, NightSky, Reflection, ScratchCard, Snow,
   ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
   type ActivityEntry, type BoardCard,
 } from "../src";
@@ -673,6 +674,30 @@ function OfflineDemo() {
 
 const SWATCHES = ["bg", "surface", "borderStrong", "textMuted", "text", "accent", "success", "danger"];
 
+function HalftoneDemo() {
+  const [inks, setInks] = React.useState<"one" | "four">("four");
+  return (
+    <>
+      <Halftone className="fill" {...PHOTOS.harbour} inks={inks} />
+      <div className="corner"><Button size="sm" variant="secondary" onClick={() => setInks(inks === "one" ? "four" : "one")}>{inks === "one" ? "Print it in colour" : "Print it in one ink"}</Button></div>
+    </>
+  );
+}
+
+/** A new card each time, so it can be scratched more than once. */
+function ScratchDemo() {
+  const [card, setCard] = React.useState(0);
+  const [done, setDone] = React.useState(false);
+  return (
+    <div className="stack scratch-demo">
+      <ScratchCard key={card} onReveal={() => setDone(true)}>
+        <div className="scratch-prize"><p className="quiet">You have won</p><p className="big-number">Soup for two</p><p>Show this at the galley on any winter sailing.</p></div>
+      </ScratchCard>
+      {done ? <Button size="sm" variant="secondary" onClick={() => { setCard(card + 1); setDone(false); }}>Give me another</Button> : null}
+    </div>
+  );
+}
+
 export const DEMOS: Record<string, () => React.ReactNode> = {
   section: () => <Section headline="Before you sail" intro="Two things worth knowing, whichever boat you take." split><p className="lead">Boats leave on time. If you can see the ramp lifting, wave, and we will see what we can do.</p></Section>,
   theme: () => <div className="swatches">{SWATCHES.map((name) => <div key={name}><span style={{ background: `var(--novara-color-${name})` }} />{name}</div>)}</div>,
@@ -818,16 +843,29 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   contents: ContentsDemo,
   product: () => <BasketProvider storageKey="demo-basket" {...shop}><ProductDemo /></BasketProvider>,
   basket: () => <BasketProvider storageKey="demo-basket" {...shop}><BasketButtons /></BasketProvider>,
+  snow: () => (
+    <div className="fill snow-demo">
+      <div className="snow-note"><p className="lead">Winter sailings</p><p className="quiet">Four a day, and soup on all of them.</p></div>
+      <div className="snow-note small"><p>Brush it off</p></div>
+      <Snow density={0.45} settle=".snow-note" />
+    </div>
+  ),
+  "night-sky": () => <NightSky className="fill" place={[57.1, -6.2]} at="2027-01-15T21:00:00Z" facing="south" speed={60} names />,
+  meadow: () => <div className="fill meadow-demo"><Meadow /></div>,
+  drafting: () => <div className="fill accent"><Drafting /></div>,
+  halftone: () => <HalftoneDemo />,
+  reflection: () => <Reflection className="fill" {...PHOTOS.winter} waterline={0.64} />,
+  "scratch-card": () => <ScratchDemo />,
   "rain-glass": () => <RainGlass className="fill" {...PHOTOS.harbour} />,
 };
 
 /** Demos that keep some space around them. Everything else that is a section, or listed here as full, runs to the edges. */
 const PADDED = new Set(["stories", "consent", "pagination", "dock", "loupe"]);
-const FULL = new Set(["side-nav", "lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
+const FULL = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "side-nav", "lantern", "develop", "mist", "contour-field", "marquee", "caustics", "dot-field", "rain-glass", "scroll-highlight", "section"]);
 /** Navigation is shown over a page, because that is where it lives. */
 const OVER_PAGE = new Set(["nav-island", "nav-overlay", "announcement", "nav-mega", "nav-bar"]);
 /** These hold a drawing context, and phones allow only a few, so they are taken down again when they are far away. */
-const HUNGRY = new Set(["mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
+const HUNGRY = new Set(["snow", "night-sky", "meadow", "drafting", "halftone", "reflection", "mist", "develop", "caustics", "rain-glass", "dot-field", "contour-field", "hero", "lantern"]);
 
 function Preview({ name }: { name: string }) {
   const Custom = DEMOS[name];

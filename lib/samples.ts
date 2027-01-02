@@ -18,6 +18,7 @@ export const PHOTOS = {
   day: photo("ridge-day", "Layered hills and a cabin in daylight"),
   dusk: photo("ridge-dusk", "The same hills at dusk, lamps lit in the cabin"),
   night: photo("ridge-night", "The same hills under a full moon"),
+  wide: photo("panorama", "The view from Kirk Hill: the Old Light, Gull Stack, The Calf, North Holm and the harbour at Great Orra"),
 };
 
 const LINKS = [
@@ -486,6 +487,80 @@ export const SAMPLES = {
     contact: { text: "Anything here that does not make sense?", label: "Write to the harbour office", href: "mailto:hello@orra.example" },
   } satisfies UI.PolicyProps,
   "footer-horizon": { brand: "Orra Ferries", text: "Four sailings a day, weather allowing. The harbour office is open until the last boat is in.", columns: COLUMNS, legal: "An imaginary company, for this preview." } satisfies UI.FooterHorizonProps,
+  "view-hours": {
+    headline: "The same window, all day",
+    text: "From the cabin at North Holm. Drag across it to see what you would wake up to, and what you would fall asleep to.",
+    views: [
+      { ...PHOTOS.day, label: "Afternoon", hour: 14 },
+      { ...PHOTOS.dusk, label: "Lamps lit", hour: 18.5 },
+      { ...PHOTOS.night, label: "Moonrise", hour: 23 },
+    ],
+  } satisfies UI.ViewHoursProps,
+  "photo-rows": {
+    headline: "Sent in by passengers",
+    text: "A year of crossings, from the people who were looking out of the window.",
+    photos: [
+      { ...PHOTOS.harbour, width: 1200, height: 900, caption: "Great Orra, a Tuesday. By Priya Anand" },
+      { ...PHOTOS.wide, width: 3600, height: 900, caption: "From Kirk Hill, with sheep. By Aled Price" },
+      { ...PHOTOS.stack, width: 1200, height: 900, caption: "Gull Stack before anyone was up. By Wen Li" },
+      { ...PHOTOS.storm, width: 1200, height: 900, caption: "We did not sail that day. By Tomas Vell" },
+      { ...PHOTOS.bay, width: 1200, height: 900, caption: "Calf Sands from the cliff path. By Isla Renwick" },
+      { ...PHOTOS.ferry, width: 1200, height: 900, caption: "The 21:45, on time. By Joss Harker" },
+      { ...PHOTOS.winter, width: 1200, height: 900, caption: "New Year at North Holm. By Priya Anand" },
+    ],
+  } satisfies UI.PhotoRowsProps,
+  panorama: {
+    headline: "From the top of Kirk Hill",
+    text: "Twenty minutes up from the quay. On a clear day you can see everywhere we go.",
+    image: { ...PHOTOS.wide, width: 3600, height: 900 },
+    spots: [
+      { label: "The Old Light", note: "Lit in 1871", at: [0.1305, 0.19] },
+      { label: "Gull Stack", note: "Puffins until July", at: [0.336, 0.3] },
+      { label: "The Calf", note: "Twenty minutes by boat", at: [0.457, 0.47] },
+      { label: "North Holm", note: "Forty minutes by boat", at: [0.63, 0.395] },
+      { label: "Great Orra", note: "You are standing on it", at: [0.93, 0.42] },
+    ],
+    start: 0.36,
+  } satisfies UI.PanoramaProps,
+  "photo-table": {
+    headline: "Things we kept",
+    text: "From a shoebox in the harbour office. Push them about.",
+    photos: [
+      { ...PHOTOS.harbour, caption: "Quay Street, the year we painted it" },
+      { ...PHOTOS.winter, caption: "Bea’s cabin, snowed in" },
+      { ...PHOTOS.bay, caption: "Calf Sands, August" },
+      { ...PHOTOS.storm, caption: "Why we cancel sailings" },
+      { ...PHOTOS.lighthouse, caption: "The Old Light, last night lit by hand" },
+      { ...PHOTOS.ferry, caption: "The Maud, her first evening" },
+    ],
+  } satisfies UI.PhotoTableProps,
+  "guest-book": {
+    headline: "From the visitors’ book",
+    text: "It lives on the shelf by the door of the harbour office. There is always a pen.",
+    entries: [
+      { text: "We came for two nights and stayed for five. The soup is as good as they say and the dog has asked to live here.", name: "Isla and Rob", place: "Leeds", date: "2026-08-14", hand: "Caveat" },
+      { text: "Saw a whale. Nobody believed me until the captain came down and said she had seen it too.", name: "Kofi, aged 8", place: "Cardiff", date: "2026-08-20", hand: "Permanent Marker" },
+      { text: "My grandfather kept the Old Light for thirty one years. Thank you for letting me climb it.", name: "Maren Vell", place: "Bergen", date: "2026-09-02", hand: "Homemade Apple" },
+      { text: "Rained every day. Would not change a thing.", name: "The Anand family", place: "Leicester", date: "2026-10-27", hand: "Reenie Beanie" },
+      { text: "Missed the last boat on purpose.", name: "J. and T.", place: "The Calf", date: "2026-12-31", hand: "Nothing You Could Do" },
+    ],
+  } satisfies UI.GuestBookProps,
+  "case-study": {
+    headline: "Who else is on board",
+    cases: [
+      { client: "Holm Bakery", result: "Bread on three islands by breakfast.", image: PHOTOS.harbour, figures: [{ value: "340", label: "loaves on every 06:20" }, { value: "4 years", label: "without a broken one" }], quote: { text: "We used to shut when the weather turned. Now we ring Bea, and she tells us which boat to aim for.", name: "Joss Harker", role: "Holm Bakery" }, link: { label: "How the morning boat works", href: "#bakery" } },
+      { client: "Calf Seal Trust", result: "Six hundred volunteers, and not one of them late.", image: PHOTOS.bay, figures: [{ value: "612", label: "people carried last summer" }, { value: "91", label: "pups counted" }], quote: { text: "They put on an extra boat for the count and would not let us pay for it.", name: "Aled Price", role: "Warden" }, link: { label: "Join the next count", href: "#seals" } },
+      { client: "The Old Light", result: "A lighthouse that was closing is full until October.", image: PHOTOS.lighthouse, figures: [{ value: "3×", label: "more visitors in a year" }, { value: "£48k", label: "raised for the new lamp" }], quote: { text: "One ticket for the boat and the stairs. That was the whole idea, and it saved us.", name: "Maren Vell", role: "Keeper" } },
+    ],
+  } satisfies UI.CaseStudyProps,
+  "proof-bar": {
+    items: [
+      { value: "4.8", stars: 4.8, label: "from 2,140 passengers", href: "#reviews" },
+      { value: "98.6%", label: "of sailings left on time" },
+      { value: "Since 1998", label: "run by the same family" },
+      { value: "Step-free", label: "on every boat and quay" },
+    ],
+  } satisfies UI.ProofBarProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -526,6 +601,12 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   schedule: {},
   "shop-look": {},
   letter: {},
+  "view-hours": {},
+  "photo-rows": {},
+  "photo-table": {},
+  "guest-book": {},
+  "case-study": {},
+  "proof-bar": {},
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

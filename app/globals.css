@@ -94,6 +94,13 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .showcase > li > a strong { font-size: 1.75rem; font-weight: 300; }
 .showcase .stage { min-height: 24rem; border: 1px solid var(--novara-color-border); border-radius: var(--novara-radius-lg); }
 
+/* For the guest book, where everybody writes in a hand of their own. Only fetched when it is on the page. */
+@font-face { font-family: "Caveat"; src: url(/fonts/caveat.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url(/fonts/permanent-marker.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Homemade Apple"; src: url(/fonts/homemade-apple.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Reenie Beanie"; src: url(/fonts/reenie-beanie.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Nothing You Could Do"; src: url(/fonts/nothing-you-could-do.woff2) format("woff2"); font-display: swap; }
+
 /* The frame every demo runs in */
 .stage { position: relative; display: grid; place-items: center; overflow: hidden; padding: 1.5rem; background: var(--novara-color-bgAlt); }
 .stage[data-bleed] { padding: 0; }
@@ -104,8 +111,17 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .stack.narrow { max-width: 32rem; align-items: flex-start; }
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .fill { position: absolute; inset: 0; }
-.stage :is(.nv-lantern, .nv-develop, .nv-compare, .nv-rain).fill { position: absolute; border-radius: 0; }
+.stage :is(.nv-lantern, .nv-develop, .nv-compare, .nv-rain, .nv-halftone, .nv-reflect).fill { position: absolute; border-radius: 0; }
 .accent { color: var(--novara-color-accent); }
+.snow-demo { display: grid; align-content: center; justify-items: center; gap: 2rem; padding: 1.5rem; background: linear-gradient(#16263c, #43607c); }
+.snow-note { width: min(20rem, 86%); padding: 1.25rem 1.5rem; border-radius: var(--novara-radius-lg); background: #a8321f; color: #fff; }
+.snow-note :is(.lead, .quiet) { margin: 0; color: inherit; }
+.snow-note .lead { font: var(--novara-weight-title, 400) 1.75rem/1.3 var(--novara-font-display); }
+.snow-note.small { width: auto; margin-left: 30%; padding: 0.75rem 1.25rem; background: #d99a2b; color: #1b1408; font-weight: 700; }
+.snow-note.small p { margin: 0; }
+.meadow-demo { background: linear-gradient(#7fb0cf, #f1e6c9 78%); }
+.scratch-prize { display: grid; gap: 0.5rem; }
+.scratch-prize p { margin: 0; }
 .cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .corner { position: absolute; bottom: 1rem; left: 1rem; }
 .flap-board { display: grid; gap: 0.75rem; padding: 1.25rem; border-radius: var(--novara-radius-lg); background: var(--novara-color-bg); container-type: inline-size; width: min(34rem, calc(100vw - 6rem)); }

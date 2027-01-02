@@ -754,6 +754,83 @@
       ]
     },
     {
+      "name": "view-hours",
+      "type": "registry:ui",
+      "title": "View through the day",
+      "categories": [
+        "galleries"
+      ],
+      "description": "One view from morning to night. Drag across it and the light changes.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/view-hours.tsx",
+          "type": "registry:ui",
+          "target": "@ui/view-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-rows",
+      "type": "registry:ui",
+      "title": "Photo rows",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A wall of photographs in full rows, each one its own shape and none of them cropped.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/lightbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/photo-rows.tsx",
+          "type": "registry:ui",
+          "target": "@ui/photo-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panorama",
+      "type": "registry:ui",
+      "title": "Panorama",
+      "categories": [
+        "galleries"
+      ],
+      "description": "A wide view to look along, with the names of what you can see and a small map of where you are in it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/panorama.tsx",
+          "type": "registry:ui",
+          "target": "@ui/panorama.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-table",
+      "type": "registry:ui",
+      "title": "Photo table",
+      "categories": [
+        "galleries"
+      ],
+      "description": "Prints scattered on a table, to push about and pick up.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/photo-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/photo-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "quote-spotlight",
       "type": "registry:ui",
       "title": "Quote spotlight",
@@ -826,6 +903,63 @@
           "path": "src/components/review-summary.tsx",
           "type": "registry:ui",
           "target": "@ui/review-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "guest-book",
+      "type": "registry:ui",
+      "title": "Guest book",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "Reviews in a visitors’ book, in handwriting, with pages that turn.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/guest-book.tsx",
+          "type": "registry:ui",
+          "target": "@ui/guest-book.tsx"
+        }
+      ]
+    },
+    {
+      "name": "case-study",
+      "type": "registry:ui",
+      "title": "Case studies",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "Work you have done for people, told through what it changed: a picture, a few numbers and what they said.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/case-study.tsx",
+          "type": "registry:ui",
+          "target": "@ui/case-study.tsx"
+        }
+      ]
+    },
+    {
+      "name": "proof-bar",
+      "type": "registry:ui",
+      "title": "Proof bar",
+      "categories": [
+        "testimonials"
+      ],
+      "description": "One quiet line of reasons to trust you, to go straight under a hero.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/proof-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/proof-bar.tsx"
         }
       ]
     },
@@ -1764,6 +1898,25 @@
           "path": "src/components/tear-ticket.tsx",
           "type": "registry:ui",
           "target": "@ui/tear-ticket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch card",
+      "categories": [
+        "cards"
+      ],
+      "description": "Foil to scratch away with a finger, and anything you like underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/scratch-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scratch-card.tsx"
         }
       ]
     },
@@ -3182,6 +3335,150 @@
           "path": "src/components/icon.tsx",
           "type": "registry:ui",
           "target": "@ui/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snow",
+      "type": "registry:ui",
+      "title": "Snow",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Snow that falls, settles on your cards and can be brushed off again.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/snow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/snow.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-sky",
+      "type": "registry:ui",
+      "title": "Night sky",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "The stars that are really over a place at a given moment, with the constellations drawn in as you point.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/night-sky.tsx",
+          "type": "registry:ui",
+          "target": "@ui/night-sky.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meadow",
+      "type": "registry:ui",
+      "title": "Meadow",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Long grass or ripe wheat along the bottom of a section, leaning with the wind and parting round your hand.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/meadow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meadow.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drafting",
+      "type": "registry:ui",
+      "title": "Drafting paper",
+      "categories": [
+        "backgrounds"
+      ],
+      "description": "Squared paper with rulers and a pair of lines that measure wherever you point.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/drafting.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drafting.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:ui",
+      "title": "Halftone",
+      "categories": [
+        "photos"
+      ],
+      "description": "A photograph printed in dots, the way a newspaper would. Hold over it to see the real thing.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/halftone.tsx",
+          "type": "registry:ui",
+          "target": "@ui/halftone.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reflection",
+      "type": "registry:ui",
+      "title": "Reflection",
+      "categories": [
+        "photos"
+      ],
+      "description": "Puts your photograph at the edge of still water, with the reflection moving underneath.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/reflection.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reflection.tsx"
+        },
+        {
+          "path": "src/components/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
         }
       ]
     },

@@ -42,12 +42,21 @@ export function Lightbox({ photos, minWidth = "9rem", className = "" }: Lightbox
       <ul className={`nv-lightbox-grid ${className}`} style={{ "--min": minWidth } as React.CSSProperties}>
         {photos.map((photo, index) => <li key={photo.src + index}><button type="button" aria-label={`Open photo: ${photo.alt}`} onClick={() => setOpen(index)}><img src={photo.thumb ?? photo.src} alt={photo.alt} loading="lazy" /></button></li>)}
       </ul>
-      {open === null ? null : createPortal(<Viewer photos={photos} start={open} close={() => setOpen(null)} />, document.body)}
+      {open === null ? null : createPortal(<PhotoViewer photos={photos} start={open} close={() => setOpen(null)} />, document.body)}
     </>
   );
 }
 
-function Viewer({ photos, start, close }: { photos: LightboxProps["photos"]; start: number; close: () => void }) {
+export interface PhotoViewerProps {
+  photos: readonly { src: string; alt: string; caption?: string }[];
+  /** Which one to open first, counting from 0. */
+  start: number;
+  /** Called by the close button, Escape, a press outside and a pull downwards. */
+  close: () => void;
+}
+
+/** The full screen half of it, for opening from a layout of your own. Draw it through a portal into the body. */
+export function PhotoViewer({ photos, start, close }: PhotoViewerProps) {
   const [at, setAt] = React.useState(start);
   const [pull, setPull] = React.useState<{ x: number; y: number } | null>(null);
   const from = React.useRef<{ x: number; y: number; time: number; axis?: "x" | "y" } | null>(null);
@@ -96,6 +105,7 @@ function Viewer({ photos, start, close }: { photos: LightboxProps["photos"]; sta
 
   return (
     <div ref={root} className="nv-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" tabIndex={-1} onKeyDown={onKeyDown} style={{ "--drop": Math.min(1, (pull?.y ?? 0) / 320) } as React.CSSProperties}>
+      <style href="nv-lightbox" precedence="novara">{css}</style>
       <div className="nv-lightbox-top">
         <span aria-live="polite">{at + 1} of {photos.length}</span>
         <button type="button" className="nv-lightbox-key" aria-label="Close" onClick={close}><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" /></svg></button>

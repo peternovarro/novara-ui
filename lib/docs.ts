@@ -1027,4 +1027,77 @@ run("harbour.jpg", async ({ report, signal }) => {
 
 // Always dusk
 <FooterHorizon brand="Orra Ferries" hour={19.5} />`, notes: ["The sun and moon are where they would be at that hour, more or less. It goes by the clock and does not know the season or the place.", "It starts at dusk and changes once the visitor's own clock is known.", "The ground stays dark at every hour, so the links are always easy to read."] },
+  snow: { usage: `<section style={{ position: "relative" }}>
+  <div className="card">Christmas sailings are on sale</div>
+  <Snow settle=".card" density={0.4} />
+</section>`, notes: ["Put it last inside something positioned. It lets every press through to what is underneath.", "settle takes any selector. It looks best on things with a flat top and a colour of their own.", "People who ask for less motion get snow that has already landed."] },
+  "night-sky": { usage: `// Over the harbour tonight
+<NightSky place={[57.1, -6.2]} facing="south" />
+
+// The night you met
+<NightSky place={[51.5, -0.12]} at="2019-08-14T23:10:00+01:00" facing="north" names />`, notes: ["It holds 802 stars from the Yale Bright Star Catalogue, which is every one bright enough to see from a town and many that are not.", "The moon and the planets are left out.", "It needs no network. Left without a time, it shows the sky at this minute, even in daylight."] },
+  meadow: { usage: `<footer style={{ position: "relative", minHeight: "24rem" }}>
+  <Meadow kind="wheat" wind={0.4} />
+  <p>See you in the spring.</p>
+</footer>`, notes: ["The colours go from the back to the front. Start near the colour behind it and it will look deep.", "Keep words above the grass, or give them a background."] },
+  drafting: { usage: `<div style={{ position: "relative", color: "#2f5f8f" }}>
+  <Drafting square={16} worth={50} unit="mm" />
+</div>`, notes: ["Everything is drawn in the text colour, so set color on the parent.", "worth and unit are only for show. They change the numbers on the rulers, not the drawing."] },
+  halftone: { usage: `<Halftone src="/harbour.jpg" alt="Painted houses along the quay" />
+
+// One ink on coloured paper
+<Halftone src="/harbour.jpg" alt="Painted houses along the quay" inks="one" ink="#1c2a5e" paper="#f4d9c6" dot={8} />`, notes: ["Pictures with one clear subject print best.", "Give it a height or an aspect ratio. It fills whatever it is given.", "Without WebGL the photograph is shown as it is."] },
+  reflection: { usage: `<Reflection src="/stack.jpg" alt="Gull Stack at sunrise" waterline={0.6} ripple={0.3} deep="#16324a" />`, notes: ["The bottom edge of the picture becomes the edge of the water, so choose one that ends on a beach, a quay or a flat horizon.", "A move or a tap sends out rings."] },
+  "scratch-card": { usage: `<ScratchCard cover="Scratch here" onReveal={() => save("gull20")}>
+  <h3>A fifth off your next crossing</h3>
+  <p>Use GULL20 before the end of March.</p>
+</ScratchCard>`, notes: ["What is underneath is in the page from the start, so do not use it to hide anything that matters. Decide prizes on your server.", "The button underneath does the same job for a keyboard, a screen reader or a tired thumb.", "Screen readers are told what is there once it is uncovered."] },
+  "view-hours": { usage: `<ViewHours
+  headline="The same window, all day"
+  startNow
+  views={[
+    { src: "/day.jpg", alt: "The bay in daylight", label: "Afternoon", hour: 14 },
+    { src: "/dusk.jpg", alt: "The bay at dusk", label: "Dusk", hour: 18.5 },
+    { src: "/night.jpg", alt: "The bay under a moon", label: "Night", hour: 23 },
+  ]}
+/>`, notes: ["Every picture must be taken from exactly the same spot, or the edges will swim.", "Two pictures are enough. Four or five make it feel alive.", "Good for rooms, gardens, rooftops and anything lit after dark."] },
+  "photo-rows": { usage: `<PhotoRows
+  headline="Sent in by passengers"
+  rowHeight={260}
+  photos={[{ src: "/harbour.jpg", thumb: "/harbour-600.jpg", alt: "The quay", width: 1200, height: 900 }]}
+/>`, notes: ["Give each picture its real width and height. That is how the rows are worked out, before anything has loaded, so the page never jumps.", "Mix wide, square and tall pictures. With one shape only, use Gallery.", "Pressing one opens it large, with arrow keys and swiping."] },
+  panorama: { usage: `<Panorama
+  headline="From the top of Kirk Hill"
+  image={{ src: "/view.jpg", alt: "The sound and its islands", width: 3600, height: 900 }}
+  spots={[{ label: "The Old Light", note: "1871", at: [0.13, 0.2] }]}
+  start={0.3}
+/>`, notes: ["A panorama from a phone works as it is. Aim for three or four times as wide as it is tall.", "at is where the line points: across, then down, each from 0 to 1.", "It scrolls like anything else, so a finger, a trackpad and the arrow keys all work. A mouse can drag it."] },
+  "photo-table": { usage: `<PhotoTable headline="Things we kept" photos={[{ src: "/quay.jpg", alt: "The quay", caption: "Opening day, 1998" }]} />`, notes: ["Four to eight prints. More than that and nobody can find the one they saw.", "Press a print to pick it up and press again to put it down. Arrow keys push one about.", "Pictures are cut to a square, so keep the subject in the middle."] },
+  "guest-book": { usage: `<GuestBook
+  headline="From the visitors’ book"
+  entries={[
+    { text: "We came for two nights and stayed for five.", name: "Isla and Rob", place: "Leeds", date: "2026-08-14", hand: "Caveat" },
+    { text: "Saw a whale.", name: "Kofi, aged 8", hand: "Reenie Beanie" },
+  ]}
+/>`, notes: ["Everybody can have handwriting of their own. Caveat, Reenie Beanie and Homemade Apple are free and in the fonts section here. Without one, it uses whatever handwriting the device has.", "Keep each entry under sixty words or so, which is about what fits on a page.", "Swipe or use the two buttons."] },
+  "case-study": { usage: `<CaseStudy
+  headline="What we changed"
+  cases={[
+    {
+      client: "Holm Bakery",
+      result: "Bread on three islands by breakfast.",
+      image: { src: "/bakery.jpg", alt: "The bakery at dawn" },
+      figures: [{ value: "4 years", label: "without a broken loaf" }],
+      quote: { text: "We used to close on Sundays. Now we cannot.", name: "Joss Harker", role: "Owner" },
+      link: { label: "Read the whole story", href: "/work/holm-bakery" },
+    },
+  ]}
+/>`, notes: ["Say what changed for them, not what you did.", "Two to six. All of them are in the page, so search engines read every one.", "Arrow keys move between the clients."] },
+  "proof-bar": { usage: `<ProofBar
+  items={[
+    { value: "4.8", stars: 4.8, label: "from 2,140 reviews", href: "/reviews" },
+    { value: "98.6%", label: "of sailings left on time" },
+    { value: "Since 1998", label: "run by the same family" },
+  ]}
+/>`, notes: ["Only use numbers you could show somebody. Link the ones that have a page behind them.", "Three or four. On a phone they sit two by two."] },
 };
