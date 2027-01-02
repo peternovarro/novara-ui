@@ -7,6 +7,7 @@ import {
   Scramble, ScrollHighlight, Section, Select, Sheet, SideNav, Skeleton, SlideConfirm, SplitFlap, Stepper, Stories, Switch, TabBar, Table, Tabs, TearTicket, Textarea, TextReveal, TideLoader,
   TaskTrayProvider, TiltCard, ToastIslandProvider, ToastStackProvider, Tooltip, Typewriter, UndoProvider, useBasket, useReceipt, useTask, useToast, useToastIsland, useToastStack, useUndo, WeightWave,
   Calendar, Combobox, DatePicker, DateRange, dayWords, InlineEdit, PasswordField, Popover, Segmented, Signature, type SignatureValue, Slider, Swatches, TagsInput,
+  HoverCard, Picture, Tour,
   ActivityFeed, BarChart, Board, CalendarHeat, Chart, ChartPlot, chartColour, chartScale, LineChart, ShareBar, Sparkline, StatCard,
   type ActivityEntry, type BoardCard,
 } from "../src";
@@ -479,6 +480,66 @@ function SignatureDemo() {
   );
 }
 
+function HoverCardDemo() {
+  return (
+    <p className="link-demo">
+      From the pier it is forty minutes to{" "}
+      <HoverCard href="#great-orra" title="Great Orra" text="Painted houses, one bakery and the best crab sandwich for sixty miles." image={{ ...PHOTOS.harbour, alt: "" }} note="Four boats a day">Great Orra</HoverCard>. Stay on and you come to{" "}
+      <HoverCard href="#the-calf" title="The Calf" text="Nobody lives here but the seals, and they would rather you stayed on the path." image={{ ...PHOTOS.bay, alt: "" }} note="May to September">The Calf</HoverCard>, where the ramp is steep and the beach is empty.
+    </p>
+  );
+}
+
+function TourDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [said, setSaid] = React.useState("");
+  return (
+    <div className="tour-demo">
+      <div className="tour-demo-app">
+        <div id="tour-next"><span>Next boat</span><strong>12:20 to Great Orra</strong></div>
+        <div id="tour-deck"><span>Front deck</span><strong>Dry, a little wind</strong></div>
+        <div id="tour-ticket"><span>Your ticket</span><strong>Two people, one dog</strong></div>
+      </div>
+      <Button onClick={() => { setSaid(""); setOpen(true); }}>Show me round</Button>
+      <p role="status">{said}</p>
+      <Tour
+        open={open}
+        onClose={(finished) => { setOpen(false); setSaid(finished ? "That is everything." : "You can start it again whenever you like."); }}
+        doneLabel="Got it"
+        steps={[
+          { title: "Welcome aboard", text: "Three things, and then you will know your way round." },
+          { target: "#tour-next", title: "Your next boat", text: "This changes by itself if the weather does, so there is no need to keep looking." },
+          { target: "#tour-deck", title: "What it is like out there", text: "The crew write this, standing on the deck." },
+          { target: "#tour-ticket", title: "Your ticket", text: "Show it at the ramp. It works with no signal." },
+        ]}
+      />
+    </div>
+  );
+}
+
+/** A blurred twenty pixel copy of the harbour, small enough to travel inside the page. */
+const TINY = "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoUAA8APtFUo0uoJKMhsAgBABoJQBOmUGPdCWzOMeFo7oCrhxAA/tYP/Qmh68bKMT47QTGBygXojIIQkNnuyP1cV85uWh9VPuAqnADaCqMkISq13C+FRdXRWJElD9058sbqX4Q3hRFxKFvn/vDJ8bwdwU4YL3SDlEAAAA==";
+
+function PictureDemo() {
+  const [turn, setTurn] = React.useState(0);
+  // The preview keeps the real one back for a moment, so there is something to see on a fast connection.
+  const [hold, setHold] = React.useState(true);
+  React.useEffect(() => {
+    setHold(true);
+    const timer = window.setTimeout(() => setHold(false), 1400);
+    return () => window.clearTimeout(timer);
+  }, [turn]);
+  return (
+    <div className="picture-demo" data-hold={hold || undefined}>
+      <div>
+        <Picture {...PHOTOS.harbour} ratio="4 / 3" tiny={TINY} />
+        <Picture src="/demo/not-there.webp" alt="The seals on Calf Sands" ratio="4 / 3" colour="#7f95a3" />
+      </div>
+      <Button size="sm" onClick={() => setTurn(turn + 1)}>Load it again</Button>
+    </div>
+  );
+}
+
 function InlineEditDemo() {
   return (
     <div className="edit-demo">
@@ -706,6 +767,9 @@ export const DEMOS: Record<string, () => React.ReactNode> = {
   slider: SliderDemo,
   swatches: SwatchesDemo,
   signature: SignatureDemo,
+  "hover-card": HoverCardDemo,
+  tour: TourDemo,
+  picture: PictureDemo,
   "inline-edit": InlineEditDemo,
   popover: PopoverDemo,
   rating: RatingDemo,

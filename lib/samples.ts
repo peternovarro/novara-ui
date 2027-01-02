@@ -387,6 +387,105 @@ export const SAMPLES = {
     cta: { label: "Give something", href: "#give" },
     note: "212 people so far.",
   } satisfies UI.GoalProps,
+  "feature-accordion": {
+    headline: "What a ticket gets you",
+    items: [
+      { title: "A seat, always", text: "We sell as many tickets as there are seats. Nobody stands for forty minutes with a suitcase.", image: PHOTOS.ferry },
+      { title: "The view from the front", text: "The front deck is open to everyone. Get there early and you can stand beside the bell.", image: PHOTOS.stack, link: { label: "See the deck plan", href: "#deck" } },
+      { title: "A way home", text: "If the last boat cannot sail we find you a bed on the island, and pay for it.", image: PHOTOS.lighthouse },
+      { title: "Soup in winter", text: "From November to March it is free, and it is always leek and potato.", image: PHOTOS.winter },
+    ],
+  } satisfies UI.FeatureAccordionProps,
+  "front-page": {
+    masthead: { title: "The Orra Tide", line: "News from three islands, when there is any" },
+    posts: [
+      { title: "The winter we ran on soup and stubbornness", href: "#winter", date: "2027-02-18", topic: "Stories", minutes: 7, text: "Nineteen gales, one frozen ramp and the longest January anyone could remember. The boats still went, most days, and this is how.", image: PHOTOS.storm },
+      { title: "Meet the woman who lights the Old Light", href: "#light", date: "2027-02-11", topic: "People", minutes: 9, text: "It has been automatic since 1988. She goes up anyway.", image: PHOTOS.lighthouse },
+      { title: "Where to stand for the best sunset", href: "#sunset", date: "2027-02-02", topic: "Guides", minutes: 3, text: "Not the front, whatever anyone tells you.", image: PHOTOS.ferry },
+      { title: "North Holm gets its bakery back", href: "#bakery", date: "2027-01-28", topic: "Islands", minutes: 2 },
+      { title: "Why the seals came back", href: "#seals", date: "2027-01-19", topic: "Nature", minutes: 6 },
+      { title: "A dog has missed the ferry again", href: "#dog", date: "2027-01-12", topic: "Notices", minutes: 1 },
+      { title: "New ramp at The Calf opens in April", href: "#ramp", date: "2027-01-08", topic: "Works", minutes: 2 },
+    ],
+    more: { label: "Every story", href: "#journal" },
+  } satisfies UI.FrontPageProps,
+  "faq-chat": {
+    headline: "Ask the harbour office",
+    intro: "The six things people ring about most. Press one.",
+    greeting: "Morning. Bea here, at the harbour office. What would you like to know?",
+    from: { name: "Bea" },
+    items: [
+      { question: "Can I bring my dog?", answer: "Yes, and dogs travel free. On a lead please, and there is a water bowl by the bell." },
+      { question: "What if the weather is bad?", answer: "We decide by six in the morning and text everyone who is booked. You can move to another day or have your money back, whichever you like." },
+      { question: "Is there space for a bike?", answer: "Twelve on each boat. Book the space with your ticket, because in August they go by breakfast." },
+      { question: "How early should I come?", answer: "Fifteen minutes before, or thirty with a car. We cannot hold the boat, although we have been known to." },
+      { question: "Can I get on with a wheelchair?", answer: "Yes. It is level all the way from the car park to the deck, and the crew will help if you want them to. There is an accessible toilet on both boats." },
+      { question: "Do you take cash?", answer: "On board, yes. The machine on the pier takes cards only." },
+    ],
+    fallback: { text: "Something else?", label: "Ring us on 01632 960 144", href: "tel:+441632960144" },
+  } satisfies UI.FaqChatProps,
+  schedule: {
+    headline: "Three days on the quay",
+    timeZone: "Europe/London",
+    saveAs: "orra-sample",
+    sessions: [
+      { title: "The boats come in", start: "2027-06-18T09:30", end: "2027-06-18T10:30", place: "Harbour wall", text: "Everything that floats, from four islands, in no particular order." },
+      { title: "Rope making for beginners", start: "2027-06-18T10:00", end: "2027-06-18T11:30", place: "Net loft", who: "Aled Price", text: "Take home whatever you make." },
+      { title: "Crab supper", start: "2027-06-18T18:00", end: "2027-06-18T20:00", place: "Long table" },
+      { title: "The Holm Shanty Men", start: "2027-06-18T19:30", end: "2027-06-18T21:00", place: "Harbour wall", who: "All eleven of them" },
+      { title: "Sunrise swim", start: "2027-06-19T05:00", end: "2027-06-19T06:00", place: "Calf Sands", text: "There is soup afterwards. You will want it." },
+      { title: "How to read the sky", start: "2027-06-19T11:00", end: "2027-06-19T12:00", place: "Net loft", who: "Bea Lindqvist" },
+      { title: "The great raft race", start: "2027-06-19T14:00", end: "2027-06-19T16:00", place: "Harbour wall", text: "Nothing that was built to float is allowed." },
+      { title: "Blessing of the fleet", start: "2027-06-20T10:00", end: "2027-06-20T10:45", place: "Harbour wall" },
+      { title: "Everyone helps tidy up", start: "2027-06-20T12:00", end: "2027-06-20T14:00", place: "Long table", text: "With sandwiches." },
+    ],
+  } satisfies UI.ScheduleProps,
+  "shop-look": {
+    headline: "Paint it like the harbour",
+    text: "Every colour on the quay, mixed on North Holm and made to stand up to salt. Each tin covers a front door twice.",
+    image: PHOTOS.harbour,
+    products: [
+      { name: "Lifeboat red", price: 38, href: "#red", at: [0.1, 0.5], text: "Number one, since 1911" },
+      { name: "Deep water", price: 38, href: "#blue", at: [0.2, 0.46], text: "Goes on almost black, dries to this" },
+      { name: "Gull", price: 34, href: "#gull", at: [0.29, 0.56] },
+      { name: "Marmalade", price: 38, href: "#orange", at: [0.5, 0.52], soldOut: true },
+      { name: "Holm yellow", price: 42, href: "#yellow", at: [0.905, 0.48], text: "You can see it from the boat" },
+    ],
+    currency: "GBP",
+  } satisfies UI.ShopLookProps,
+  letter: {
+    greeting: "Dear whoever is next,",
+    paragraphs: [
+      "My grandfather bought the first boat with the money for a house. My grandmother did not speak to him until she had been out on it, and then she would not get off.",
+      "We have two boats now, and a timetable, and a telephone that somebody answers. It is still the same forty minutes, and the same bell.",
+      "Come and stand at the front. If it is raining, come anyway. I will find you a coat.",
+    ],
+    from: { name: "Bea Lindqvist", role: "Skipper and owner", photo: PHOTOS.ferry },
+    ps: "The soup really is free.",
+  } satisfies UI.LetterProps,
+  "cta-words": { words: "Come aboard", href: "#book", note: "Four boats a day, from £14 each way." } satisfies UI.CtaWordsProps,
+  "coming-soon": {
+    headline: "A new light on The Calf",
+    when: "Opening in May",
+    text: "Four rooms in the old keeper's house, and nobody else on the island but the seals.",
+    image: PHOTOS.lighthouse,
+    light: [0.666, 0.262],
+    links: [{ label: "Ring us", href: "tel:+441632960144" }, { label: "See the ferries", href: "#timetable" }],
+  } satisfies UI.ComingSoonProps,
+  policy: {
+    title: "Privacy",
+    updated: "2027-03-14",
+    intro: "What we know about you, why we know it, and how to make us forget.",
+    parts: [
+      { heading: "What we keep", short: "Your name, your email and which boats you were on.", body: ["When you book a crossing we ask for:", ["your name, so the crew can count you on and off", "an email address or a phone number, so we can tell you if the boat is not going", "a number plate, if you are bringing a car"], "We do not ask for your age, your address or your opinion."] },
+      { heading: "Who else sees it", short: "The card company and the coastguard. Nobody else.", body: ["Payments are taken by our card company. They see your card and we never do.", "By law we give the **passenger list** to the coastguard before each sailing. They destroy it when the boat is safely in."] },
+      { heading: "How long we have it", short: "Two years, then it goes.", body: ["Bookings are kept for two years, because that is how long the tax office may ask about them. After that they are deleted, and so are the copies."] },
+      { heading: "Cookies", short: "One. It remembers your basket.", body: ["There is one cookie on this site and it holds your basket until you leave. There is nothing that follows you anywhere else."] },
+      { heading: "What you can ask for", short: "See it, fix it or have it deleted. It costs nothing.", body: ["You can ask for a copy of everything we have about you, ask us to correct it, or ask us to delete it. We answer within a week. If you are not happy with what we say, you can complain to the regulator."] },
+    ],
+    contact: { text: "Anything here that does not make sense?", label: "Write to the harbour office", href: "mailto:hello@orra.example" },
+  } satisfies UI.PolicyProps,
+  "footer-horizon": { brand: "Orra Ferries", text: "Four sailings a day, weather allowing. The harbour office is open until the last boat is in.", columns: COLUMNS, legal: "An imaginary company, for this preview." } satisfies UI.FooterHorizonProps,
 };
 
 /** Spacing and a heading for the ones that do not run edge to edge. */
@@ -421,6 +520,12 @@ export const FRAMES: Record<string, Omit<UI.SectionProps, "children">> = {
   areas: {},
   "plan-table": { headline: "Which ticket is yours?" },
   goal: {},
+  "feature-accordion": {},
+  "front-page": {},
+  "faq-chat": {},
+  schedule: {},
+  "shop-look": {},
+  letter: {},
 };
 
 /** One section of a page: which component, its content, and the spacing and heading around it. */

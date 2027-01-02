@@ -69,7 +69,7 @@ const css = `
   .nv-article-title { margin-right: calc(-1 * min(14rem, (100cqw - 40rem) / 2 - var(--novara-gutter, 1.25rem))); }
   .nv-article-grid[data-side] { grid-template-columns: minmax(0, 1fr) 40rem minmax(0, 1fr); gap: clamp(2rem, 4cqw, 4rem); }
   .nv-article-side { display: block; justify-self: end; width: 100%; max-width: 14rem; }
-  .nv-article-side > * { position: sticky; top: 7rem; }
+  .nv-article .nv-article-side > * { position: sticky; top: 7rem; }
 }
 @container (min-width: 82rem) { .nv-article-cover img { border-radius: var(--novara-radius-lg); } }`;
 
@@ -77,7 +77,8 @@ const slug = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-
 /** Only addresses a reader could expect. Anything else stays as words. */
 const safe = (href: string) => /^(https?:|mailto:|tel:|\/|#)/i.test(href);
 
-function rich(text: string) {
+/** Turns [words](/address) into a link and **words** into bold. Everything else stays as it is. */
+export function richText(text: string) {
   return text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, index) => {
     const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (link) return safe(link[2]!) ? <a key={index} href={link[2]}>{link[1]}</a> : link[1];
@@ -125,9 +126,9 @@ export function Article({ title, intro, author, date, image, body, contentsFrom 
             if (block.image) return <figure key={index}><img src={block.image.src} alt={block.image.alt} loading="lazy" />{block.by ? <figcaption>{block.by}</figcaption> : null}</figure>;
             if (block.list) {
               const List = block.ordered ? "ol" : "ul";
-              return <List key={index}>{block.list.map((entry) => <li key={entry}>{rich(entry)}</li>)}</List>;
+              return <List key={index}>{block.list.map((entry) => <li key={entry}>{richText(entry)}</li>)}</List>;
             }
-            return block.text ? <p key={index}>{rich(block.text)}</p> : null;
+            return block.text ? <p key={index}>{richText(block.text)}</p> : null;
           })}
         </div>
       </div>

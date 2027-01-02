@@ -120,11 +120,22 @@ code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .calendar-demo { width: min(23rem, 100%); }
 .calendar-demo .quiet { margin: 0.75rem 0 0; text-align: center; }
 .gallery .calendar-demo .quiet { display: none; }
+.gallery :is(.picture-demo .nv-picture ~ .nv-picture, .tour-demo > p:empty) { display: none; }
 .gallery .stage[data-demo="calendar"] { align-items: start; }
 .fields-demo { display: grid; gap: 1.5rem; }
 .fields-demo > * { min-width: 0; }
 .popover-demo { display: grid; gap: 1rem; min-width: 14rem; }
 .sign-demo { display: grid; justify-items: start; gap: 0.5rem; width: min(30rem, 100%); }
+.link-demo { max-width: 34ch; margin: 0; font: var(--novara-weight-title) clamp(1.375rem, 5cqw, 1.875rem)/1.5 var(--novara-font-display); }
+.tour-demo { display: grid; justify-items: center; gap: 1rem; width: min(38rem, 100%); }
+.tour-demo > p { min-height: 1.5em; margin: 0; font-weight: 600; }
+.tour-demo-app { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.625rem; width: 100%; }
+.tour-demo-app > div { display: grid; gap: 0.25rem; padding: 1rem 1.125rem; border-radius: var(--novara-radius-lg); background: var(--novara-color-surface); }
+.tour-demo-app span { color: var(--novara-color-textMuted); font-size: var(--novara-text-sm); font-weight: 600; }
+.tour-demo-app strong { line-height: 1.35; }
+.picture-demo { display: grid; justify-items: center; gap: 1rem; width: min(46rem, 100%); }
+.picture-demo > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.875rem; width: 100%; }
+.picture-demo[data-hold] .nv-picture .nv-picture-real { opacity: 0; transition: none; }
 .edit-demo { width: min(28rem, 100%); }
 .edit-demo h3 { margin: 0 0 1rem; font: var(--novara-weight-display) 2.5rem/1.15 var(--novara-font-display); }
 .edit-demo > div { font-size: var(--novara-text-lg); font-weight: 500; line-height: 1.55; }

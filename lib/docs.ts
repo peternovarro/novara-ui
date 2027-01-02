@@ -958,4 +958,73 @@ run("harbour.jpg", async ({ report, signal }) => {
     </>
   )}
 </Popover>`, notes: ["It opens upwards when there is no room below, and nothing can cut it off.", "PopPanel is the floating part by itself. Date picker and Combobox are built on it.", "For a list of actions use Menu, and for anything that must be answered use Dialog."] },
+  "hover-card": { usage: `<p>
+  The last stop is <HoverCard href="/the-calf" title="The Calf" text="Nobody lives here but the seals." image={{ src: "/calf.jpg", alt: "" }} note="Twenty minutes away">The Calf</HoverCard>, where the ramp is steep.
+</p>`, notes: ["On a touch screen it is only a link, and one tap goes there. Never put anything in the card that people need.", "The keyboard opens it straight away. Escape puts it away without moving.", "Use Popover when there is something to press inside."] },
+  tour: { usage: `<Tour
+  open={isNew}
+  onClose={(finished) => remember(finished)}
+  steps={[
+    { title: "Welcome aboard", text: "Three things and you will know your way round." },
+    { target: "#next-sailing", title: "Your next boat", text: "It changes by itself if the weather does." },
+    { target: "#ticket", title: "Your ticket", text: "Works with no signal." },
+  ]}
+/>`, notes: ["Show it once, and remember that you did. onClose tells you whether they finished or left.", "Anything not on the page is skipped, so one tour can cover screens that differ a little.", "Left and right arrows move through it and Escape leaves."] },
+  picture: { usage: `<Picture src="/harbour.jpg" alt="Painted houses along the quay" ratio="3 / 2" tiny="data:image/webp;base64,..." />
+
+// No tiny copy? Start from a colour in it
+<Picture src="/harbour.jpg" alt="Painted houses along the quay" colour="#7fb0bd" />`, notes: ["Always give it a ratio close to the picture's own, so the words below do not jump.", "It waits to load until it is nearly in view. For the first picture on a page, pass loading=\"eager\".", "If it fails, the description is shown with a button to try again."] },
+  "feature-accordion": { usage: `<FeatureAccordion headline="What a ticket gets you" items={features} />`, notes: ["It moves on by itself until somebody touches it, and then it stays where they put it.", "It waits while it is off screen, and never moves by itself for people who ask for less motion.", "On a phone the picture opens inside the point it belongs to."] },
+  "front-page": { usage: `<FrontPage masthead={{ title: "The Orra Tide", line: "News from three islands" }} posts={posts} more={{ label: "Every story", href: "/journal" }} />`, notes: ["Put the posts in order of importance, not date. The first is the biggest.", "It needs four or more to look like a paper. With two or three, use Journal.", "Only the first three show their pictures."] },
+  "faq-chat": { usage: `<FaqChat
+  headline="Ask the harbour office"
+  greeting="Morning. What would you like to know?"
+  from={{ name: "Bea" }}
+  items={[{ question: "Can I bring my dog?", answer: "Yes, and they travel free." }]}
+  fallback={{ text: "Something else?", label: "Ring us on 01632 960 144", href: "tel:+441632960144" }}
+/>`, notes: ["There is no computer making things up here. Every answer is one you wrote.", "Write the questions the way people ask them, and keep each answer to two or three sentences.", "Screen readers hear each answer as it arrives."] },
+  schedule: { usage: `<Schedule
+  headline="Three days on the quay"
+  timeZone="Europe/London"
+  saveAs="harbour-festival-2027"
+  sessions={[
+    { title: "Rope making", start: "2027-06-18T10:00", end: "2027-06-18T11:00", place: "Net loft", who: "Aled Price" },
+  ]}
+/>`, notes: ["Times are written as they are at the place itself, with no time zone in them. timeZone is only used to mark what is on now.", "What people pick stays on their own device. Change saveAs for each event, so last year's choices do not come back.", "Leave saveAs out to hide the picking altogether."] },
+  "shop-look": { usage: `<ShopLook
+  headline="The kitchen, as it stands"
+  image={{ src: "/kitchen.jpg", alt: "A small kitchen with a green dresser" }}
+  products={[{ name: "Green dresser", price: 640, href: "/dresser", at: [0.3, 0.5] }]}
+  total
+/>`, notes: ["at is measured from the top left: [0.5, 0.5] is the very middle.", "Keep it to six things, and keep pins a thumb's width apart.", "The list says the same as the pins, so nothing is hidden from anyone who cannot see the picture."] },
+  letter: { usage: `<Letter
+  greeting="Dear whoever is next,"
+  paragraphs={["My grandfather bought the first boat with the money for a house."]}
+  from={{ name: "Bea Lindqvist", role: "Skipper and owner", photo: { src: "/bea.jpg", alt: "Bea at the wheel" } }}
+  signature="/signature.svg"
+/>`, notes: ["Write it the way you talk. Three short paragraphs are read, and eight are not.", "The Signature component saves a real signature as SVG, ready to use here.", "A dark signature is turned light in the dark theme by itself."] },
+  "cta-words": { usage: `<CtaWords words="Come aboard" href="/book" note="The next boat leaves at 12:20." />`, notes: ["Two to four words. They should say what happens when it is pressed.", "Screen readers hear it once, as an ordinary link.", "Use one on a page, near the end."] },
+  "coming-soon": { usage: `<ComingSoon
+  headline="Something is coming in"
+  when="Opening in May"
+  image={{ src: "/lighthouse.jpg", alt: "A lighthouse at night" }}
+  light={[0.66, 0.26]}
+  onNotify={(email) => saveAddress(email)}
+/>`, notes: ["Point light at a lamp, a window or the moon in your own picture. It stays on it at every width.", "With neither onNotify nor action there is no form, so it never pretends to have saved anything.", "The beam stands still for people who ask for less motion."] },
+  policy: { usage: `<Policy
+  title="Privacy"
+  updated="2027-03-14"
+  parts={[
+    {
+      heading: "What we keep",
+      short: "Your name, your email and when you sailed.",
+      body: ["When you book we ask for:", ["your name", "an email address"], "We keep these for **two years**."],
+    },
+  ]}
+  contact={{ text: "Something not clear?", label: "Ask us", href: "/contact" }}
+/>`, notes: ["This is a layout, not legal advice. Have somebody qualified check the words.", "Each part has its own address, so you can send someone straight to it.", "It prints cleanly, without the contents or the buttons."] },
+  "footer-horizon": { usage: `<FooterHorizon brand="Orra Ferries" text="Four sailings a day, weather allowing." columns={columns} legal="© 2027 Orra Ferries" />
+
+// Always dusk
+<FooterHorizon brand="Orra Ferries" hour={19.5} />`, notes: ["The sun and moon are where they would be at that hour, more or less. It goes by the clock and does not know the season or the place.", "It starts at dusk and changes once the visitor's own clock is known.", "The ground stays dark at every hour, so the links are always easy to read."] },
 };

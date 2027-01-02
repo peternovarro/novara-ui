@@ -488,6 +488,25 @@
       ]
     },
     {
+      "name": "feature-accordion",
+      "type": "registry:ui",
+      "title": "Feature accordion",
+      "categories": [
+        "features"
+      ],
+      "description": "Three to five points that open one at a time, each bringing its own picture with it.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/feature-accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/feature-accordion.tsx"
+        }
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
@@ -870,6 +889,25 @@
       ]
     },
     {
+      "name": "letter",
+      "type": "registry:ui",
+      "title": "Letter",
+      "categories": [
+        "about"
+      ],
+      "description": "A note from the person behind it, on paper, with their picture clipped on. It is signed as it comes into view.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/letter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/letter.tsx"
+        }
+      ]
+    },
+    {
       "name": "pricing",
       "type": "registry:block",
       "title": "Pricing",
@@ -1008,6 +1046,25 @@
           "path": "src/components/basket.tsx",
           "type": "registry:ui",
           "target": "@ui/basket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-look",
+      "type": "registry:ui",
+      "title": "Shop the picture",
+      "categories": [
+        "shop"
+      ],
+      "description": "One picture with everything in it for sale. Press a pin to see what it is, or point at the list to see where.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/shop-look.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shop-look.tsx"
         }
       ]
     },
@@ -1172,6 +1229,25 @@
       ]
     },
     {
+      "name": "schedule",
+      "type": "registry:ui",
+      "title": "Schedule",
+      "categories": [
+        "events"
+      ],
+      "description": "What is on, when and where, across a day or several. People can pick what they want and see where two things clash.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/schedule.tsx",
+          "type": "registry:ui",
+          "target": "@ui/schedule.tsx"
+        }
+      ]
+    },
+    {
       "name": "journal",
       "type": "registry:ui",
       "title": "Journal",
@@ -1211,6 +1287,25 @@
       ]
     },
     {
+      "name": "front-page",
+      "type": "registry:ui",
+      "title": "Front page",
+      "categories": [
+        "journal"
+      ],
+      "description": "Your writing laid out like a newspaper, with one story leading and the rest finding their size.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/front-page.tsx",
+          "type": "registry:ui",
+          "target": "@ui/front-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "faq",
       "type": "registry:block",
       "title": "FAQ",
@@ -1245,6 +1340,25 @@
           "path": "src/components/faq-search.tsx",
           "type": "registry:ui",
           "target": "@ui/faq-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-chat",
+      "type": "registry:ui",
+      "title": "FAQ chat",
+      "categories": [
+        "faqs"
+      ],
+      "description": "Common questions as a conversation. People press one and the answer comes back, in words you wrote.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/faq-chat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq-chat.tsx"
         }
       ]
     },
@@ -1309,6 +1423,25 @@
       ]
     },
     {
+      "name": "cta-words",
+      "type": "registry:ui",
+      "title": "Moving words",
+      "categories": [
+        "calls-to-action"
+      ],
+      "description": "One thing to do, said very large, running across the whole page. All of it is the link.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/cta-words.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cta-words.tsx"
+        }
+      ]
+    },
+    {
       "name": "footer",
       "type": "registry:block",
       "title": "Footer",
@@ -1366,6 +1499,25 @@
       ]
     },
     {
+      "name": "footer-horizon",
+      "type": "registry:ui",
+      "title": "Horizon footer",
+      "categories": [
+        "footers"
+      ],
+      "description": "Ends the page on a view of the hills, at whatever time it is where the visitor is. The windows light up after dark.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/footer-horizon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/footer-horizon.tsx"
+        }
+      ]
+    },
+    {
       "name": "not-found",
       "type": "registry:ui",
       "title": "Not found",
@@ -1401,6 +1553,46 @@
           "path": "src/components/sign-in.tsx",
           "type": "registry:ui",
           "target": "@ui/sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coming-soon",
+      "type": "registry:ui",
+      "title": "Coming soon",
+      "categories": [
+        "pages"
+      ],
+      "description": "For before you open. A lighthouse beam goes round and shows the picture a slice at a time.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/coming-soon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/coming-soon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "policy",
+      "type": "registry:ui",
+      "title": "Policy page",
+      "categories": [
+        "pages"
+      ],
+      "description": "Privacy, terms or returns, with what each part means said plainly beside the full wording.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/article",
+        "peternovarro/novara-ui/contents"
+      ],
+      "files": [
+        {
+          "path": "src/components/policy.tsx",
+          "type": "registry:ui",
+          "target": "@ui/policy.tsx"
         }
       ]
     },
@@ -2282,6 +2474,45 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "categories": [
+        "overlays"
+      ],
+      "description": "A link that shows what is behind it: a picture, a title and a line, without leaving the page.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme",
+        "peternovarro/novara-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Guided tour",
+      "categories": [
+        "overlays"
+      ],
+      "description": "Shows somebody round a screen one thing at a time, with a light on what you are talking about.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/tour.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tour.tsx"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -2569,6 +2800,25 @@
           "path": "src/components/tide-loader.tsx",
           "type": "registry:ui",
           "target": "@ui/tide-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture",
+      "type": "registry:ui",
+      "title": "Picture",
+      "categories": [
+        "loading"
+      ],
+      "description": "An image that holds its place, arrives softly and says so if it cannot be had.",
+      "registryDependencies": [
+        "peternovarro/novara-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/picture.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picture.tsx"
         }
       ]
     },
