@@ -61,7 +61,6 @@ npx shadcn@latest list peternovarro/novara-ui
 | --- | --- |
 | Text | Split flap, Odometer, Text reveal, Weight wave, Marker, Scroll highlight, Typewriter, Scramble, Redact |
 | Backgrounds | Contour field, Caustics, Dot field, Mist |
-| Photographs | Rain on glass, Develop, Lantern |
 | Photos | Rain on glass, Develop, Lantern |
 
 Components carry their own CSS through React's `<style href precedence>`, so there is no Tailwind setup, no stylesheet to import per component and no animation library. They work with a finger and from the keyboard, and calm down when the visitor asks for reduced motion.
